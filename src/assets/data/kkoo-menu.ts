@@ -44,6 +44,7 @@ const adminMenu: MenuItemType[] = [
     label: 'Workbench',
     children: [
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-returns', label: 'Returns', route: { name: 'admin.returns' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-disputes', label: 'Disputes', route: { name: 'admin.disputes' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-logistics', label: 'Drivers', route: { name: 'admin.logistics' }, parentKey: 'admin-hub-workbench' },
@@ -106,6 +107,7 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-promotions', label: 'Discount promos', route: { name: 'admin.promotions' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth-marketing' },
+          { key: 'admin-whatsapp-broadcasts', label: 'WhatsApp offers', route: { name: 'admin.whatsapp-broadcasts' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-seller-help-tour', label: 'Seller help tour', route: { name: 'admin.seller-help-tour' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-ride-promotions', label: 'Delivery fee discounts', route: { name: 'admin.ride-promotions' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-promotion-bundles', label: 'Bundle deals', route: { name: 'admin.promotions.bundles' }, parentKey: 'admin-hub-growth-marketing' },
@@ -156,7 +158,6 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-crm-customers', label: 'Customers', route: { name: 'admin.crm.customers' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-invoices', label: 'Invoices', route: { name: 'admin.crm.invoices' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-recurring', label: 'Repeat billing', route: { name: 'admin.crm.recurring' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-debts', label: 'Debts (Deni)', route: { name: 'admin.crm.debts' }, parentKey: 'admin-hub-crm-ops' },
         ],
       },
       {
