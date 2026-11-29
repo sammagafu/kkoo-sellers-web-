@@ -159,6 +159,18 @@
               </b-form-group>
             </b-col>
             <b-col md="4">
+              <b-form-group label="Energy" label-size="sm">
+                <b-form-select v-model="riderForm.energy_type" :options="energyTypeOptions" size="sm" />
+              </b-form-group>
+            </b-col>
+            <b-col md="4">
+              <b-form-group label="Delivery fleet" label-size="sm">
+                <b-form-checkbox v-model="riderForm.is_platform_fleet" class="mt-1">
+                  Enroll EV / tricycle fleet
+                </b-form-checkbox>
+              </b-form-group>
+            </b-col>
+            <b-col md="4">
               <b-form-group label="Vehicle number" label-size="sm">
                 <b-form-input v-model="riderForm.vehicle_number" size="sm" />
               </b-form-group>
@@ -244,7 +256,9 @@ const storeForm = ref({
 const riderForm = ref({
   full_name: '',
   phone_number: '',
-  vehicle_type: 'motorcycle',
+  vehicle_type: 'pikipiki',
+  energy_type: 'fuel',
+  is_platform_fleet: false,
   vehicle_number: '',
   license_number: '',
   license_expiry: '',
@@ -262,11 +276,22 @@ const sellerTypeOptions = [
 ]
 
 const vehicleTypeOptions = [
-  { value: 'motorcycle', text: 'Motorcycle' },
-  { value: 'car', text: 'Car' },
+  { value: 'pikipiki', text: 'Pikipiki (motorbike)' },
+  { value: 'guta', text: 'Guta (bicycle)' },
+  { value: 'bajaj', text: 'Bajaj' },
+  { value: 'ev', text: 'EV (electric fleet)' },
+  { value: 'tricycle', text: 'Tricycle (batch fleet)' },
+  { value: 'pickup', text: 'Pickup' },
   { value: 'van', text: 'Van' },
-  { value: 'bicycle', text: 'Bicycle' },
+  { value: 'canter', text: 'Canter' },
+  { value: 'truck', text: 'Truck' },
   { value: 'pending', text: 'Pending (draft)' },
+]
+
+const energyTypeOptions = [
+  { value: 'fuel', text: 'Fuel' },
+  { value: 'gas', text: 'Gas' },
+  { value: 'ev', text: 'Electric (EV)' },
 ]
 
 const userIsSeller = computed(() => !!props.user?.is_seller)
@@ -325,7 +350,9 @@ function syncFormsFromUser() {
     riderForm.value = {
       full_name: String(r.full_name ?? ''),
       phone_number: String(r.phone_number ?? ''),
-      vehicle_type: String(r.vehicle_type ?? 'motorcycle'),
+      vehicle_type: String(r.vehicle_type ?? 'pikipiki'),
+      energy_type: String(r.energy_type ?? 'fuel'),
+      is_platform_fleet: Boolean(r.is_platform_fleet),
       vehicle_number: String(r.vehicle_number ?? ''),
       license_number: String(r.license_number ?? ''),
       license_expiry: formatDateOnly(r.license_expiry),
@@ -463,6 +490,8 @@ async function saveRider() {
     if (rf.full_name.trim()) payload.full_name = rf.full_name.trim()
     if (rf.phone_number.trim()) payload.phone_number = rf.phone_number.trim()
     if (rf.vehicle_type.trim()) payload.vehicle_type = rf.vehicle_type.trim()
+    if (rf.energy_type.trim()) payload.energy_type = rf.energy_type.trim()
+    payload.is_platform_fleet = !!rf.is_platform_fleet
     if (rf.vehicle_number.trim()) payload.vehicle_number = rf.vehicle_number.trim()
     if (rf.license_number.trim()) payload.license_number = rf.license_number.trim()
     if (rf.license_expiry.trim()) payload.license_expiry = rf.license_expiry.trim()

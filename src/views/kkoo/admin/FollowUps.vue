@@ -19,15 +19,52 @@
             <b-button variant="outline-secondary" size="sm" :disabled="syncing" @click="syncThenLoad">
               {{ syncing ? 'Syncing…' : 'Sync now' }}
             </b-button>
+            <b-button variant="outline-success" size="sm" :disabled="notifying" @click="notifyAbandoned">
+              {{ notifying ? 'Notifying…' : 'Notify abandoned carts' }}
+            </b-button>
             <b-button variant="primary" @click="load">Refresh</b-button>
           </div>
+          <p v-if="notifySummary" class="small text-muted mb-2">{{ notifySummary }}</p>
           <b-table v-if="items.length" :items="items" :fields="fields" striped responsive>
             <template #cell(kind)="row">
               <b-badge :variant="kindVariant(row.item.kind)">{{ kindLabel(row.item.kind) }}</b-badge>
             </template>
             <template #cell(buyer)="row">
-              <div>{{ row.item.buyer_name || '—' }}</div>
-              <div class="text-muted small">{{ row.item.buyer_phone || `user #${row.item.user_id}` }}</div>
+              <div>
+                <router-link
+                  v-if="row.item.user_id"
+                  :to="{ name: 'admin.users.detail', params: { id: String(row.item.user_id) } }"
+                  class="fw-semibold text-decoration-none"
+                >
+                  {{ row.item.buyer_name || `User #${row.item.user_id}` }}
+                </router-link>
+                <span v-else>{{ row.item.buyer_name || '—' }}</span>
+              </div>
+              <div class="text-muted small">
+                <a
+                  v-if="waLink(row.item.buyer_phone)"
+                  :href="waLink(row.item.buyer_phone)!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-decoration-none"
+                >
+                  {{ row.item.buyer_phone }}
+                </a>
+                <span v-else>{{ row.item.buyer_phone || '—' }}</span>
+              </div>
+            </template>
+            <template #cell(whatsapp)="row">
+              <div>
+                <b-badge :variant="notifyVariant(row.item.notify_status)">
+                  {{ notifyLabel(row.item) }}
+                </b-badge>
+              </div>
+              <div v-if="row.item.notified_at" class="text-muted small">{{ row.item.notified_at }}</div>
+              <div v-if="row.item.notify_channel" class="text-muted small">{{ row.item.notify_channel }}</div>
+            </template>
+            <template #cell(assignee)="row">
+              <span v-if="row.item.assigned_to_user_id">#{{ row.item.assigned_to_user_id }}</span>
+              <span v-else class="text-muted">—</span>
             </template>
             <template #cell(actions)="row">
               <b-button
@@ -38,6 +75,15 @@
                 :to="{ name: 'admin.orders.detail', params: { id: String(row.item.order_id) } }"
               >
                 Order
+              </b-button>
+              <b-button
+                v-if="row.item.status !== 'resolved' && !isAssignedToMe(row.item)"
+                size="sm"
+                variant="outline-info"
+                class="me-1"
+                @click="assignToMe(row.item)"
+              >
+                Assign me
               </b-button>
               <b-button
                 v-if="row.item.status !== 'resolved'"
@@ -75,8 +121,16 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { followUpsAdminApi, type OpsFollowUp } from '@/api/followUps'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+const myUserId = computed(() => {
+  const u = auth.user as { id?: number | string } | null
+  const n = Number(u?.id)
+  return Number.isFinite(n) && n > 0 ? n : null
+})
 
 const search = ref('')
 const kindFilter = ref('all')
@@ -96,7 +150,9 @@ const statusOptions = [
 const items = ref<OpsFollowUp[]>([])
 const loading = ref(false)
 const syncing = ref(false)
+const notifying = ref(false)
 const error = ref('')
+const notifySummary = ref('')
 const fields = [
   { key: 'id', label: 'ID' },
   { key: 'kind', label: 'Kind' },
@@ -104,6 +160,8 @@ const fields = [
   { key: 'title', label: 'Title' },
   { key: 'summary', label: 'Summary' },
   { key: 'status', label: 'Status' },
+  { key: 'whatsapp', label: 'WhatsApp' },
+  { key: 'assignee', label: 'Assignee' },
   { key: 'detected_at', label: 'Detected' },
   { key: 'actions', label: 'Actions' },
 ]
@@ -138,6 +196,52 @@ function kindVariant(kind?: string) {
   }
 }
 
+function notifyLabel(row: OpsFollowUp) {
+  const st = (row.notify_status || '').toLowerCase()
+  if (!st && !row.notified_at) return 'Pending'
+  switch (st) {
+    case 'sent':
+      return 'Sent'
+    case 'queued':
+      return 'Queued'
+    case 'skipped_opt_out':
+      return 'Opted out'
+    case 'failed':
+      return 'Failed'
+    case 'skipped':
+      return 'Skipped'
+    default:
+      return st || (row.notified_at ? 'Notified' : 'Pending')
+  }
+}
+
+function notifyVariant(status?: string | null) {
+  switch ((status || '').toLowerCase()) {
+    case 'sent':
+      return 'success'
+    case 'queued':
+      return 'info'
+    case 'failed':
+      return 'danger'
+    case 'skipped_opt_out':
+      return 'warning'
+    case 'skipped':
+      return 'secondary'
+    default:
+      return 'light'
+  }
+}
+
+function waLink(phone?: string) {
+  const raw = (phone || '').replace(/\D/g, '')
+  if (raw.length < 9) return null
+  return `https://wa.me/${raw}`
+}
+
+function isAssignedToMe(row: OpsFollowUp) {
+  return myUserId.value != null && row.assigned_to_user_id === myUserId.value
+}
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -168,6 +272,21 @@ async function syncThenLoad() {
   }
 }
 
+async function notifyAbandoned() {
+  notifying.value = true
+  notifySummary.value = ''
+  try {
+    const { data } = await followUpsAdminApi.notifyAbandonedCarts({ limit: 100 })
+    const r = data.result || {}
+    notifySummary.value = `WhatsApp: considered ${r.considered ?? 0}, sent ${r.sent ?? 0}, skipped ${r.skipped ?? 0}, failed ${r.failed ?? 0}`
+    await load()
+  } catch (e: any) {
+    error.value = e?.response?.data?.error || e?.message || 'Notify failed'
+  } finally {
+    notifying.value = false
+  }
+}
+
 function openResolve(row: OpsFollowUp) {
   selected.value = row
   noteDraft.value = row.note || ''
@@ -177,6 +296,22 @@ function openNote(row: OpsFollowUp) {
   selected.value = row
   noteDraft.value = row.note || ''
   showNote.value = true
+}
+
+async function assignToMe(row: OpsFollowUp) {
+  if (!myUserId.value) {
+    error.value = 'Sign in again to assign'
+    return
+  }
+  try {
+    await followUpsAdminApi.patch(row.id, {
+      assigned_to_user_id: myUserId.value,
+      status: row.status === 'open' ? 'in_progress' : undefined,
+    })
+    await load()
+  } catch (e: any) {
+    error.value = e?.response?.data?.error || e?.message || 'Assign failed'
+  }
 }
 
 async function submitResolve() {

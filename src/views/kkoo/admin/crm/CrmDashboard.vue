@@ -43,25 +43,13 @@
             </b-card>
           </b-col>
           <b-col md="3">
-            <b-card class="bg-danger text-white mb-3">
-              <h6 class="text-white-50">Total debt (Deni)</h6>
-              <h4>{{ formatCurrency(dashboard.total_debt ?? dashboard.outstanding_debt) }}</h4>
-            </b-card>
-          </b-col>
-        </b-row>
-        <b-row>
-          <b-col md="3">
             <b-card class="bg-warning text-dark mb-3">
               <h6>Low stock count</h6>
               <h4>{{ dashboard.low_stock_count ?? 0 }}</h4>
             </b-card>
           </b-col>
-          <b-col md="3">
-            <b-card class="bg-dark text-white mb-3">
-              <h6 class="text-white-50">Debts overdue</h6>
-              <h4>{{ dashboard.debts_overdue_count ?? 0 }}</h4>
-            </b-card>
-          </b-col>
+        </b-row>
+        <b-row>
           <b-col md="3">
             <b-card class="mb-3">
               <h6 class="text-muted">Petty cash in</h6>

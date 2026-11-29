@@ -29,7 +29,21 @@ export {
 export { superAppApi, type HotelMenuResponse, type RestaurantMenuResponse } from './superApp'
 export { cartApi } from './cart'
 export { ordersUserApi, ordersAdminApi, type OrderInvoiceResponse, type OrderInvoiceCustomization } from './orders'
-export { followUpsAdminApi, type OpsFollowUp } from './followUps'
+export {
+  followUpsAdminApi,
+  followUpsSellerApi,
+  type OpsFollowUp,
+  type AbandonedCartNotifyResult,
+} from './followUps'
+export {
+  mlInsightsAdminApi,
+  mlInsightsSellerApi,
+  type MlBuyerSegment,
+  type MlGeoHotspot,
+  type MlInsightRun,
+  type ProductCoPurchaseEdge,
+} from './mlInsights'
+export { automationsAdminApi, type MarketingRunResult } from './automations'
 export { returnsApi } from './returns'
 export { disputesAdminApi } from './disputes'
 export { promotionsAdminApi } from './promotions'

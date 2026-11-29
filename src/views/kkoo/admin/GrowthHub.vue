@@ -37,8 +37,10 @@
             <li>
               <strong>Tell people.</strong>
               Open
-              <router-link :to="{ name: 'admin.platform-campaigns' }">Push campaigns</router-link>,
-              write one short message (the way you would on WhatsApp), send a test, then send it.
+              <router-link :to="{ name: 'admin.platform-campaigns' }">Push campaigns</router-link>
+              for the app, or
+              <router-link :to="{ name: 'admin.whatsapp-broadcasts' }">WhatsApp offers</router-link>
+              for opted-in WhatsApp users. Send a test, then send it.
             </li>
           </ol>
         </div>
@@ -116,6 +118,24 @@ const offers = [
     title: 'Push campaigns',
     what: 'The message people get in the app — write it like a WhatsApp text.',
     crud: 'Create · Edit · Send · Delete',
+  },
+  {
+    to: 'admin.whatsapp-broadcasts',
+    title: 'WhatsApp offers',
+    what: 'A Marketing blast from the KkooApp WhatsApp number, with Shop now and Stop promotions.',
+    crud: 'Estimate · Test · Send to opted-in users',
+  },
+  {
+    to: 'admin.ml-insights',
+    title: 'ML insights',
+    what: 'Buyer segments, geo hotspots, and products often bought together.',
+    crud: 'Sync · Browse segments · Hotspots · Co-purchase',
+  },
+  {
+    to: 'admin.automations',
+    title: 'Automations',
+    what: 'Run abandoned-cart WhatsApp and scheduled marketing rules by hand.',
+    crud: 'Notify carts · Run marketing',
   },
   {
     to: 'admin.ride-promotions',

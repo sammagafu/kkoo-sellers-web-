@@ -6,6 +6,8 @@ import client from './client'
 export type AnnounceSalePayload = {
   title: string
   message: string
+  image_url?: string
+  offer_code?: string
   target_app?: string
   data?: Record<string, unknown>
   dry_run?: boolean

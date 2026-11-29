@@ -1,10 +1,11 @@
 <template>
   <VerticalLayout>
-    <b-card title="Debts (Deni)">      <p class="text-muted mb-3">Outstanding customer credit. Create debt or record payments to reduce debt.</p>
+    <b-card title="Debts">      <p class="text-muted mb-3">Outstanding customer credit. Create debt or record payments to reduce debt.</p>
       <div class="d-flex flex-wrap gap-2 mb-3">
         <b-form-select v-model="statusFilter" :options="statusOptions" class="w-auto" @change="applyFilter" />
         <b-button variant="outline-secondary" size="sm" @click="load">Refresh</b-button>
         <b-button variant="primary" size="sm" @click="showAddModal = true">Create debt</b-button>
+        <b-button variant="success" size="sm" :to="{ name: 'seller.crm.whatsapp' }">{{ t('sellerCrmWhatsapp.remindCustomers') }}</b-button>
       </div>
       <b-alert v-if="error" variant="danger" show>{{ error }}</b-alert>
       <b-table v-if="items.length" :items="items" :fields="fields" striped responsive>
@@ -53,10 +54,13 @@
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { ref, computed, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { crmApi } from '@/api'
 import { useCrmList } from '@/composables/useCrmList'
 import { useCrmWorkspace } from '@/composables/useCrmWorkspace'
 import { getApiFieldErrors } from '@/types/crm'
+
+const { t } = useI18n()
 
 const { activeBusinessId } = useCrmWorkspace()
 const statusFilter = ref('')

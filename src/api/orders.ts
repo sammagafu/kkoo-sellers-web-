@@ -43,7 +43,7 @@ export const ordersUserApi = {
   updateSubOrderStatus(
     orderRef: string | number,
     sellerId: number,
-    data: { status: string; seller_notes?: string; cancel_reason?: string },
+    data: { status: string; seller_notes?: string; cancel_reason?: string; estimated_ready_at?: string },
   ) {
     return client.patch(`/orders/${orderRef}/sub-orders/${sellerId}/`, data)
   },

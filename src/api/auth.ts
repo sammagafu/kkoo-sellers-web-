@@ -39,7 +39,7 @@ export const authApi = {
     } = {
       phone_number,
       channel: 'whatsapp',
-      also_push: options?.also_push ?? true,
+      also_push: options?.also_push ?? false,
       app_key: options?.app_key ?? 'admin_panel',
     }
     if (options?.country_code) body.country_code = options.country_code

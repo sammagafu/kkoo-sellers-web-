@@ -6,6 +6,7 @@
         <b-button variant="outline-primary" size="sm" @click="applySearch">Search</b-button>
         <b-button variant="outline-secondary" size="sm" @click="load">Refresh</b-button>
         <b-button variant="primary" size="sm" @click="showAddModal = true">Add Customer</b-button>
+        <b-button variant="success" size="sm" :to="{ name: 'seller.crm.whatsapp' }">{{ t('sellerCrmWhatsapp.title') }}</b-button>
       </div>
       <b-alert v-if="error" variant="danger" show>{{ error }}</b-alert>
       <b-table v-if="items.length" :items="items" :fields="fields" striped responsive>
@@ -54,10 +55,13 @@
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { ref, computed, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { crmApi } from '@/api'
 import { useCrmList } from '@/composables/useCrmList'
 import { useCrmWorkspace } from '@/composables/useCrmWorkspace'
 import { getApiFieldErrors } from '@/types/crm'
+
+const { t } = useI18n()
 
 const { activeBusinessId } = useCrmWorkspace()
 

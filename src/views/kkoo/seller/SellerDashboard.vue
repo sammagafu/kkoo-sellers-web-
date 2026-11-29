@@ -267,7 +267,11 @@ const sellerQuickActions = computed<QuickActionItem[]>(() => {
       { key: 'invoicing', label: 'Invoicing', icon: 'solar:bill-list-broken', tone: 'warning', hint: 'Bills & receipts', to: { name: 'seller.crm.invoices' } },
       { key: 'crm', label: 'CRM', icon: 'solar:chart-2-broken', tone: 'info', hint: 'Customers & ops', to: { name: 'seller.crm.dashboard' } },
       { key: 'customers', label: 'Customers', icon: 'solar:users-group-rounded-broken', tone: 'teal', hint: 'Buyer relationships', to: { name: 'seller.crm.customers' } },
+      { key: 'whatsapp', label: 'WhatsApp', icon: 'solar:chat-round-dots-broken', tone: 'success', hint: 'New stock alerts', to: { name: 'seller.crm.whatsapp' } },
+      { key: 'follow-ups', label: 'Follow-ups', icon: 'solar:clipboard-list-broken', tone: 'warning', hint: 'Carts & order issues', to: { name: 'seller.follow-ups' } },
+      { key: 'ml-insights', label: 'Buyer insights', icon: 'solar:chart-2-broken', tone: 'info', hint: 'Segments & also-bought', to: { name: 'seller.ml-insights' } },
       { key: 'menu', label: 'Menu', icon: 'solar:restaurant-broken', tone: 'dark', hint: 'Restaurant items', to: { name: 'seller.menu' } },
+      { key: 'hotel', label: 'Hotel stays', icon: 'solar:bed-broken', tone: 'purple', hint: 'Ready time & check-in', to: { name: 'seller.hotel' } },
       { key: 'analytics', label: 'Analytics', icon: 'solar:chart-square-broken', tone: 'orange', hint: 'Sales performance', to: { name: 'seller.analytics' } },
       { key: 'wholesale', label: 'Wholesale', icon: 'solar:delivery-broken', tone: 'dark', hint: 'Tier pricing', to: { name: 'seller.wholesale' } },
     )

@@ -186,4 +186,19 @@ export const superAppApi = {
   getGroceryStoreProducts(sellerId: number | string) {
     return client.get(`/super-app/grocery-stores/${sellerId}/products/`)
   },
+  listSellerHotelReservations(params?: { status?: string }) {
+    return client.get<{ results: Record<string, unknown>[] }>('/super-app/seller/hotel/reservations/', { params })
+  },
+  updateSellerHotelReservation(
+    id: number,
+    data: { status?: string; ready_in_minutes?: number; estimated_ready_at?: string },
+  ) {
+    return client.patch(`/super-app/seller/hotel/reservations/${id}/`, data)
+  },
+  checkInSellerHotelReservation(id: number) {
+    return client.post(`/super-app/seller/hotel/reservations/${id}/checkin/`)
+  },
+  checkOutSellerHotelReservation(id: number) {
+    return client.post(`/super-app/seller/hotel/reservations/${id}/checkout/`)
+  },
 }

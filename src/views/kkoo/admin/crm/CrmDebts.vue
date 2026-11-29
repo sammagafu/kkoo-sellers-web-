@@ -1,7 +1,7 @@
 <template>
   <VerticalLayout>
-    <b-card title="Debts (Deni)">
-      <p class="text-muted mb-3">Outstanding customer credit (deni). Create standalone debt or from invoice. Record payments to reduce debt.</p>
+    <b-card title="Debts">
+      <p class="text-muted mb-3">Outstanding customer credit. Create standalone debt or from invoice. Record payments to reduce debt.</p>
       <div class="d-flex flex-wrap gap-2 mb-3">
         <b-form-select v-model="statusFilter" :options="statusOptions" class="w-auto" @change="applyFilter" />
         <b-button variant="outline-secondary" size="sm" @click="load">Refresh</b-button>

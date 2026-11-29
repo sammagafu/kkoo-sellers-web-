@@ -16,7 +16,18 @@ export type OpsFollowUp = {
   note?: string
   buyer_phone?: string
   buyer_name?: string
+  assigned_to_user_id?: number | null
+  notified_at?: string | null
+  notify_status?: string | null
+  notify_channel?: string | null
   detected_at?: string
+}
+
+export type AbandonedCartNotifyResult = {
+  considered?: number
+  sent?: number
+  skipped?: number
+  failed?: number
 }
 
 export const followUpsAdminApi = {
@@ -28,5 +39,24 @@ export const followUpsAdminApi = {
   },
   patch(id: number, data: { status?: string; note?: string; assigned_to_user_id?: number | null }) {
     return client.patch(`/admin/follow-ups/${id}/`, data)
+  },
+  notifyAbandonedCarts(params?: { limit?: number }) {
+    return client.post<{ ok?: boolean; result?: AbandonedCartNotifyResult }>(
+      '/admin/automations/abandoned-cart/notify/',
+      null,
+      { params },
+    )
+  },
+}
+
+export const followUpsSellerApi = {
+  list(params?: { kind?: string; status?: string; q?: string }) {
+    return client.get<{ results?: OpsFollowUp[]; count?: number }>('/seller/follow-ups/', { params })
+  },
+  sync() {
+    return client.post<{ created?: number; updated?: number; synced_at?: string }>('/seller/follow-ups/sync/')
+  },
+  patch(id: number, data: { status?: string; note?: string }) {
+    return client.patch(`/seller/follow-ups/${id}/`, data)
   },
 }

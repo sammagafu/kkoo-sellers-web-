@@ -20,6 +20,7 @@
         </div>
         <b-button variant="primary" @click="openCreate">Create campaign</b-button>
         <b-button variant="outline-secondary" :disabled="loading" @click="load">Refresh</b-button>
+        <router-link class="btn btn-outline-success btn-sm" :to="{ name: 'admin.whatsapp-broadcasts' }">WhatsApp offers</router-link>
         <router-link class="btn btn-outline-warning btn-sm" :to="{ name: 'admin.flash-sales' }">Flash sales</router-link>
         <router-link class="btn btn-outline-secondary btn-sm" :to="{ name: 'admin.promotions' }">Discount promos</router-link>
       </div>

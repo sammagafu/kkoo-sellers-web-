@@ -35,6 +35,13 @@
           <Icon icon="solar:bell-bing-broken" class="fs-20" />
         </span>
         <div class="flex-grow-1 min-w-0">
+          <img
+            v-if="notificationImage(n)"
+            :src="notificationImage(n) || undefined"
+            alt=""
+            class="rounded mb-2"
+            style="width: 100%; max-height: 140px; object-fit: cover;"
+          />
           <div class="d-flex justify-content-between align-items-start gap-2">
             <strong class="text-body">{{ n.title || 'Notification' }}</strong>
             <small class="text-muted flex-shrink-0">{{ formatDate(n.created_at) }}</small>
@@ -81,6 +88,11 @@ function formatDate(iso?: string) {
   if (!iso) return ''
   const d = new Date(iso)
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+}
+
+function notificationImage(n: { data?: Record<string, unknown> }) {
+  const raw = n.data?.image_url ?? n.data?.image
+  return typeof raw === 'string' && raw.trim() ? raw.trim() : ''
 }
 
 function orderLink(n: { data?: Record<string, unknown> }) {

@@ -224,8 +224,14 @@
                   </b-form-group>
                 </b-col>
                 <b-col md="6">
-                  <b-form-group label="Prep time (minutes)" label-for="prep_time_minutes">
+                  <b-form-group
+                    :label="form.seller_type === 'hotel' ? 'Typical room ready time (minutes)' : 'Prep time (minutes)'"
+                    label-for="prep_time_minutes"
+                  >
                     <b-form-input id="prep_time_minutes" v-model.number="form.prep_time_minutes" type="number" min="0" />
+                    <p v-if="form.seller_type === 'hotel'" class="small text-muted mb-0 mt-1">
+                      Minutes after you confirm a stay. Guests see this if you skip picking a ready time.
+                    </p>
                   </b-form-group>
                 </b-col>
                 <b-col md="6">

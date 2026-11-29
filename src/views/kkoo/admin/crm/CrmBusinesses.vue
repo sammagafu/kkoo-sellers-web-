@@ -1,7 +1,7 @@
 <template>
   <VerticalLayout>
     <b-card title="Businesses">
-      <p class="text-muted mb-3">SME businesses (multi-tenant). Each business has its own customers, products, invoices, and debts.</p>
+      <p class="text-muted mb-3">SME businesses (multi-tenant). Each business has its own customers, products, and invoices.</p>
       <div class="d-flex flex-wrap gap-2 mb-3">
         <b-button variant="primary" size="sm" :to="{ name: 'admin.crm.onboarding' }">Register company</b-button>
         <b-button variant="outline-primary" size="sm" @click="showAddModal = true">Quick add</b-button>

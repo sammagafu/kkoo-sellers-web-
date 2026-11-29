@@ -145,7 +145,7 @@ export const crmApi = {
     return client.post(`${prefix}/invoices/${id}/send-reminder/`)
   },
 
-  // Debts (deni)
+  // Debts
   getDebts(params?: { business_id?: number; customer_id?: number; status?: string; page?: number; page_size?: number }) {
     return client.get(`${prefix}/debts/`, { params })
   },
@@ -330,6 +330,38 @@ export const crmApi = {
   },
   deleteRecurringInvoice(id: number | string) {
     return client.delete(`${prefix}/recurring-invoices/${id}/`)
+  },
+
+  getWhatsAppConnection(params?: { business_id?: number }) {
+    return client.get(`${prefix}/whatsapp/connection/`, { params })
+  },
+  whatsappCampaignNewArrivals(data: {
+    language?: string
+    deliver?: boolean
+    limit?: number
+    message?: string
+    business_id?: number
+  }) {
+    const { business_id, ...body } = data
+    return client.post(
+      `${prefix}/whatsapp/campaigns/new-arrivals/`,
+      { deliver: true, ...body },
+      { params: business_id != null ? { business_id } : undefined, timeout: 180000 },
+    )
+  },
+  whatsappCampaignBroadcast(data: {
+    message?: string
+    language?: string
+    segment?: string
+    deliver?: boolean
+    business_id?: number
+  }) {
+    const { business_id, ...body } = data
+    return client.post(
+      `${prefix}/whatsapp/campaigns/broadcast/`,
+      { deliver: true, ...body },
+      { params: business_id != null ? { business_id } : undefined, timeout: 180000 },
+    )
   },
 
   // Admin CRM pricing (staff only)

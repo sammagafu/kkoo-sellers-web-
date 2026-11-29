@@ -45,6 +45,7 @@ const adminMenu: MenuItemType[] = [
     children: [
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-automations', label: 'Automations', route: { name: 'admin.automations' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-returns', label: 'Returns', route: { name: 'admin.returns' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-disputes', label: 'Disputes', route: { name: 'admin.disputes' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-logistics', label: 'Drivers', route: { name: 'admin.logistics' }, parentKey: 'admin-hub-workbench' },
@@ -108,6 +109,7 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-whatsapp-broadcasts', label: 'WhatsApp offers', route: { name: 'admin.whatsapp-broadcasts' }, parentKey: 'admin-hub-growth-marketing' },
+          { key: 'admin-ml-insights', label: 'ML insights', route: { name: 'admin.ml-insights' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-seller-help-tour', label: 'Seller help tour', route: { name: 'admin.seller-help-tour' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-ride-promotions', label: 'Delivery fee discounts', route: { name: 'admin.ride-promotions' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-promotion-bundles', label: 'Bundle deals', route: { name: 'admin.promotions.bundles' }, parentKey: 'admin-hub-growth-marketing' },
@@ -191,8 +193,8 @@ const adminMenu: MenuItemType[] = [
 ]
 
 /**
- * Sellers operate on biz.kkooapp.co.tz — admin-web only offers a portal handoff,
- * never platform ops or dead seller.* router links.
+ * Sellers operate primarily on biz.kkooapp.co.tz — admin-web offers portal handoff
+ * plus live seller ops that still run here (follow-ups).
  */
 const sellerPortalMenu: MenuItemType[] = [
   { key: 'seller-section', label: 'SELLER', isTitle: true },
@@ -203,6 +205,18 @@ const sellerPortalMenu: MenuItemType[] = [
     url: bizSellerDashboardUrl,
     target: '_self',
     badge: { variant: 'primary', text: 'Biz' },
+  },
+  {
+    key: 'seller-follow-ups',
+    icon: 'solar:clipboard-list-broken',
+    label: 'Follow-ups',
+    route: { name: 'seller.follow-ups' },
+  },
+  {
+    key: 'seller-ml-insights',
+    icon: 'solar:chart-2-broken',
+    label: 'Buyer insights',
+    route: { name: 'seller.ml-insights' },
   },
   {
     key: 'seller-account',

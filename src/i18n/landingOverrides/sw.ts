@@ -135,7 +135,7 @@ export default {
     sellerFeature3Title: 'Takwimu zinazosema ukweli',
     sellerFeature3Desc:
       'Bidhaa zinazouzwa, wateja wanaorudi, kilele chako, faida yako — data halisi kwenye simu.',
-    sellerFeature4Title: 'CRM, deni na ankara',
+    sellerFeature4Title: 'CRM na ankara',
     sellerFeature4Desc:
       'Kila mnunuzi kwenye rekodi yako — historia, salio, agizo la mwisho. Ankara kutoka simu. Acha daftari.',
     sellerFeature5Title: 'Hifadhi chini ya udhibiti',

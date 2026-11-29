@@ -116,6 +116,20 @@
         <b-form-group label="Status">
           <b-form-select v-model="selectedStatus" :options="subOrderStatusOptions" />
         </b-form-group>
+        <b-form-group v-if="showReadyChips" label="When will it be ready?">
+          <p class="small text-muted">The customer sees this time in the app.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <b-button
+              v-for="m in readyOptions"
+              :key="m"
+              size="sm"
+              :variant="readyMinutes === m ? 'primary' : 'outline-primary'"
+              @click="readyMinutes = m"
+            >
+              {{ m === 0 ? 'Ready now' : `${m} min` }}
+            </b-button>
+          </div>
+        </b-form-group>
         <b-form-group label="Note to buyer">
           <b-form-textarea v-model="sellerNotes" rows="2" placeholder="Optional message for the customer" />
         </b-form-group>
@@ -204,6 +218,9 @@ const sellerNotes = ref('')
 const cancelReason = ref('')
 const statusUpdating = ref(false)
 const statusError = ref('')
+const readyOptions = [0, 15, 30, 45, 60, 90, 120]
+const readyMinutes = ref(30)
+const showReadyChips = computed(() => ['confirmed', 'preparing', 'ready'].includes(selectedStatus.value))
 
 const sellerId = computed(() => Number((auth.user as { id?: number })?.id) || 0)
 const orderRef = computed(() => resolveOrderRef(order.value) ?? orderRefParam.value)
@@ -378,6 +395,7 @@ function openStatusModal() {
   selectedStatus.value = String(subOrder.value?.status ?? '')
   sellerNotes.value = String(subOrder.value?.seller_notes ?? '')
   cancelReason.value = String(subOrder.value?.cancel_reason ?? '')
+  readyMinutes.value = 30
   statusError.value = ''
   showStatusModal.value = true
 }
@@ -387,12 +405,15 @@ async function submitStatus() {
   statusUpdating.value = true
   statusError.value = ''
   try {
-    const payload: { status: string; seller_notes?: string; cancel_reason?: string } = {
+    const payload: { status: string; seller_notes?: string; cancel_reason?: string; estimated_ready_at?: string } = {
       status: selectedStatus.value,
     }
     if (sellerNotes.value.trim()) payload.seller_notes = sellerNotes.value.trim()
     if (selectedStatus.value === 'cancelled' && cancelReason.value.trim()) {
       payload.cancel_reason = cancelReason.value.trim()
+    }
+    if (showReadyChips.value) {
+      payload.estimated_ready_at = new Date(Date.now() + readyMinutes.value * 60_000).toISOString()
     }
     const { data } = await ordersUserApi.updateSubOrderStatus(orderRef.value, sellerId.value, payload)
     const updated = (data as { sub_order?: Record<string, unknown> })?.sub_order
