@@ -39,6 +39,11 @@
               <b-table v-if="edges.length" :items="edges" :fields="edgeFields" striped responsive />
               <EmptyState v-else title="No co-purchase edges" message="Sync, then optionally filter by product." />
             </b-tab>
+            <b-tab title="Hotspots">
+              <p class="text-muted small mt-3 mb-2">Platform delivery demand clusters (read-only). Useful for staffing and coverage.</p>
+              <b-table v-if="hotspots.length" :items="hotspots" :fields="hotspotFields" striped responsive />
+              <EmptyState v-else title="No hotspots" message="Ask platform admin to sync geo hotspots, then refresh." />
+            </b-tab>
           </b-tabs>
         </b-card>
       </b-col>
@@ -58,6 +63,7 @@ import { onMounted, ref } from 'vue'
 import {
   mlInsightsSellerApi,
   type MlBuyerSegment,
+  type MlGeoHotspot,
   type MlSegmentMember,
   type ProductCoPurchaseEdge,
 } from '@/api/mlInsights'
@@ -68,6 +74,7 @@ const error = ref('')
 const syncSummary = ref('')
 const segments = ref<MlBuyerSegment[]>([])
 const edges = ref<ProductCoPurchaseEdge[]>([])
+const hotspots = ref<MlGeoHotspot[]>([])
 const productIdFilter = ref('')
 const showMembers = ref(false)
 const members = ref<MlSegmentMember[]>([])
@@ -87,6 +94,15 @@ const edgeFields = [
   { key: 'confidence', label: 'Confidence' },
   { key: 'lift', label: 'Lift' },
 ]
+const hotspotFields = [
+  { key: 'actor_type', label: 'Actor' },
+  { key: 'event_type', label: 'Event' },
+  { key: 'cell', label: 'Cell' },
+  { key: 'member_count', label: 'Cells' },
+  { key: 'event_count', label: 'Events' },
+  { key: 'center_lat', label: 'Lat' },
+  { key: 'center_lng', label: 'Lng' },
+]
 const memberFields = [
   { key: 'user_id', label: 'User' },
   { key: 'recency_days', label: 'Recency' },
@@ -99,8 +115,12 @@ async function refresh() {
   loading.value = true
   error.value = ''
   try {
-    const { data } = await mlInsightsSellerApi.listSegments()
+    const [{ data }, hot] = await Promise.all([
+      mlInsightsSellerApi.listSegments(),
+      mlInsightsSellerApi.listHotspots(),
+    ])
     segments.value = data.segments ?? []
+    hotspots.value = hot.data.hotspots ?? []
     await loadCoPurchase()
   } catch (e: any) {
     error.value = e?.response?.data?.error || e?.message || 'Failed to load'

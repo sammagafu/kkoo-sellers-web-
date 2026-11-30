@@ -2,6 +2,37 @@
   <VerticalLayout>
     <b-button variant="outline-secondary" size="sm" class="mb-3" :to="{ name: 'seller.crm.dashboard' }">← CRM Dashboard</b-button>
 
+    <b-card title="Locations" class="mb-3">
+      <p class="text-muted small">
+        Each location is a CRM company you can switch in the top bar. Inventory and invoices stay separate per location.
+      </p>
+      <b-alert v-if="locationError" variant="danger" show>{{ locationError }}</b-alert>
+      <b-table v-if="locations.length" :items="locations" :fields="locationFields" striped small class="mb-3">
+        <template #cell(actions)="data">
+          <b-button
+            size="sm"
+            variant="outline-primary"
+            :disabled="selectingLocation === data.item.id"
+            @click="selectLocation(data.item.id)"
+          >
+            {{ activeBusinessId === data.item.id ? 'Active' : 'Switch' }}
+          </b-button>
+        </template>
+      </b-table>
+      <p v-else-if="locationsLoading" class="text-muted small">Loading locations…</p>
+      <div class="d-flex flex-wrap align-items-end gap-2">
+        <b-form-group label="New location name" class="mb-0">
+          <b-form-input v-model="newLocationName" placeholder="Kariakoo branch" style="min-width: 180px" />
+        </b-form-group>
+        <b-form-group label="Area / address" class="mb-0">
+          <b-form-input v-model="newLocationArea" placeholder="Dar es Salaam" style="min-width: 160px" />
+        </b-form-group>
+        <b-button variant="primary" size="sm" :disabled="creatingLocation || !newLocationName.trim()" @click="createLocation">
+          {{ creatingLocation ? 'Creating…' : 'Add location' }}
+        </b-button>
+      </div>
+    </b-card>
+
     <b-card v-if="business" title="Team">
       <b-alert v-if="forbiddenMessage" variant="warning" show>{{ forbiddenMessage }}</b-alert>
       <template v-else>
@@ -120,6 +151,7 @@ const {
   crmRoleDisplay,
   canManageCrmTeam,
   loadWorkspace,
+  selectCompany,
   loading: workspaceLoading,
 } = useCrmWorkspace()
 
@@ -127,6 +159,20 @@ const canManageTeam = computed(() => canManageCrmTeam())
 const business = computed(() => activeBusiness.value as Record<string, unknown> | null)
 const activeTab = ref(0)
 const forbiddenMessage = ref('')
+
+const locations = ref<{ id: number; name: string; location?: string; plan?: string }[]>([])
+const locationsLoading = ref(false)
+const locationError = ref('')
+const newLocationName = ref('')
+const newLocationArea = ref('')
+const creatingLocation = ref(false)
+const selectingLocation = ref<number | null>(null)
+const locationFields = [
+  { key: 'name', label: 'Name' },
+  { key: 'location', label: 'Area' },
+  { key: 'plan', label: 'Plan' },
+  { key: 'actions', label: '' },
+]
 
 const members = ref<{ user_id: number; user_name?: string; role?: string }[]>([])
 const membersLoading = ref(false)
@@ -173,6 +219,65 @@ function formatInvitationDate(createdAt: unknown): string {
   if (createdAt == null || createdAt === '') return '—'
   const d = typeof createdAt === 'string' ? new Date(createdAt) : null
   return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString(undefined, { dateStyle: 'short' }) : '—'
+}
+
+async function loadLocations() {
+  locationsLoading.value = true
+  locationError.value = ''
+  try {
+    const { data } = await crmApi.getBusinesses({ page_size: 100 })
+    const raw = data as { results?: { id: number; name?: string; location?: string; plan?: string }[] }
+    const list = Array.isArray(raw?.results) ? raw.results : Array.isArray(data) ? (data as { id: number; name?: string; location?: string; plan?: string }[]) : []
+    locations.value = list.map((b) => ({
+      id: Number(b.id),
+      name: String(b.name ?? b.id),
+      location: b.location ? String(b.location) : '',
+      plan: b.plan ? String(b.plan) : '',
+    }))
+  } catch (e: unknown) {
+    locationError.value = (e as { response?: { data?: { error?: string } }; message?: string }).response?.data?.error
+      || (e as { message?: string }).message
+      || 'Failed to load locations'
+    locations.value = []
+  } finally {
+    locationsLoading.value = false
+  }
+}
+
+async function createLocation() {
+  const name = newLocationName.value.trim()
+  if (!name) return
+  creatingLocation.value = true
+  locationError.value = ''
+  try {
+    await crmApi.createBusiness({
+      name,
+      location: newLocationArea.value.trim() || undefined,
+      currency: 'TZS',
+    })
+    newLocationName.value = ''
+    newLocationArea.value = ''
+    await loadWorkspace(true)
+    await loadLocations()
+  } catch (e: unknown) {
+    locationError.value = (e as { response?: { data?: { error?: string } }; message?: string }).response?.data?.error
+      || (e as { message?: string }).message
+      || 'Could not create location'
+  } finally {
+    creatingLocation.value = false
+  }
+}
+
+async function selectLocation(id: number) {
+  selectingLocation.value = id
+  locationError.value = ''
+  try {
+    await selectCompany(id)
+  } catch (e: unknown) {
+    locationError.value = (e as { message?: string }).message || 'Could not switch location'
+  } finally {
+    selectingLocation.value = null
+  }
 }
 
 async function loadMembers() {
@@ -333,6 +438,7 @@ watch(activeBusinessId, () => {
 
 onMounted(async () => {
   await loadWorkspace()
+  await loadLocations()
   if (businessId.value !== undefined) {
     loadMembers()
     loadInvitations()

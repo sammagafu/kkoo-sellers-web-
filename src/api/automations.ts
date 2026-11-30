@@ -24,3 +24,13 @@ export const automationsAdminApi = {
     )
   },
 }
+
+export const automationsSellerApi = {
+  notifyAbandonedCarts(params?: { limit?: number }) {
+    return client.post<{ ok?: boolean; result?: Record<string, number> }>(
+      '/seller/automations/abandoned-cart/notify/',
+      null,
+      { params },
+    )
+  },
+}

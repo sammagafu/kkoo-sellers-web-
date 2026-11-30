@@ -113,4 +113,7 @@ export const mlInsightsSellerApi = {
       { params },
     )
   },
+  listHotspots(params?: { actor_type?: string; event_type?: string }) {
+    return client.get<{ hotspots?: MlGeoHotspot[]; count?: number }>('/seller/ml/hotspots/', { params })
+  },
 }

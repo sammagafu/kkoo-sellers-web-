@@ -135,6 +135,10 @@ export const crmApi = {
   createInvoice(data: Record<string, unknown>) {
     return client.post(`${prefix}/invoices/`, data)
   },
+  /** Counter / POS checkout — same CreateInvoice handler with sale_source=pos. */
+  posCheckout(data: Record<string, unknown>) {
+    return client.post(`${prefix}/pos/checkout/`, { ...data, sale_source: 'pos' })
+  },
   updateInvoice(id: number | string, data: Record<string, unknown>) {
     return client.put(`${prefix}/invoices/${id}/`, data)
   },

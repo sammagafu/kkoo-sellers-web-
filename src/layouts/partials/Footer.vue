@@ -66,7 +66,7 @@
             Powered by <strong class="footer-text footer-text--sm">kkooapps</strong>
             <span class="footer__sep" aria-hidden="true">·</span>
             Developed by
-            <a href="https://neotelabs.com" target="_blank" rel="noopener noreferrer" class="footer-agency">Neotelabs Digital Agency</a>
+            <a href="http://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer" class="footer-agency">Neotelabs Digital Agency</a>
           </p>
         </div>
       </div>

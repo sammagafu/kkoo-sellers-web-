@@ -43,6 +43,8 @@ const adminMenu: MenuItemType[] = [
     icon: 'solar:clipboard-list-broken',
     label: 'Workbench',
     children: [
+      { key: 'admin-cs', label: 'Customer care', route: { name: 'admin.cs.workbench' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs-team', label: 'CS team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-automations', label: 'Automations', route: { name: 'admin.automations' }, parentKey: 'admin-hub-workbench' },
@@ -207,6 +209,12 @@ const sellerPortalMenu: MenuItemType[] = [
     badge: { variant: 'primary', text: 'Biz' },
   },
   {
+    key: 'seller-pos',
+    icon: 'solar:calculator-broken',
+    label: 'POS',
+    route: { name: 'seller.pos' },
+  },
+  {
     key: 'seller-follow-ups',
     icon: 'solar:clipboard-list-broken',
     label: 'Follow-ups',
@@ -217,6 +225,30 @@ const sellerPortalMenu: MenuItemType[] = [
     icon: 'solar:chart-2-broken',
     label: 'Buyer insights',
     route: { name: 'seller.ml-insights' },
+  },
+  {
+    key: 'seller-automations',
+    icon: 'solar:bolt-broken',
+    label: 'Automations',
+    route: { name: 'seller.automations' },
+  },
+  {
+    key: 'seller-promotions',
+    icon: 'solar:tag-price-broken',
+    label: 'Shop offers',
+    route: { name: 'seller.promotions' },
+  },
+  {
+    key: 'seller-referral-rewards',
+    icon: 'solar:gift-broken',
+    label: 'Referrals',
+    route: { name: 'seller.referral-rewards' },
+  },
+  {
+    key: 'seller-gift-vouchers',
+    icon: 'solar:card-broken',
+    label: 'Gift vouchers',
+    route: { name: 'seller.gift-vouchers' },
   },
   {
     key: 'seller-account',

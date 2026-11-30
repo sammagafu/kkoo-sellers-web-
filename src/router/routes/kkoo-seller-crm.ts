@@ -3,8 +3,13 @@ import { kkooMeta } from './kkoo-meta'
 
 export const kkooSellerCrmRoutes = [
   { path: '/seller/hotel', name: 'seller.hotel', meta: { title: setTitle('Hotel operations'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/verticals/SellerVerticalHotel.vue') },
+  { path: '/seller/pos', name: 'seller.pos', meta: { title: setTitle('POS'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerPos.vue') },
   { path: '/seller/follow-ups', name: 'seller.follow-ups', meta: { title: setTitle('Follow-ups'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/FollowUps.vue') },
   { path: '/seller/ml-insights', name: 'seller.ml-insights', meta: { title: setTitle('Buyer insights'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/MlInsights.vue') },
+  { path: '/seller/automations', name: 'seller.automations', meta: { title: setTitle('Automations'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerAutomations.vue') },
+  { path: '/seller/promotions', name: 'seller.promotions', meta: { title: setTitle('Shop offers'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerPromotions.vue') },
+  { path: '/seller/referral-rewards', name: 'seller.referral-rewards', meta: { title: setTitle('Referral & Rewards'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/ReferralRewards.vue') },
+  { path: '/seller/gift-vouchers', name: 'seller.gift-vouchers', meta: { title: setTitle('Gift vouchers'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerGiftVouchers.vue') },
   { path: '/seller/crm', name: 'seller.crm.dashboard', meta: { title: setTitle('CRM'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/crm/SellerCrmDashboard.vue') },
   { path: '/seller/crm/whatsapp', name: 'seller.crm.whatsapp', meta: { title: setTitle('WhatsApp'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/crm/SellerCrmWhatsApp.vue') },
   { path: '/seller/crm/customers', name: 'seller.crm.customers', meta: { title: setTitle('Customers'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/crm/SellerCrmCustomers.vue') },

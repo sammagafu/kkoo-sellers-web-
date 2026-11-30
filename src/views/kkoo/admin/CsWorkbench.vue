@@ -1,0 +1,407 @@
+<template>
+  <VerticalLayout>
+    <b-row>
+      <b-col cols="12" lg="5" class="mb-3">
+        <b-card title="Customer lookup">
+          <p class="text-muted small">
+            Search by phone, order number, UUID, or payment TXN — then open or create a case.
+          </p>
+          <div class="d-flex gap-2 mb-3">
+            <b-form-input
+              v-model="lookupQ"
+              placeholder="+255… / order # / UUID / TXN"
+              @keyup.enter="runLookup"
+            />
+            <b-button variant="primary" :disabled="looking" @click="runLookup">
+              {{ looking ? '…' : 'Search' }}
+            </b-button>
+          </div>
+          <p v-if="lookupError" class="text-danger small">{{ lookupError }}</p>
+
+          <div v-if="lookup?.needs_disambiguation" class="mb-3">
+            <p class="fw-semibold mb-2">Multiple people matched — pick one:</p>
+            <div
+              v-for="u in lookup.users || []"
+              :key="String(u.id)"
+              class="border rounded p-2 mb-2 d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <div class="fw-semibold">{{ u.name || `User #${u.id}` }}</div>
+                <div class="text-muted small">{{ u.phone_number }}</div>
+              </div>
+              <b-button size="sm" variant="outline-primary" @click="lookupQ = String(u.phone_number || u.id); runLookup()">
+                Select
+              </b-button>
+            </div>
+          </div>
+
+          <div v-else-if="lookup">
+            <div v-if="lookup.user" class="mb-3 p-2 border rounded">
+              <div class="fw-semibold">
+                <router-link
+                  v-if="lookup.user.id"
+                  :to="{ name: 'admin.users.detail', params: { id: String(lookup.user.id) } }"
+                >
+                  {{ lookup.user.name || `User #${lookup.user.id}` }}
+                </router-link>
+                <span v-else>{{ lookup.user.name || 'Customer' }}</span>
+              </div>
+              <div class="text-muted small">{{ lookup.user.phone_number }} · {{ lookup.user.account_status }}</div>
+            </div>
+
+            <h6 class="text-muted text-uppercase small">Orders</h6>
+            <div v-if="!(lookup.orders || []).length" class="text-muted small mb-3">No orders</div>
+            <div
+              v-for="o in lookup.orders || []"
+              :key="'o-' + o.id"
+              class="border rounded p-2 mb-2 d-flex justify-content-between gap-2"
+            >
+              <div>
+                <div class="fw-semibold">{{ o.order_number || o.id }}</div>
+                <div class="text-muted small">{{ o.status }} · {{ o.payment_status }} · {{ o.total_amount }}</div>
+              </div>
+              <div class="d-flex flex-column gap-1">
+                <b-button
+                  size="sm"
+                  variant="outline-primary"
+                  :to="{ name: 'admin.orders.detail', params: { id: String(o.order_number || o.id) } }"
+                >
+                  Open
+                </b-button>
+                <b-button size="sm" variant="outline-success" @click="prefillFromOrder(o)">Case</b-button>
+              </div>
+            </div>
+
+            <h6 class="text-muted text-uppercase small mt-3">Payments / receipts</h6>
+            <div v-if="!(lookup.payments || []).length && !(lookup.receipts || []).length" class="text-muted small mb-2">
+              None
+            </div>
+            <div
+              v-for="p in lookup.payments || []"
+              :key="'p-' + p.id"
+              class="small border-bottom py-1"
+            >
+              TXN {{ p.reference }} · {{ p.status }} · {{ p.amount }}
+            </div>
+            <div
+              v-for="r in lookup.receipts || []"
+              :key="'r-' + r.id"
+              class="small border-bottom py-1"
+            >
+              Receipt {{ r.payment_ref }} · {{ r.amount }} {{ r.currency }}
+              <span v-if="r.is_test" class="badge bg-warning text-dark ms-1">TEST</span>
+            </div>
+
+            <h6 class="text-muted text-uppercase small mt-3">Open cases</h6>
+            <div v-if="!(lookup.open_cases || []).length" class="text-muted small">None</div>
+            <router-link
+              v-for="cs in lookup.open_cases || []"
+              :key="'c-' + cs.id"
+              :to="{ name: 'admin.cs.cases.detail', params: { id: String(cs.id) } }"
+              class="d-block border rounded p-2 mb-2 text-decoration-none"
+            >
+              <span class="fw-semibold">{{ cs.case_number }}</span> — {{ cs.subject }}
+              <span class="badge bg-secondary ms-1">{{ cs.status }}</span>
+            </router-link>
+          </div>
+        </b-card>
+
+        <b-card title="New case" class="mt-3">
+          <b-form-group label="Subject" class="mb-2">
+            <b-form-input v-model="newCase.subject" placeholder="e.g. Payment not reflected" />
+          </b-form-group>
+          <b-form-group label="Description" class="mb-2">
+            <b-form-textarea v-model="newCase.description" rows="3" />
+          </b-form-group>
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <b-form-select v-model="newCase.category" :options="categoryOptions" class="w-auto" />
+            <b-form-select v-model="newCase.priority" :options="priorityOptions" class="w-auto" />
+            <b-form-select v-model="newCase.channel" :options="channelOptions" class="w-auto" />
+          </div>
+          <b-form-group label="Payment TXN (optional)" class="mb-2">
+            <b-form-input v-model="newCase.payment_ref" />
+          </b-form-group>
+          <b-button variant="success" :disabled="creating || !newCase.subject.trim()" @click="createCase">
+            {{ creating ? 'Creating…' : 'Create case' }}
+          </b-button>
+          <p v-if="createError" class="text-danger small mt-2 mb-0">{{ createError }}</p>
+        </b-card>
+      </b-col>
+
+      <b-col cols="12" lg="7">
+        <b-card>
+          <template #header>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <span class="fw-semibold">Cases</span>
+              <div class="d-flex flex-wrap gap-2">
+                <router-link :to="{ name: 'admin.cs.team' }" class="btn btn-sm btn-outline-secondary">
+                  CS team
+                </router-link>
+                <b-button size="sm" variant="outline-secondary" :pressed="mineOnly" @click="mineOnly = !mineOnly; loadCases()">
+                  Mine
+                </b-button>
+                <b-button size="sm" variant="primary" @click="loadCases">Refresh</b-button>
+              </div>
+            </div>
+          </template>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <b-form-input
+              v-model="caseSearch"
+              placeholder="Filter cases…"
+              class="w-auto"
+              style="max-width: 200px"
+              @keyup.enter="loadCases"
+            />
+            <b-form-select v-model="statusFilter" :options="statusOptions" class="w-auto" @change="loadCases" />
+            <b-form-select v-model="priorityFilter" :options="priorityFilterOptions" class="w-auto" @change="loadCases" />
+          </div>
+          <b-table v-if="cases.length" :items="cases" :fields="fields" striped responsive small>
+            <template #cell(case)="row">
+              <router-link :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }">
+                {{ row.item.case_number }}
+              </router-link>
+              <div class="text-muted small">{{ row.item.subject }}</div>
+            </template>
+            <template #cell(customer)="row">
+              <div>{{ row.item.customer_name || row.item.customer?.name || '—' }}</div>
+              <div class="text-muted small">{{ row.item.customer_phone || row.item.customer?.phone_number || '' }}</div>
+            </template>
+            <template #cell(status)="row">
+              <b-badge :variant="statusVariant(row.item.status)">{{ row.item.status }}</b-badge>
+            </template>
+            <template #cell(assignee)="row">
+              <span v-if="row.item.assignee?.name">{{ row.item.assignee.name }}</span>
+              <span v-else-if="row.item.assigned_to_user_id">#{{ row.item.assigned_to_user_id }}</span>
+              <span v-else class="text-muted">—</span>
+            </template>
+            <template #cell(actions)="row">
+              <b-button
+                v-if="row.item.status !== 'resolved' && row.item.status !== 'closed'"
+                size="sm"
+                variant="outline-info"
+                class="me-1"
+                @click="assignMe(row.item)"
+              >
+                Assign me
+              </b-button>
+              <b-button
+                size="sm"
+                variant="outline-primary"
+                :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }"
+              >
+                Open
+              </b-button>
+            </template>
+          </b-table>
+          <p v-else-if="casesLoading" class="text-muted">Loading…</p>
+          <p v-else-if="casesError" class="text-danger">{{ casesError }}</p>
+          <EmptyState v-else />
+        </b-card>
+      </b-col>
+    </b-row>
+  </VerticalLayout>
+</template>
+
+<script setup lang="ts">
+import VerticalLayout from '@/layouts/VerticalLayout.vue'
+import EmptyState from '@/components/EmptyState.vue'
+import { onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { supportCsApi, type CsLookupResult, type SupportCase } from '@/api/supportCs'
+import { formatApiError } from '@/utils/formatApiError'
+
+const router = useRouter()
+
+const lookupQ = ref('')
+const looking = ref(false)
+const lookupError = ref('')
+const lookup = ref<CsLookupResult | null>(null)
+
+const cases = ref<SupportCase[]>([])
+const casesLoading = ref(false)
+const casesError = ref('')
+const caseSearch = ref('')
+const statusFilter = ref('open')
+const priorityFilter = ref('all')
+const mineOnly = ref(false)
+
+const creating = ref(false)
+const createError = ref('')
+const newCase = reactive({
+  subject: '',
+  description: '',
+  category: 'order',
+  priority: 'normal',
+  channel: 'phone',
+  payment_ref: '',
+  customer_user_id: null as number | null,
+  customer_phone: '',
+  customer_name: '',
+  order_id: null as number | null,
+  order_number: '',
+  order_uuid: '',
+})
+
+const statusOptions = [
+  { value: 'open', text: 'Open' },
+  { value: 'in_progress', text: 'In progress' },
+  { value: 'waiting_customer', text: 'Waiting customer' },
+  { value: 'resolved', text: 'Resolved' },
+  { value: 'closed', text: 'Closed' },
+  { value: 'all', text: 'All' },
+]
+const priorityFilterOptions = [
+  { value: 'all', text: 'All priorities' },
+  { value: 'urgent', text: 'Urgent' },
+  { value: 'high', text: 'High' },
+  { value: 'normal', text: 'Normal' },
+  { value: 'low', text: 'Low' },
+]
+const priorityOptions = [
+  { value: 'low', text: 'Low' },
+  { value: 'normal', text: 'Normal' },
+  { value: 'high', text: 'High' },
+  { value: 'urgent', text: 'Urgent' },
+]
+const categoryOptions = [
+  { value: 'order', text: 'Order' },
+  { value: 'payment', text: 'Payment' },
+  { value: 'ride', text: 'Ride' },
+  { value: 'delivery', text: 'Delivery' },
+  { value: 'account', text: 'Account' },
+  { value: 'other', text: 'Other' },
+]
+const channelOptions = [
+  { value: 'phone', text: 'Phone' },
+  { value: 'whatsapp', text: 'WhatsApp' },
+  { value: 'in_app', text: 'In-app' },
+  { value: 'email', text: 'Email' },
+  { value: 'other', text: 'Other' },
+]
+
+const fields = [
+  { key: 'case', label: 'Case' },
+  { key: 'customer', label: 'Customer' },
+  { key: 'category', label: 'Category' },
+  { key: 'priority', label: 'Priority' },
+  { key: 'status', label: 'Status' },
+  { key: 'assignee', label: 'Assignee' },
+  { key: 'actions', label: '' },
+]
+
+function statusVariant(status?: string) {
+  switch ((status || '').toLowerCase()) {
+    case 'open':
+      return 'warning'
+    case 'in_progress':
+      return 'info'
+    case 'waiting_customer':
+      return 'secondary'
+    case 'resolved':
+      return 'success'
+    case 'closed':
+      return 'dark'
+    default:
+      return 'light'
+  }
+}
+
+async function runLookup() {
+  const q = lookupQ.value.trim()
+  if (!q) return
+  looking.value = true
+  lookupError.value = ''
+  try {
+    const { data } = await supportCsApi.lookup(q)
+    lookup.value = data
+    if (data.user && typeof data.user.id === 'number') {
+      newCase.customer_user_id = data.user.id
+      newCase.customer_phone = String(data.user.phone_number || '')
+      newCase.customer_name = String(data.user.name || '')
+    }
+    if ((data.orders || []).length === 1) {
+      prefillFromOrder(data.orders![0])
+    }
+    if ((data.payments || []).length === 1 && !newCase.payment_ref) {
+      newCase.payment_ref = String(data.payments![0].reference || '')
+    }
+  } catch (e) {
+    lookupError.value = formatApiError(e, 'Lookup failed')
+    lookup.value = null
+  } finally {
+    looking.value = false
+  }
+}
+
+function prefillFromOrder(o: Record<string, unknown>) {
+  newCase.order_id = Number(o.id) || null
+  newCase.order_number = String(o.order_number || '')
+  newCase.order_uuid = String(o.uuid || '')
+  if (!newCase.subject.trim()) {
+    newCase.subject = `Help with order ${newCase.order_number || o.id}`
+  }
+  newCase.category = 'order'
+}
+
+async function createCase() {
+  creating.value = true
+  createError.value = ''
+  try {
+    const { data } = await supportCsApi.createCase({
+      subject: newCase.subject.trim(),
+      description: newCase.description.trim(),
+      category: newCase.category,
+      priority: newCase.priority,
+      channel: newCase.channel,
+      payment_ref: newCase.payment_ref.trim() || undefined,
+      customer_user_id: newCase.customer_user_id || undefined,
+      customer_phone: newCase.customer_phone || undefined,
+      customer_name: newCase.customer_name || undefined,
+      order_id: newCase.order_id || undefined,
+      order_number: newCase.order_number || undefined,
+      order_uuid: newCase.order_uuid || undefined,
+      lookup_q: lookupQ.value.trim() || undefined,
+    })
+    if (data.id) {
+      await supportCsApi.patchCase(data.id, { assign_to_me: true }).catch(() => undefined)
+      await router.push({ name: 'admin.cs.cases.detail', params: { id: String(data.id) } })
+    }
+  } catch (e) {
+    createError.value = formatApiError(e, 'Could not create case')
+  } finally {
+    creating.value = false
+  }
+}
+
+async function loadCases() {
+  casesLoading.value = true
+  casesError.value = ''
+  try {
+    const { data } = await supportCsApi.listCases({
+      status: statusFilter.value,
+      priority: priorityFilter.value,
+      q: caseSearch.value.trim() || undefined,
+      mine: mineOnly.value,
+    })
+    cases.value = data.results || []
+  } catch (e) {
+    casesError.value = formatApiError(e, 'Failed to load cases')
+    cases.value = []
+  } finally {
+    casesLoading.value = false
+  }
+}
+
+async function assignMe(row: SupportCase) {
+  try {
+    await supportCsApi.patchCase(row.id, { assign_to_me: true })
+    await loadCases()
+  } catch (e) {
+    casesError.value = formatApiError(e, 'Assign failed')
+  }
+}
+
+onMounted(() => {
+  void loadCases()
+})
+</script>

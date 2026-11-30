@@ -1,0 +1,132 @@
+import client from './client'
+
+export type SupportCase = {
+  id: number
+  case_number: string
+  status: string
+  priority: string
+  channel: string
+  category: string
+  subject: string
+  description?: string
+  customer_user_id?: number | null
+  customer_phone?: string
+  customer_name?: string
+  order_id?: number | null
+  order_number?: string
+  order_uuid?: string
+  payment_ref?: string
+  dispute_id?: number | null
+  follow_up_id?: number | null
+  assigned_to_user_id?: number | null
+  created_by_user_id?: number | null
+  resolved_by_user_id?: number | null
+  resolved_at?: string | null
+  resolution_note?: string
+  created_at?: string
+  updated_at?: string
+  customer?: { id: number; name?: string; phone_number?: string } | null
+  assignee?: { id: number; name?: string; phone_number?: string } | null
+  notes?: SupportCaseNote[]
+}
+
+export type SupportCaseNote = {
+  id: number
+  case_id: number
+  author_id: number
+  body: string
+  is_internal?: boolean
+  created_at?: string
+  author?: { id: number; name?: string; phone_number?: string } | null
+}
+
+export type SupportTeamMember = {
+  id: number
+  user_id: number
+  role: 'agent' | 'lead' | string
+  active: boolean
+  note?: string
+  added_by_id?: number | null
+  created_at?: string
+  removed_at?: string | null
+  user?: { id: number; name?: string; phone_number?: string; is_staff?: boolean } | null
+  reactivated?: boolean
+}
+
+export type CsLookupResult = {
+  query: string
+  user?: Record<string, unknown> | null
+  users?: Array<Record<string, unknown>>
+  orders?: Array<Record<string, unknown>>
+  payments?: Array<Record<string, unknown>>
+  receipts?: Array<Record<string, unknown>>
+  open_disputes?: Array<Record<string, unknown>>
+  open_cases?: SupportCase[]
+  needs_disambiguation?: boolean
+}
+
+export const supportCsApi = {
+  lookup(q: string) {
+    return client.get<CsLookupResult>('/admin/cs/lookup/', { params: { q } })
+  },
+  listCases(params?: {
+    status?: string
+    priority?: string
+    category?: string
+    assigned_to?: number | string
+    mine?: boolean
+    q?: string
+  }) {
+    const query: Record<string, string | number | boolean> = {}
+    if (params?.status) query.status = params.status
+    if (params?.priority) query.priority = params.priority
+    if (params?.category) query.category = params.category
+    if (params?.assigned_to != null) query.assigned_to = params.assigned_to
+    if (params?.mine) query.mine = true
+    if (params?.q) query.q = params.q
+    return client.get<{ results?: SupportCase[]; count?: number }>('/admin/cs/cases/', { params: query })
+  },
+  getCase(id: number) {
+    return client.get<SupportCase>(`/admin/cs/cases/${id}/`)
+  },
+  createCase(data: Partial<SupportCase> & { subject: string; lookup_q?: string; assign_to_me?: boolean }) {
+    return client.post<SupportCase>('/admin/cs/cases/', data)
+  },
+  patchCase(
+    id: number,
+    data: Partial<{
+      status: string
+      priority: string
+      channel: string
+      category: string
+      subject: string
+      description: string
+      assigned_to_user_id: number | null
+      clear_assignee: boolean
+      resolution_note: string
+      assign_to_me: boolean
+    }>,
+  ) {
+    return client.patch<SupportCase>(`/admin/cs/cases/${id}/`, data)
+  },
+  addNote(id: number, data: { body: string; is_internal?: boolean }) {
+    return client.post<SupportCaseNote>(`/admin/cs/cases/${id}/notes/`, data)
+  },
+  listTeam(params?: { include_inactive?: boolean }) {
+    return client.get<{ results?: SupportTeamMember[]; count?: number }>('/admin/cs/team/', {
+      params: params?.include_inactive ? { include_inactive: true } : undefined,
+    })
+  },
+  addTeamMember(data: {
+    user_id?: number
+    phone_number?: string
+    role?: string
+    note?: string
+    grant_staff?: boolean
+  }) {
+    return client.post<SupportTeamMember>('/admin/cs/team/', data)
+  },
+  patchTeamMember(id: number, data: { role?: string; active?: boolean; note?: string }) {
+    return client.patch<SupportTeamMember>(`/admin/cs/team/${id}/`, data)
+  },
+}

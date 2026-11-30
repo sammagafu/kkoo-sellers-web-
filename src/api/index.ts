@@ -36,6 +36,13 @@ export {
   type AbandonedCartNotifyResult,
 } from './followUps'
 export {
+  supportCsApi,
+  type SupportCase,
+  type SupportCaseNote,
+  type SupportTeamMember,
+  type CsLookupResult,
+} from './supportCs'
+export {
   mlInsightsAdminApi,
   mlInsightsSellerApi,
   type MlBuyerSegment,
@@ -43,7 +50,8 @@ export {
   type MlInsightRun,
   type ProductCoPurchaseEdge,
 } from './mlInsights'
-export { automationsAdminApi, type MarketingRunResult } from './automations'
+export { automationsAdminApi, automationsSellerApi, type MarketingRunResult } from './automations'
+export { sellerPromotionsApi, type SellerPromotion } from './sellerPromotions'
 export { returnsApi } from './returns'
 export { disputesAdminApi } from './disputes'
 export { promotionsAdminApi } from './promotions'
