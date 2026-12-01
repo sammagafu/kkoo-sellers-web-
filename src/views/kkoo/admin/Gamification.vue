@@ -151,13 +151,7 @@ async function load() {
   error.value = ''
   try {
     achievements.value = await adminListAchievements()
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H5',location:'Gamification.vue:load',message:'achievements loaded',data:{rows:achievements.value.length},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
   } catch (e) {
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H5',location:'Gamification.vue:load',message:'achievements failed',data:{err:formatApiError(e,'fail')},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
     error.value = formatApiError(e, 'Could not load achievements')
   } finally {
     loading.value = false

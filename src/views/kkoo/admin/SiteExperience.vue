@@ -108,13 +108,7 @@ async function load() {
         modules[key] = Boolean(value)
       }
     }
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H3',location:'SiteExperience.vue:load',message:'site experience loaded',data:{verticalRows:verticalRows.value.length,moduleKeys:Object.keys(modules).length,onlineTesting:onlineTesting.value},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
   } catch (e) {
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H3',location:'SiteExperience.vue:load',message:'site experience load failed',data:{err:formatApiError(e,'fail')},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
     error.value = formatApiError(e, 'Could not load site experience')
   } finally {
     loading.value = false

@@ -121,13 +121,7 @@ async function load() {
     wallets.value = data.results ?? []
     count.value = Number(data.count ?? data.total ?? wallets.value.length)
     totalBalance.value = data.total_balance ?? null
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H1',location:'Wallets.vue:load',message:'wallets loaded',data:{count:count.value,rows:wallets.value.length,frozenOnly:frozenOnly.value,hasTotalBalance:totalBalance.value!=null},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
   } catch (e) {
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H1',location:'Wallets.vue:load',message:'wallets load failed',data:{err:formatApiError(e,'fail')},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
     error.value = formatApiError(e, 'Could not load wallets')
   } finally {
     loading.value = false

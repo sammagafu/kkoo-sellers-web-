@@ -170,13 +170,7 @@ async function load() {
   error.value = ''
   try {
     challenges.value = await adminListChallenges()
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H5',location:'InviteChallenges.vue:load',message:'invite challenges loaded',data:{rows:challenges.value.length},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
   } catch (e) {
-    // #region agent log
-    fetch('http://127.0.0.1:7341/ingest/d6016639-adb1-4fa0-8910-fd9cfc8e3514',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'c93954'},body:JSON.stringify({sessionId:'c93954',runId:'phase-b',hypothesisId:'H5',location:'InviteChallenges.vue:load',message:'invite challenges failed',data:{err:formatApiError(e,'fail')},timestamp:Date.now()})}).catch(()=>{})
-    // #endregion
     error.value = formatApiError(e, 'Could not load challenges')
   } finally {
     loading.value = false
