@@ -92,6 +92,33 @@
               <span v-if="r.is_test" class="badge bg-warning text-dark ms-1">TEST</span>
             </div>
 
+            <h6 class="text-muted text-uppercase small mt-3">Recent failures</h6>
+            <div v-if="!(lookup.recent_failures || []).length" class="text-muted small mb-2">
+              None in the last 30 days
+            </div>
+            <div
+              v-for="f in lookup.recent_failures || []"
+              :key="'f-' + f.id"
+              class="border rounded p-2 mb-2 small"
+            >
+              <div class="d-flex justify-content-between gap-2">
+                <span class="fw-semibold text-uppercase">{{ f.kind || 'api' }}</span>
+                <span class="text-muted">{{ formatFailureWhen(f.created_at) }}</span>
+              </div>
+              <div>
+                <span v-if="f.error_code" class="badge bg-danger-subtle text-danger me-1">{{ f.error_code }}</span>
+                <span v-if="f.http_status" class="text-muted">HTTP {{ f.http_status }}</span>
+              </div>
+              <div class="mt-1">{{ f.message || '—' }}</div>
+              <div v-if="f.path" class="text-muted font-monospace" style="font-size: 0.75rem">
+                {{ f.method }} {{ f.path }}
+              </div>
+              <div v-if="f.request_id" class="text-muted" style="font-size: 0.7rem">
+                request_id {{ f.request_id }}
+              </div>
+              <div v-if="f.payment_ref" class="text-muted">TXN {{ f.payment_ref }}</div>
+            </div>
+
             <h6 class="text-muted text-uppercase small mt-3">Open cases</h6>
             <div v-if="!(lookup.open_cases || []).length" class="text-muted small">None</div>
             <router-link
@@ -216,6 +243,13 @@ const lookupQ = ref('')
 const looking = ref(false)
 const lookupError = ref('')
 const lookup = ref<CsLookupResult | null>(null)
+
+function formatFailureWhen(raw?: string) {
+  if (!raw) return ''
+  const d = new Date(raw)
+  if (Number.isNaN(d.getTime())) return raw
+  return d.toLocaleString()
+}
 
 const cases = ref<SupportCase[]>([])
 const casesLoading = ref(false)

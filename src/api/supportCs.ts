@@ -53,6 +53,22 @@ export type SupportTeamMember = {
   reactivated?: boolean
 }
 
+export type CsUserFailure = {
+  id?: number
+  created_at?: string
+  kind?: string
+  user_id?: number | null
+  phone_number?: string
+  error_code?: string
+  message?: string
+  http_status?: number
+  method?: string
+  path?: string
+  request_id?: string
+  order_id?: number | null
+  payment_ref?: string
+}
+
 export type CsLookupResult = {
   query: string
   user?: Record<string, unknown> | null
@@ -62,6 +78,7 @@ export type CsLookupResult = {
   receipts?: Array<Record<string, unknown>>
   open_disputes?: Array<Record<string, unknown>>
   open_cases?: SupportCase[]
+  recent_failures?: CsUserFailure[]
   needs_disambiguation?: boolean
 }
 

@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import Choices from 'choices.js'
-// import {type Options} from "choices.js/src/scripts/interfaces/options"
+import 'choices.js/src/styles/choices.scss'
 import { onMounted } from 'vue'
 
 type ChoicesSelectPropsType = {
