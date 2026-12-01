@@ -145,7 +145,6 @@ const adminMenu: MenuItemType[] = [
       { key: 'admin-logistics-map-places', label: 'Kkoo Maps', route: { name: 'admin.logistics.map-places' }, parentKey: 'admin-hub-network' },
       { key: 'admin-logistics-settings', label: 'Logistics settings', route: { name: 'admin.logistics.settings' }, parentKey: 'admin-hub-network' },
       { key: 'admin-payouts', label: 'Payouts', route: { name: 'admin.payouts' }, parentKey: 'admin-hub-network' },
-      { key: 'admin-wallets', label: 'Wallets', route: { name: 'admin.wallets' }, parentKey: 'admin-hub-network' },
       { key: 'admin-payout-methods', label: 'Payment methods', route: { name: 'admin.payout-methods' }, parentKey: 'admin-hub-network' },
       { key: 'admin-regional-settings', label: 'Currencies & phone', route: { name: 'admin.regional-settings' }, parentKey: 'admin-hub-network' },
     ],
@@ -166,7 +165,6 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-crm-customers', label: 'Customers', route: { name: 'admin.crm.customers' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-invoices', label: 'Invoices', route: { name: 'admin.crm.invoices' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-recurring', label: 'Repeat billing', route: { name: 'admin.crm.recurring' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-debts', label: 'Debts', route: { name: 'admin.crm.debts' }, parentKey: 'admin-hub-crm-ops' },
         ],
       },
       {

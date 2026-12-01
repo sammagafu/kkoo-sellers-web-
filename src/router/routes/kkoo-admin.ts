@@ -46,7 +46,6 @@ export const kkooAdminRoutes = [
     { path: '/admin/document-requirements', name: 'admin.document-requirements', meta: { title: setTitle('Document Requirements'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/DocumentRequirements.vue') },
     { path: '/admin/partner-oauth', name: 'admin.partner-oauth', meta: { title: setTitle('Partner OAuth'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/PartnerOAuthClients.vue') },
     { path: '/admin/partner-applications', name: 'admin.partner-applications', meta: { title: setTitle('Partner applications'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/PartnerApplications.vue') },
-    { path: '/admin/wallets', name: 'admin.wallets', meta: { title: setTitle('Wallets'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/Wallets.vue') },
     { path: '/admin/site-experience', name: 'admin.site-experience', meta: { title: setTitle('Site experience'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/SiteExperience.vue') },
     { path: '/admin/invite-challenges', name: 'admin.invite-challenges', meta: { title: setTitle('Invite challenges'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/InviteChallenges.vue') },
     { path: '/admin/gamification', name: 'admin.gamification', meta: { title: setTitle('Gamification'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/Gamification.vue') },
@@ -100,6 +99,4 @@ export const kkooAdminRoutes = [
     { path: '/admin/crm/purchase-orders/:id', name: 'admin.crm.purchase-orders.detail', meta: { title: setTitle('Purchase Order Detail'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/crm/CrmPurchaseOrderDetail.vue') },
     { path: '/admin/crm/employees', name: 'admin.crm.employees', meta: { title: setTitle('Employees'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/crm/CrmEmployees.vue') },
     { path: '/admin/crm/employees/:id', name: 'admin.crm.employees.detail', meta: { title: setTitle('Employee Detail'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/crm/CrmEmployeeDetail.vue') },
-    { path: '/admin/crm/debts', name: 'admin.crm.debts', meta: { title: setTitle('Debts'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/crm/CrmDebts.vue') },
-    { path: '/admin/crm/debts/:id', name: 'admin.crm.debts.detail', meta: { title: setTitle('Debt Detail'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/crm/CrmDebtDetail.vue') },
 ]
