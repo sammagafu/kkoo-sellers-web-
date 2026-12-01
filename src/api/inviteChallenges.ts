@@ -31,12 +31,16 @@ export async function claimChallengeReward(
     .then((r) => r.data)
 }
 
-// Admin: list all challenges (including inactive)
+// Admin: list all challenges (including inactive). Backend returns a bare array.
 export async function adminListChallenges(params?: {
   page?: number
   is_active?: boolean
-}): Promise<{ results: InviteChallenge[]; total: number }> {
-  return client.get('/admin/invite-challenges/', { params }).then((r) => r.data)
+}): Promise<InviteChallenge[]> {
+  return client.get('/admin/invite-challenges/', { params }).then((r) => {
+    const data = r.data
+    if (Array.isArray(data)) return data as InviteChallenge[]
+    return (data?.results ?? []) as InviteChallenge[]
+  })
 }
 
 // Admin: create challenge

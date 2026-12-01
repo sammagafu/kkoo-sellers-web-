@@ -200,6 +200,18 @@ const loyalty = [
     what: 'Paid membership for buyers, and the rules for rider or seller premium.',
     crud: 'Edit the settings · Save',
   },
+  {
+    to: 'admin.invite-challenges',
+    title: 'Invite challenges',
+    what: 'Timed invite contests with leaderboards and rewards.',
+    crud: 'Create · Edit · Leaderboard',
+  },
+  {
+    to: 'admin.gamification',
+    title: 'Gamification',
+    what: 'Achievements, XP rewards, and scratch-card style incentives.',
+    crud: 'Create · Edit · Grant',
+  },
 ]
 </script>
 

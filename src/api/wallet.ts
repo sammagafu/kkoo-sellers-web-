@@ -38,7 +38,8 @@ export async function getWalletTransactions(params?: {
 export async function adminListWallets(params?: {
   page?: number
   page_size?: number
-}): Promise<{ results: KkooWallet[]; total: number }> {
+  frozen?: string
+}): Promise<{ results: KkooWallet[]; total?: number; count?: number; total_balance?: number }> {
   return client.get('/admin/wallets/', { params }).then((r) => r.data)
 }
 
@@ -46,13 +47,24 @@ export async function adminCreditWallet(data: {
   user_id: number
   amount: number
   reason?: string
+  description?: string
 }): Promise<WalletTransaction> {
-  return client.post('/admin/wallet/credit/', data).then((r) => r.data)
+  const payload = {
+    user_id: data.user_id,
+    amount: data.amount,
+    description: data.description ?? data.reason,
+  }
+  return client.post('/admin/wallet/credit/', payload).then((r) => r.data)
 }
 
 export async function adminFreezeWallet(data: {
   user_id: number
+  freeze?: boolean
   reason?: string
 }): Promise<{ message: string }> {
-  return client.post('/admin/wallet/freeze/', data).then((r) => r.data)
+  return client.post('/admin/wallet/freeze/', {
+    user_id: data.user_id,
+    freeze: data.freeze ?? true,
+    reason: data.reason,
+  }).then((r) => r.data)
 }

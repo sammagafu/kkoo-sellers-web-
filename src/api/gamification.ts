@@ -62,12 +62,16 @@ export async function scratchCard(cardId: number): Promise<ScratchCard> {
     .then((r) => r.data)
 }
 
-// Admin endpoints
+// Admin endpoints — list returns a bare array from Fiber.
 export async function adminListAchievements(params?: {
   page?: number
   is_active?: boolean
-}): Promise<{ results: Achievement[]; total: number }> {
-  return client.get('/admin/gamification/achievements/', { params }).then((r) => r.data)
+}): Promise<Achievement[]> {
+  return client.get('/admin/gamification/achievements/', { params }).then((r) => {
+    const data = r.data
+    if (Array.isArray(data)) return data as Achievement[]
+    return (data?.results ?? []) as Achievement[]
+  })
 }
 
 export async function adminCreateAchievement(
@@ -87,7 +91,7 @@ export async function adminPatchAchievement(
 
 export async function adminGrantAchievement(data: {
   user_id: number
-  achievement_id: number
+  achievement_code: string
 }): Promise<{ message: string }> {
   return client
     .post('/admin/gamification/achievements/grant/', data)
