@@ -223,7 +223,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useProfileCompletion } from '@/composables/useProfileCompletion'
 import { useSellerStoreLink } from '@/composables/useSellerStoreLink'
 import { analyticsSellerApi } from '@/api'
-import { buyerWebPath } from '@/config/cross-app-links'
+import { buyerWebPath, bizWebPath } from '@/config/cross-app-links'
 
 const auth = useAuthStore()
 const isSellerVerified = computed(() => auth.isSellerVerified)
@@ -285,7 +285,7 @@ const sellerQuickActions = computed<QuickActionItem[]>(() => {
     { key: 'notifications', label: 'Notifications', icon: 'solar:bell-bing-broken', tone: 'purple', hint: 'Alert preferences', to: { name: 'seller.notification-preferences' } },
     { key: 'referrals', label: 'Referrals', icon: 'solar:gift-broken', tone: 'success', hint: 'Rewards program', to: { name: 'seller.referral-rewards' } },
     { key: 'vouchers', label: 'Gift vouchers', icon: 'solar:card-broken', tone: 'primary', hint: 'Promo codes', to: { name: 'seller.gift-vouchers' } },
-    { key: 'share', label: 'Share earnings', icon: 'solar:share-broken', tone: 'info', hint: 'Partner payouts', to: { name: 'seller.share-earnings' } },
+    { key: 'share', label: 'Share earnings', icon: 'solar:share-broken', tone: 'info', hint: 'Partner payouts', href: bizWebPath('/seller/share-earnings') },
     { key: 'search', label: 'Search insights', icon: 'solar:magnifer-broken', tone: 'pink', hint: 'Demand signals', to: { name: 'seller.search-insights' } },
   )
 
