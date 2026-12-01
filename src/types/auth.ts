@@ -37,4 +37,7 @@ export type User = {
   profile?: { role?: string; is_seller?: boolean }
   /** CRM businesses the user is owner or member of (GET /users/me/ may include this) */
   business_memberships?: { business_id: number; business_name?: string; role?: string }[]
+  /** Customer care: staff/superuser or active support_team_members row */
+  has_cs_access?: boolean
+  cs_role?: 'agent' | 'lead' | string
 }

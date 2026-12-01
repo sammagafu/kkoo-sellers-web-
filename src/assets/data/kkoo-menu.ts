@@ -44,6 +44,7 @@ const adminMenu: MenuItemType[] = [
     label: 'Workbench',
     children: [
       { key: 'admin-cs', label: 'Customer care', route: { name: 'admin.cs.workbench' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs-inbox', label: 'Support inbox', route: { name: 'admin.cs.inbox' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-cs-team', label: 'CS team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
@@ -346,6 +347,24 @@ function crmMemberPortalMenu(crmPermissions?: CrmRolePermissions | null): MenuIt
  * - Seller (including unverified) → seller portal links only
  * - CRM member → biz CRM handoff
  */
+function csOnlyMenu(): MenuItemType[] {
+  return [
+    { key: 'kkoo-menu', label: 'CUSTOMER CARE', isTitle: true },
+    {
+      key: 'admin-cs',
+      icon: 'solar:headphones-round-sound-broken',
+      label: 'Workbench',
+      route: { name: 'admin.cs.workbench' },
+    },
+    {
+      key: 'admin-cs-inbox',
+      icon: 'solar:chat-round-line-broken',
+      label: 'Support inbox',
+      route: { name: 'admin.cs.inbox' },
+    },
+  ]
+}
+
 export function getKkooMenuItems(
   role: string | null,
   sellerVerified: boolean = true,
@@ -356,7 +375,16 @@ export function getKkooMenuItems(
 ): MenuItemType[] {
   void sellerVerified
   const effectiveRole = resolveEffectivePanelRole(role, panelRole, user, activeAccountRole)
-  if (!effectiveRole) return base
+  const hasCs =
+    user?.has_cs_access === true || Boolean(user?.cs_role)
+  if (!effectiveRole) {
+    if (hasCs && !isPlatformOperator(user)) return csOnlyMenu()
+    return base
+  }
+
+  if (hasCs && !isPlatformOperator(user) && effectiveRole !== ROLES.ADMIN && effectiveRole !== ROLES.STAFF) {
+    return csOnlyMenu()
+  }
 
   if (effectiveRole === ROLES.CRM_MEMBER) {
     return crmMemberPortalMenu(crmPermissions)

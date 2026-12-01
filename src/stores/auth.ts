@@ -415,6 +415,15 @@ export const useAuthStore = defineStore('auth_store', () => {
       user.value?.isStaff === true
     )
   })
+  const hasCsAccess = computed(
+    () =>
+      user.value?.has_cs_access === true ||
+      isAdminOrStaff.value ||
+      Boolean(user.value?.cs_role),
+  )
+  const isCsOnly = computed(
+    () => hasCsAccess.value && !isAdminOrStaff.value && !isSuperuser.value,
+  )
   /** True when role is seller and user is verified (seller can use full navigation). */
   const isSellerVerified = computed(() => activePanelRole.value === ROLES.SELLER && user.value?.is_verified === true)
 
@@ -435,6 +444,8 @@ export const useAuthStore = defineStore('auth_store', () => {
     isSeller,
     isSuperuser,
     isAdminOrStaff,
+    hasCsAccess,
+    isCsOnly,
     isSellerVerified,
     pendingBackupCodes,
     clearPendingBackupCodes,

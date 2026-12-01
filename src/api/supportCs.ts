@@ -146,4 +146,33 @@ export const supportCsApi = {
   patchTeamMember(id: number, data: { role?: string; active?: boolean; note?: string }) {
     return client.patch<SupportTeamMember>(`/admin/cs/team/${id}/`, data)
   },
+  listSupportChats(params?: { mine?: boolean; page_size?: number }) {
+    return client.get<{
+      results?: Array<{
+        id: number
+        context_id: number
+        customer?: { id: number; phone_number?: string; first_name?: string; last_name?: string }
+        last_message?: { body?: string; created_at?: string; sender_user_id?: number }
+        updated_at?: string
+      }>
+      count?: number
+    }>('/admin/cs/chat/conversations/', {
+      params: {
+        ...(params?.mine ? { mine: true } : {}),
+        ...(params?.page_size ? { page_size: params.page_size } : {}),
+      },
+    })
+  },
+  openSupportChat(customerUserId: number) {
+    return client.post<{ id: number; context_type: string; context_id: number }>(
+      '/admin/cs/chat/conversations/',
+      { customer_user_id: customerUserId },
+    )
+  },
+  joinSupportChat(conversationId: number) {
+    return client.post<{ message: string; conversation_id: number }>(
+      `/admin/cs/chat/conversations/${conversationId}/join/`,
+      {},
+    )
+  },
 }

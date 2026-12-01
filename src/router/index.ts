@@ -85,23 +85,36 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
     ) {
       auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF)
     }
+    const isCsRoute = path === '/admin/cs' || path.startsWith('/admin/cs/');
+    if (auth.isCsOnly && (path === '/dashboard' || path === '/' || path.startsWith('/preview/'))) {
+      return next({ name: 'admin.cs.workbench' });
+    }
     const canAccessAdmin =
       auth.isAdminOrStaff ||
       auth.hasRole(ROLES.ADMIN) ||
       auth.hasRole(ROLES.STAFF);
-    if (!canAccessAdmin) {
+    const canAccessCs = canAccessAdmin || auth.hasCsAccess;
+    if (!canAccessAdmin && !(isCsRoute && canAccessCs)) {
       if (auth.isSeller || auth.hasRole(ROLES.SELLER)) {
         window.location.href = bizSellerDashboardUrl;
         return;
       }
       return next({ name: 'account.home', query: { restricted: 'admin' } });
     }
+    if (auth.isCsOnly && !isCsRoute && path.startsWith('/admin')) {
+      return next({ name: 'admin.cs.workbench', query: { restricted: 'cs-only' } });
+    }
+    if (isCsRoute && path.startsWith('/admin/cs/team') && !canAccessAdmin) {
+      return next({ name: 'admin.cs.workbench', query: { restricted: 'cs-team-admin' } });
+    }
     const isSellerManagementRoute =
       path === '/admin/sellers' || path.startsWith('/admin/sellers/');
     if (isSellerManagementRoute && !auth.isSuperuser) {
       return next({ name: 'dashboards.index', query: { restricted: 'seller-management' } });
     }
-    auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF);
+    if (canAccessAdmin) {
+      auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF);
+    }
   }
 
   next();
