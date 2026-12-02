@@ -1,22 +1,17 @@
 /**
- * ACL for KKOO Admin Panel (sellers + administrators only).
+ * ACL for KKOO Admin / Seller panel.
  *
- * This panel is for sellers and admin/staff only. Buyers use the mobile app
- * and the customer-facing website — they must not access this panel.
- *
- * Roles: admin (full), staff (subset of admin), seller, crm_member (CRM-only, no seller profile).
- * Display order in UI: Seller, Staff, Admin, Buyer.
- *
- * Admin dashboard access is granted only when the user has is_superuser (or equivalent:
- * role "admin" / "superuser" / "all", or is_staff for staff access). Having multiple
- * roles (e.g. Seller + Staff + Rider) does not by itself grant admin; is_superuser is required.
+ * Roles: admin, staff, cs, seller, content_creator, crm_member.
+ * Buyers use the mobile app and buyer web — not this panel.
  */
 
 export const ROLES = Object.freeze({
   ADMIN: 'admin',
   STAFF: 'staff',
+  CS: 'cs',
   SELLER: 'seller',
-  CRM_MEMBER: 'crm_member', // business member only: access to CRM routes, no seller/admin
+  CONTENT_CREATOR: 'content_creator',
+  CRM_MEMBER: 'crm_member',
 } as const)
 
 export type Role = (typeof ROLES)[keyof typeof ROLES]
@@ -24,7 +19,7 @@ export type Role = (typeof ROLES)[keyof typeof ROLES]
 /** Permission identifiers (resource.action or area) */
 export const PERMISSIONS = Object.freeze({
   // —— Admin/Staff: Users ——
-  USERS_ACTION: 'users.action', // ban / suspend / activate
+  USERS_ACTION: 'users.action',
 
   // —— Admin/Staff: Redemptions & rewards ——
   REDEMPTIONS_LIST: 'redemptions.list',
@@ -32,9 +27,9 @@ export const PERMISSIONS = Object.freeze({
   REDEMPTIONS_REJECT: 'redemptions.reject',
   REDEMPTIONS_COMPLETE: 'redemptions.complete',
   REFERRALS_STATS: 'referrals.stats',
-  REWARDS_SETTINGS: 'rewards.settings', // get/update reward settings
+  REWARDS_SETTINGS: 'rewards.settings',
 
-  // —— Admin/Staff: Catalog (verification & governance) ——
+  // —— Admin/Staff: Catalog ——
   CATALOG_BRANDS_LIST: 'catalog.brands.list',
   CATALOG_BRANDS_UPDATE: 'catalog.brands.update',
   CATALOG_BRANDS_VERIFY: 'catalog.brands.verify',
@@ -70,19 +65,63 @@ export const PERMISSIONS = Object.freeze({
   LOGISTICS_SETTINGS: 'logistics.settings',
   LOGISTICS_RIDER_PAYOUTS: 'logistics.rider_payouts',
 
-  // —— Admin/Staff: Analytics ——
   ANALYTICS_ADMIN: 'analytics.admin',
 
-  // —— Seller only ——
+  // —— CS care desk ——
+  CS_ORDERS_VIEW: 'cs.orders.view',
+  CS_DISPUTES: 'cs.disputes',
+  CS_USERS_VIEW: 'cs.users.view',
+  CS_TICKETS_CHECKIN: 'cs.tickets.checkin',
+
+  // —— Seller ——
   SELLER_PROFILE: 'seller.profile',
   SELLER_PRODUCTS_CREATE: 'seller.products.create',
   SELLER_PRODUCTS_UPDATE: 'seller.products.update',
   SELLER_PRODUCTS_DELETE: 'seller.products.delete',
   SELLER_WHOLESALE_TIERS: 'seller.wholesale.tiers',
+  SELLER_ORDERS: 'seller.orders',
+  SELLER_MENU: 'seller.menu',
+  SELLER_HOTEL: 'seller.hotel',
+  SELLER_EVENTS: 'seller.events',
+  SELLER_POS: 'seller.pos',
+  SELLER_WHATSAPP_SHARE: 'seller.whatsapp.share',
+  SELLER_PAYOUTS_VIEW: 'seller.payouts.view',
   ANALYTICS_SELLER: 'analytics.seller',
+
+  // —— Content creator ——
+  CREATOR_SHARES: 'creator.shares',
+  CREATOR_EARNINGS: 'creator.earnings',
+  CREATOR_CAMPAIGNS: 'creator.campaigns',
 } as const)
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS]
+
+const CS_PERMS: Permission[] = [
+  PERMISSIONS.CS_ORDERS_VIEW,
+  PERMISSIONS.CS_DISPUTES,
+  PERMISSIONS.CS_USERS_VIEW,
+  PERMISSIONS.CS_TICKETS_CHECKIN,
+  PERMISSIONS.ORDERS_STATUS,
+  PERMISSIONS.DISPUTES_RESOLVE,
+  PERMISSIONS.RETURNS_APPROVE,
+  PERMISSIONS.RETURNS_REJECT,
+]
+
+const SELLER_PERMS: Permission[] = [
+  PERMISSIONS.SELLER_PROFILE,
+  PERMISSIONS.SELLER_PRODUCTS_CREATE,
+  PERMISSIONS.SELLER_PRODUCTS_UPDATE,
+  PERMISSIONS.SELLER_PRODUCTS_DELETE,
+  PERMISSIONS.SELLER_WHOLESALE_TIERS,
+  PERMISSIONS.SELLER_ORDERS,
+  PERMISSIONS.SELLER_MENU,
+  PERMISSIONS.SELLER_HOTEL,
+  PERMISSIONS.SELLER_EVENTS,
+  PERMISSIONS.SELLER_POS,
+  PERMISSIONS.SELLER_WHATSAPP_SHARE,
+  PERMISSIONS.SELLER_PAYOUTS_VIEW,
+  PERMISSIONS.ANALYTICS_SELLER,
+]
 
 /** Permissions per role. Staff has a subset of admin. */
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = Object.freeze({
@@ -123,6 +162,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = Object.free
     PERMISSIONS.LOGISTICS_SETTINGS,
     PERMISSIONS.LOGISTICS_RIDER_PAYOUTS,
     PERMISSIONS.ANALYTICS_ADMIN,
+    ...CS_PERMS,
+    ...SELLER_PERMS,
   ],
   [ROLES.STAFF]: [
     PERMISSIONS.REDEMPTIONS_LIST,
@@ -147,14 +188,14 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = Object.free
     PERMISSIONS.LOGISTICS_SETTINGS,
     PERMISSIONS.LOGISTICS_RIDER_PAYOUTS,
     PERMISSIONS.ANALYTICS_ADMIN,
+    ...CS_PERMS,
   ],
-  [ROLES.SELLER]: [
-    PERMISSIONS.SELLER_PROFILE,
-    PERMISSIONS.SELLER_PRODUCTS_CREATE,
-    PERMISSIONS.SELLER_PRODUCTS_UPDATE,
-    PERMISSIONS.SELLER_PRODUCTS_DELETE,
-    PERMISSIONS.SELLER_WHOLESALE_TIERS,
-    PERMISSIONS.ANALYTICS_SELLER,
+  [ROLES.CS]: CS_PERMS,
+  [ROLES.SELLER]: SELLER_PERMS,
+  [ROLES.CONTENT_CREATOR]: [
+    PERMISSIONS.CREATOR_SHARES,
+    PERMISSIONS.CREATOR_EARNINGS,
+    PERMISSIONS.CREATOR_CAMPAIGNS,
   ],
-  [ROLES.CRM_MEMBER]: [], // CRM-only: access controlled by route; no extra permissions
+  [ROLES.CRM_MEMBER]: [],
 })

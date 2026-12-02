@@ -40,4 +40,5 @@ export type User = {
   /** Customer care: staff/superuser or active support_team_members row */
   has_cs_access?: boolean
   cs_role?: 'agent' | 'lead' | string
+  is_content_creator?: boolean
 }

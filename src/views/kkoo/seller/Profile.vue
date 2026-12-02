@@ -410,6 +410,7 @@ const SELLER_TYPE_OPTIONS = [
   { value: 'restaurant', text: 'Restaurant' },
   { value: 'grocery', text: 'Grocery' },
   { value: 'hotel', text: 'Hotel' },
+  { value: 'events', text: 'Events' },
 ] as const
 
 const loading = ref(false)

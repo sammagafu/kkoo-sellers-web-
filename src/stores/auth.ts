@@ -30,7 +30,9 @@ function loadStored(): {
     ar === BUYER_ACCOUNT_ROLE ||
     ar === ROLES.ADMIN ||
     ar === ROLES.STAFF ||
+    ar === ROLES.CS ||
     ar === ROLES.SELLER ||
+    ar === ROLES.CONTENT_CREATOR ||
     ar === ROLES.CRM_MEMBER
       ? (ar as AccountRole)
       : null
@@ -68,15 +70,29 @@ function inferRole(user: User | null): Role | null {
   if (roles.includes('all')) return ROLES.ADMIN
   if (roles.includes('admin') || roles.includes('superuser')) return ROLES.ADMIN
   if (roles.includes('staff')) return ROLES.STAFF
+  if (roles.includes('cs') || roles.includes('customer_service')) return ROLES.CS
+  if (roles.includes('content_creator') || roles.includes('creator')) return ROLES.CONTENT_CREATOR
   if (roles.includes('seller')) return ROLES.SELLER
   const r = roles[0]
-  if (r === ROLES.ADMIN || r === ROLES.STAFF || r === ROLES.SELLER) return r as Role
+  if (
+    r === ROLES.ADMIN ||
+    r === ROLES.STAFF ||
+    r === ROLES.CS ||
+    r === ROLES.SELLER ||
+    r === ROLES.CONTENT_CREATOR
+  ) {
+    return r as Role
+  }
 
   if (user.is_superuser === true || user.isSuperuser === true) return ROLES.ADMIN
   if (user.is_staff === true || user.isStaff === true) return ROLES.STAFF
   if (user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true)
     return ROLES.SELLER
   if ((user as User & { is_admin?: boolean }).is_admin === true) return ROLES.ADMIN
+  if (user.has_cs_access === true || Boolean(user.cs_role)) return ROLES.CS
+  if ((user as User & { is_content_creator?: boolean }).is_content_creator === true) {
+    return ROLES.CONTENT_CREATOR
+  }
 
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
   if (Array.isArray(memberships) && memberships.length > 0) return ROLES.CRM_MEMBER
@@ -93,6 +109,10 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   if (roleStrings.includes('all')) roles.add(ROLES.ADMIN)
   if (roleStrings.includes('admin') || roleStrings.includes('superuser')) roles.add(ROLES.ADMIN)
   if (roleStrings.includes('staff')) roles.add(ROLES.STAFF)
+  if (roleStrings.includes('cs') || roleStrings.includes('customer_service')) roles.add(ROLES.CS)
+  if (roleStrings.includes('content_creator') || roleStrings.includes('creator')) {
+    roles.add(ROLES.CONTENT_CREATOR)
+  }
   if (roleStrings.includes('seller')) roles.add(ROLES.SELLER)
   if (roleStrings.includes(ROLES.CRM_MEMBER)) roles.add(ROLES.CRM_MEMBER)
 
@@ -104,6 +124,12 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   }
   if (user.is_staff === true || user.isStaff === true) {
     roles.add(ROLES.STAFF)
+  }
+  if (user.has_cs_access === true || Boolean(user.cs_role)) {
+    roles.add(ROLES.CS)
+  }
+  if ((user as User & { is_content_creator?: boolean }).is_content_creator === true) {
+    roles.add(ROLES.CONTENT_CREATOR)
   }
 
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
@@ -147,7 +173,13 @@ function sessionAllowedForApp(
   activeRole: AccountRole | null,
   panelRole: Role | null,
 ): boolean {
-  if (panelRole === ROLES.ADMIN || panelRole === ROLES.STAFF || panelRole === ROLES.SELLER) {
+  if (
+    panelRole === ROLES.ADMIN ||
+    panelRole === ROLES.STAFF ||
+    panelRole === ROLES.CS ||
+    panelRole === ROLES.SELLER ||
+    panelRole === ROLES.CONTENT_CREATOR
+  ) {
     return true
   }
   if (activeRole === BUYER_ACCOUNT_ROLE) return true

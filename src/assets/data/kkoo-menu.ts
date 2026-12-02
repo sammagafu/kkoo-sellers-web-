@@ -9,6 +9,7 @@ const KNOWN_SELLER_TYPES = new Set<SellerMenuVertical>([
   'grocery',
   'restaurant',
   'hotel',
+  'events',
 ])
 
 export function normalizeSellerMenuVertical(raw?: string | null): SellerMenuVertical | null {
@@ -17,6 +18,7 @@ export function normalizeSellerMenuVertical(raw?: string | null): SellerMenuVert
     .toLowerCase()
   if (!t) return null
   if (t === 'shop' || t === 'seller' || t === 'pharmacy') return 'marketplace'
+  if (t === 'event' || t === 'organizer') return 'events'
   if (KNOWN_SELLER_TYPES.has(t as SellerMenuVertical)) return t as SellerMenuVertical
   return null
 }
@@ -379,12 +381,26 @@ export function getKkooMenuItems(
     return base
   }
 
+  if (effectiveRole === ROLES.CS) {
+    return csOnlyMenu()
+  }
   if (hasCs && !isPlatformOperator(user) && effectiveRole !== ROLES.ADMIN && effectiveRole !== ROLES.STAFF) {
     return csOnlyMenu()
   }
 
   if (effectiveRole === ROLES.CRM_MEMBER) {
     return crmMemberPortalMenu(crmPermissions)
+  }
+  if (effectiveRole === ROLES.CONTENT_CREATOR) {
+    return [
+      { key: 'creator-section', label: 'CREATOR', isTitle: true },
+      {
+        key: 'creator-share',
+        icon: 'solar:share-broken',
+        label: 'Share earnings',
+        url: bizSellerDashboardUrl.replace(/\/seller\/?$/, '/seller/share-earnings'),
+      },
+    ]
   }
 
   if (effectiveRole === ROLES.SELLER) {
