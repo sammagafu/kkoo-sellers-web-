@@ -615,7 +615,6 @@ const storefrontTypeLabel = computed(() => {
   const type = payload.value?.store_type
   if (type === 'restaurant') return 'Restaurant'
   if (type === 'grocery') return 'Store'
-  if (type === 'pharmacy') return 'Pharmacy'
   if (type === 'hotel') return 'Hotel'
   return 'Seller'
 })
@@ -623,7 +622,6 @@ const discoveryChannelName = computed(() => {
   const type = payload.value?.store_type
   if (type === 'restaurant') return 'KKOO Eats'
   if (type === 'grocery') return 'the KKOO marketplace'
-  if (type === 'pharmacy') return 'KKOO Pharmacy'
   if (type === 'hotel') return 'KKOO Stay'
   return 'the KKOO commerce network'
 })
@@ -906,26 +904,6 @@ const salesSurfaceCards = computed(() => {
         kicker: 'Checkout',
         title: 'One flow for every order',
         copy: 'Microsite or Eats — customers checkout through KKOO with the same payment and delivery rails.',
-      },
-    ]
-  }
-
-  if (type === 'pharmacy') {
-    return [
-      {
-        kicker: 'Microsite',
-        title: 'Your pharmacy storefront',
-        copy: 'A branded page for your catalog and Rx-ready products — share one link with patients and walk-in customers.',
-      },
-      {
-        kicker: 'Pharmacy',
-        title: 'Also listed on KKOO Pharmacy',
-        copy: 'The same products can appear where shoppers search for medicines and health essentials.',
-      },
-      {
-        kicker: 'Checkout',
-        title: 'One checkout behind it all',
-        copy: 'Whether they start here or in the app, every order runs through one KKOO cart, payment, and delivery flow.',
       },
     ]
   }

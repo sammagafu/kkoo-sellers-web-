@@ -6,7 +6,6 @@ export type SellerMenuVertical =
     | 'grocery'
     | 'restaurant'
     | 'hotel'
-    | 'pharmacy'
 
 export type MenuItemType = {
     key: string

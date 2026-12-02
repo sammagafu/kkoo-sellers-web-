@@ -9,7 +9,6 @@ const KNOWN_SELLER_TYPES = new Set<SellerMenuVertical>([
   'grocery',
   'restaurant',
   'hotel',
-  'pharmacy',
 ])
 
 export function normalizeSellerMenuVertical(raw?: string | null): SellerMenuVertical | null {
@@ -17,7 +16,7 @@ export function normalizeSellerMenuVertical(raw?: string | null): SellerMenuVert
     .trim()
     .toLowerCase()
   if (!t) return null
-  if (t === 'shop' || t === 'seller') return 'marketplace'
+  if (t === 'shop' || t === 'seller' || t === 'pharmacy') return 'marketplace'
   if (KNOWN_SELLER_TYPES.has(t as SellerMenuVertical)) return t as SellerMenuVertical
   return null
 }

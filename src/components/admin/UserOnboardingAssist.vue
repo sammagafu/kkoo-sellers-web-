@@ -271,7 +271,6 @@ const sellerTypeOptions = [
   { value: 'marketplace', text: 'Shop (default)' },
   { value: 'restaurant', text: 'Restaurant' },
   { value: 'grocery', text: 'Grocery' },
-  { value: 'pharmacy', text: 'Pharmacy' },
   { value: 'hotel', text: 'Hotel' },
 ]
 

@@ -2127,7 +2127,7 @@ export default {
     refundsEligibility: 'Eligibility',
     refundsEligibilityBody: 'Refunds may be available when an order is not delivered, is materially different from what was ordered, or is damaged. Evidence may be required depending on the case.',
     refundsProcess: 'How refunds work',
-    refundsProcessBody: 'Start a dispute from your order details in the app. Our team reviews the evidence and coordinates with sellers/riders. Eligible refunds are returned to your original payment method or wallet.',
+    refundsProcessBody: 'Start a dispute from your order details in the app. Our team reviews the evidence and coordinates with sellers/riders. Eligible refunds are returned to your original payment method.',
     refundsContact: 'Contact',
     refundsContactBody: 'If you need help with a dispute or refund, contact support through the app or email info@kkooapp.co.tz.',
 

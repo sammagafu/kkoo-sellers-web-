@@ -158,7 +158,7 @@ const fields = [
 ]
 
 const rewardTypeOptions = [
-  { value: 'wallet_credit', text: 'Wallet credit' },
+  { value: 'discount_percent', text: 'Discount percent' },
   { value: 'xp', text: 'XP' },
 ]
 
@@ -220,7 +220,7 @@ function openEdit(item: WeeklyPassRow) {
     start_at: String(item.start_at ?? ''),
     end_at: String(item.end_at ?? ''),
     is_active: item.is_active !== false,
-    reward_type: String(item.reward_type ?? 'wallet_credit'),
+    reward_type: String(item.reward_type ?? 'discount_percent'),
     reward_value: Number(item.reward_value ?? 0),
   }
   showPassModal.value = true

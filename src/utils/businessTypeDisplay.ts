@@ -2,7 +2,7 @@
  * Plain-language business type labels for onboarding pickers.
  * Keys match SellerProfile.seller_type / onboarding verticals.
  */
-export type BusinessTypeKey = 'marketplace' | 'restaurant' | 'grocery' | 'pharmacy' | 'hotel' | string
+export type BusinessTypeKey = 'marketplace' | 'restaurant' | 'grocery' | 'hotel' | string
 
 export type BusinessTypeDisplay = {
   title: string
@@ -23,10 +23,6 @@ const DISPLAY: Record<string, BusinessTypeDisplay> = {
   grocery: {
     title: 'Grocery',
     hint: 'Fresh food, household items, and everyday shopping.',
-  },
-  pharmacy: {
-    title: 'Pharmacy',
-    hint: 'Medicines and health products.',
   },
   hotel: {
     title: 'Hotel',

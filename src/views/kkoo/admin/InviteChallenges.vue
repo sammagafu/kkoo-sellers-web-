@@ -139,7 +139,7 @@ const form = ref({
 })
 const rewardOptions = [
   { value: 'xp', text: 'XP' },
-  { value: 'wallet_credit', text: 'Wallet credit' },
+  { value: 'discount_code', text: 'Discount code' },
   { value: 'discount_code', text: 'Discount code' },
 ]
 const boardOpen = ref(false)

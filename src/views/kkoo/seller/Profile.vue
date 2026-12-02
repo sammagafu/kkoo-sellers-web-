@@ -409,7 +409,6 @@ const SELLER_TYPE_OPTIONS = [
   { value: 'marketplace', text: 'Shop (default)' },
   { value: 'restaurant', text: 'Restaurant' },
   { value: 'grocery', text: 'Grocery' },
-  { value: 'pharmacy', text: 'Pharmacy' },
   { value: 'hotel', text: 'Hotel' },
 ] as const
 
