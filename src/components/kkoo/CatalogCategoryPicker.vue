@@ -7,7 +7,7 @@
             v-if="!selectedMain"
             v-model="mainSearch"
             type="search"
-            placeholder="Search (e.g. Food, Clothes, Pharmacy)…"
+            placeholder="Search (e.g. Food, Clothes, Electronics)…"
             autocomplete="off"
             :disabled="loading"
             @focus="openMainList"

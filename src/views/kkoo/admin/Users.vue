@@ -250,29 +250,8 @@ function rolesDisplay(u: UserRow): string {
   return [...ordered, ...rest].join(', ')
 }
 
-/** When search/filters are sent to API, we show API results; otherwise client-side filter for backwards compatibility. */
-const displayItems = computed(() => {
-  let list = items.value
-  const q = search.value.toLowerCase().trim()
-  if (q) {
-    list = list.filter(
-      (u) =>
-        String(u.phone_number ?? '').toLowerCase().includes(q) ||
-        String(u.email ?? '').toLowerCase().includes(q) ||
-        String(u.full_name ?? '').toLowerCase().includes(q) ||
-        [u.first_name, u.last_name].filter(Boolean).join(' ').toLowerCase().includes(q) ||
-        String(u.id ?? '').toLowerCase().includes(q)
-    )
-  }
-  if (filterStatus.value) {
-    list = list.filter((u) => String(u.account_status ?? '').toLowerCase() === filterStatus.value.toLowerCase())
-  }
-  if (filterIsSeller.value !== '') {
-    const wantSeller = filterIsSeller.value === 1
-    list = list.filter((u) => !!u.is_seller === wantSeller)
-  }
-  return list
-})
+/** API applies search + filters + pagination; display the page as returned. */
+const displayItems = computed(() => items.value)
 
 function onFilterChange() {
   page.value = 1
