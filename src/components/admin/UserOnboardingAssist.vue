@@ -272,6 +272,7 @@ const sellerTypeOptions = [
   { value: 'restaurant', text: 'Restaurant' },
   { value: 'grocery', text: 'Grocery' },
   { value: 'hotel', text: 'Hotel' },
+  { value: 'events', text: 'Events' },
 ]
 
 const vehicleTypeOptions = [
