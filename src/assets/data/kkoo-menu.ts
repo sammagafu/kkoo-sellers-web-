@@ -392,13 +392,36 @@ export function getKkooMenuItems(
     return crmMemberPortalMenu(crmPermissions)
   }
   if (effectiveRole === ROLES.CONTENT_CREATOR) {
+    const creatorBase = bizSellerDashboardUrl.replace(/\/seller\/?$/, '')
     return [
       { key: 'creator-section', label: 'CREATOR', isTitle: true },
       {
-        key: 'creator-share',
+        key: 'creator-home',
+        icon: 'solar:home-2-broken',
+        label: 'Home',
+        url: `${creatorBase}/creator`,
+        target: '_self',
+      },
+      {
+        key: 'creator-shares',
         icon: 'solar:share-broken',
-        label: 'Share earnings',
-        url: bizSellerDashboardUrl.replace(/\/seller\/?$/, '/seller/share-earnings'),
+        label: 'My shares',
+        url: `${creatorBase}/creator/shares`,
+        target: '_self',
+      },
+      {
+        key: 'creator-campaigns',
+        icon: 'solar:megaphone-broken',
+        label: 'Campaigns',
+        url: `${creatorBase}/creator/campaigns`,
+        target: '_self',
+      },
+      {
+        key: 'creator-earnings',
+        icon: 'solar:wallet-money-broken',
+        label: 'Earnings',
+        url: `${creatorBase}/creator/earnings`,
+        target: '_self',
       },
     ]
   }
