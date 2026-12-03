@@ -248,7 +248,7 @@ const customerFields = [
 const customerLocationFields = [
   { key: 'location', label: 'Area' },
   { key: 'orders', label: 'Orders' },
-  { key: 'gmv', label: 'GMV (TZS)' },
+  { key: 'gmv', label: 'Gross Merchandise Value (TZS)' },
 ]
 
 const ordersByStatusKeys = computed(() => Object.keys(analytics.value.orders_by_status || {}))

@@ -46,7 +46,7 @@ const adminMenu: MenuItemType[] = [
     children: [
       { key: 'admin-cs', label: 'Customer care', route: { name: 'admin.cs.workbench' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-cs-inbox', label: 'Support inbox', route: { name: 'admin.cs.inbox' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-cs-team', label: 'CS team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs-team', label: 'Customer Care team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-automations', label: 'Automations', route: { name: 'admin.automations' }, parentKey: 'admin-hub-workbench' },
@@ -113,7 +113,7 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-whatsapp-broadcasts', label: 'WhatsApp offers', route: { name: 'admin.whatsapp-broadcasts' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-ml-insights', label: 'ML insights', route: { name: 'admin.ml-insights' }, parentKey: 'admin-hub-growth-marketing' },
+          { key: 'admin-ml-insights', label: 'Machine Learning Insights', route: { name: 'admin.ml-insights' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-seller-help-tour', label: 'Seller help tour', route: { name: 'admin.seller-help-tour' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-ride-promotions', label: 'Delivery fee discounts', route: { name: 'admin.ride-promotions' }, parentKey: 'admin-hub-growth-marketing' },
           { key: 'admin-promotion-bundles', label: 'Bundle deals', route: { name: 'admin.promotions.bundles' }, parentKey: 'admin-hub-growth-marketing' },
@@ -218,7 +218,7 @@ const sellerPortalMenu: MenuItemType[] = [
   {
     key: 'seller-pos',
     icon: 'solar:calculator-broken',
-    label: 'POS',
+    label: 'Point of Sale',
     route: { name: 'seller.pos' },
   },
   {

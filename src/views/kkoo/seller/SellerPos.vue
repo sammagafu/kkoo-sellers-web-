@@ -2,7 +2,7 @@
   <VerticalLayout>
     <b-row class="mb-3 align-items-center">
       <b-col>
-        <h4 class="mb-0">POS</h4>
+        <h4 class="mb-0">Point of Sale</h4>
         <p class="text-muted mb-0 small">Counter sales — stock checked, mark paid in one step.</p>
       </b-col>
       <b-col cols="auto" class="d-flex gap-2">
@@ -129,7 +129,7 @@ const fulfillmentOptions = [
 
 const cartFields = [
   { key: 'name', label: 'Item' },
-  { key: 'qty', label: 'Qty' },
+  { key: 'qty', label: 'Quantity' },
   { key: 'unit_price', label: 'Price' },
   { key: 'line', label: 'Line' },
   { key: 'actions', label: '' },
@@ -244,7 +244,7 @@ async function checkout() {
       fulfillment_type: fulfillment.value,
       auto_mark_paid: autoMarkPaid.value,
       items,
-      notes: 'POS sale',
+      notes: 'Point of Sale order',
     })
     const created = data as { id?: number; invoice_number?: string }
     success.value = `Sale #${created.invoice_number || created.id} saved.`

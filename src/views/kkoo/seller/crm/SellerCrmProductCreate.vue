@@ -9,7 +9,7 @@
             <b-form-group label="Name" :invalid-feedback="errors.name">
               <b-form-input v-model="form.name" placeholder="Product name" />
             </b-form-group>
-            <b-form-group label="SKU">
+            <b-form-group label="Product Code">
               <b-form-input v-model="form.sku" placeholder="Optional, unique per business" />
             </b-form-group>
             <b-form-group label="Barcode">

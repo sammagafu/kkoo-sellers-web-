@@ -140,7 +140,7 @@
 
     <!-- Extra stats: this week / month, AOV, returns, payout -->
     <h6 class="dashboard-section-label mb-2 mt-4">Overview</h6>
-    <p class="text-muted small mb-3">Orders, AOV, returns, payout, and rating at a glance.</p>
+    <p class="text-muted small mb-3">Orders, average order value, returns, payout, and rating at a glance.</p>
     <b-row v-if="!loading" class="mb-4">
       <b-col sm="6" md="4" lg="2" class="mb-3">
         <b-card class="h-100 seller-stat-card seller-stat-card--sm">
@@ -169,7 +169,7 @@
           <b-card-body class="d-flex align-items-center gap-2 py-2">
             <Icon icon="solar:chart-2-broken" class="seller-stat-icon-sm text-success" />
             <div class="min-w-0">
-              <span class="d-block small text-muted">Avg order value</span>
+              <span class="d-block small text-muted">Average order value</span>
               <span class="fw-semibold">{{ stats.averageOrderValue }}</span>
             </div>
           </b-card-body>
@@ -268,7 +268,7 @@ const sellerQuickActions = computed<QuickActionItem[]>(() => {
       { key: 'crm', label: 'CRM', icon: 'solar:chart-2-broken', tone: 'info', hint: 'Customers & ops', to: { name: 'seller.crm.dashboard' } },
       { key: 'customers', label: 'Customers', icon: 'solar:users-group-rounded-broken', tone: 'teal', hint: 'Buyer relationships', to: { name: 'seller.crm.customers' } },
       { key: 'whatsapp', label: 'WhatsApp', icon: 'solar:chat-round-dots-broken', tone: 'success', hint: 'New stock alerts', to: { name: 'seller.crm.whatsapp' } },
-      { key: 'pos', label: 'POS', icon: 'solar:calculator-broken', tone: 'success', hint: 'Counter sales', to: { name: 'seller.pos' } },
+      { key: 'pos', label: 'Point of Sale', icon: 'solar:calculator-broken', tone: 'success', hint: 'Counter sales', to: { name: 'seller.pos' } },
       { key: 'follow-ups', label: 'Follow-ups', icon: 'solar:clipboard-list-broken', tone: 'warning', hint: 'Carts & order issues', to: { name: 'seller.follow-ups' } },
       { key: 'ml-insights', label: 'Buyer insights', icon: 'solar:chart-2-broken', tone: 'info', hint: 'Segments & also-bought', to: { name: 'seller.ml-insights' } },
       { key: 'automations', label: 'Automations', icon: 'solar:bolt-broken', tone: 'orange', hint: 'Abandoned-cart WhatsApp', to: { name: 'seller.automations' } },
@@ -281,7 +281,7 @@ const sellerQuickActions = computed<QuickActionItem[]>(() => {
   }
 
   items.push(
-    { key: 'kyc', label: 'KYC documents', icon: 'solar:document-broken', tone: 'secondary', hint: 'Verification files', to: { name: 'seller.documents' } },
+    { key: 'kyc', label: 'Verification documents', icon: 'solar:document-broken', tone: 'secondary', hint: 'Verification files', to: { name: 'seller.documents' } },
     { key: 'notifications', label: 'Notifications', icon: 'solar:bell-bing-broken', tone: 'purple', hint: 'Alert preferences', to: { name: 'seller.notification-preferences' } },
     { key: 'referrals', label: 'Referrals', icon: 'solar:gift-broken', tone: 'success', hint: 'Rewards program', to: { name: 'seller.referral-rewards' } },
     { key: 'vouchers', label: 'Gift vouchers', icon: 'solar:card-broken', tone: 'primary', hint: 'Promo codes', to: { name: 'seller.gift-vouchers' } },

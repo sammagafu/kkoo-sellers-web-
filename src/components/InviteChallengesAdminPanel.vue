@@ -19,7 +19,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-value">{{ avgCompletion }}%</div>
-        <div class="stat-label">Avg Completion</div>
+        <div class="stat-label">Average Completion</div>
         <div class="stat-icon">✅</div>
       </div>
     </div>
@@ -273,7 +273,7 @@
               <div class="analytics-subtext">860 users completed</div>
             </div>
             <div class="analytics-card">
-              <h3>Avg Time to Complete</h3>
+              <h3>Average Time to Complete</h3>
               <div class="analytics-value">3.2h</div>
               <div class="analytics-subtext">Median time</div>
             </div>

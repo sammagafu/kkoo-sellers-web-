@@ -9,13 +9,27 @@
     </button>
 
     <simplebar class="scrollbar">
+      <div class="menu-guide-bar px-3 pt-2 pb-1 d-flex align-items-center justify-content-between gap-2">
+        <span class="menu-guide-label">
+          <Icon icon="solar:info-circle-broken" class="me-1" />
+          Menu helper
+        </span>
+        <button
+          type="button"
+          class="menu-guide-toggle"
+          :aria-pressed="showMenuHelpers"
+          @click="toggleMenuHelpers"
+        >
+          {{ showMenuHelpers ? 'On' : 'Off' }}
+        </button>
+      </div>
       <AppMenu :menu-items="menuItems" />
     </simplebar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, provide, ref } from 'vue';
 import { Icon } from "@iconify/vue";
 import simplebar from 'simplebar-vue';
 import AppMenu from '@/components/AppMenu/index.vue';
@@ -27,6 +41,18 @@ import { ROLES } from '@/acl';
 
 const useLayout = useLayoutStore();
 const auth = useAuthStore();
+const showMenuHelpers = ref<boolean>(
+  typeof window === 'undefined' ? true : window.localStorage.getItem('kkoo_menu_guide') !== 'off',
+);
+provide('showMenuHelpers', showMenuHelpers);
+const toggleMenuHelpers = () => {
+  showMenuHelpers.value = !showMenuHelpers.value;
+  try {
+    window.localStorage.setItem('kkoo_menu_guide', showMenuHelpers.value ? 'on' : 'off');
+  } catch {
+    // ignore storage errors
+  }
+};
 const { crmPermissions, loadCrmSession } = useCrmSession();
 
 const menuItems = computed(() =>

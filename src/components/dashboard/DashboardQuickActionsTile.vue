@@ -26,9 +26,9 @@ defineProps<{
   z-index: 1;
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
-  gap: 0.55rem;
+  gap: 0.75rem;
   width: 100%;
   height: 100%;
   text-align: left;
@@ -124,20 +124,24 @@ defineProps<{
 .qa-tile__copy {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.25rem;
   min-width: 0;
+  flex: 1 1 auto;
+  padding-right: 1.25rem;
 }
 
 .qa-tile__label {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
   color: var(--bs-emphasis-color);
 }
 
 .qa-tile__hint {
-  font-size: 0.68rem;
-  line-height: 1.3;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
   color: var(--bs-secondary-color);
 }
 

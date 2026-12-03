@@ -85,7 +85,7 @@ const paymentMethodOptions = [
 ]
 const itemFields = [
   { key: 'product_id', label: 'Product' },
-  { key: 'quantity', label: 'Qty' },
+  { key: 'quantity', label: 'Quantity' },
   { key: 'unit_price', label: 'Unit price' },
   { key: 'discount', label: 'Discount' },
   { key: 'actions', label: '' },

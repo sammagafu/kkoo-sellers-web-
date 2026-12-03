@@ -27,7 +27,7 @@
       <div class="col-md-3">
         <div class="stat-card card shadow-sm bg-warning text-dark">
           <div class="card-body">
-            <small>Avg Response Time</small>
+            <small>Average Response Time</small>
             <h3 class="mt-2">{{ avgResponseTime }}m</h3>
           </div>
         </div>

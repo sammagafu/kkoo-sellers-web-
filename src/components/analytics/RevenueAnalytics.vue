@@ -46,7 +46,7 @@
       <div class="revenue-card">
         <div class="card-icon">📊</div>
         <div class="card-content">
-          <span class="label">Avg Transaction</span>
+          <span class="label">Average Transaction</span>
           <span class="value">KES {{ formatNumber(avgTransaction) }}</span>
           <span class="change positive">↑ 2.8% higher</span>
         </div>
@@ -113,7 +113,7 @@
               <th>Revenue</th>
               <th>% of Total</th>
               <th>Transactions</th>
-              <th>Avg Value</th>
+              <th>Average Value</th>
               <th>Growth</th>
             </tr>
           </thead>
@@ -170,7 +170,7 @@
               <span class="value">{{ formatNumber(method.transactions) }}</span>
             </div>
             <div class="metric">
-              <span>Avg</span>
+              <span>Average</span>
               <span class="value">KES {{ formatNumber(method.avgValue) }}</span>
             </div>
           </div>

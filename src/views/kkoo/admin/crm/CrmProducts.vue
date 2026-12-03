@@ -1,7 +1,7 @@
 <template>
   <VerticalLayout>
     <b-card title="Products (Inventory)">
-      <p class="text-muted mb-3">CRM inventory per business: name, SKU, cost, selling price, stock, reorder level. Low-stock filter available.</p>
+      <p class="text-muted mb-3">Business inventory: name, product code, cost, selling price, stock, reorder level. Low-stock filter available.</p>
       <div class="d-flex flex-wrap gap-2 mb-3">
         <b-form-checkbox v-model="lowStockOnly" @change="applyFilter">Low stock only</b-form-checkbox>
         <b-button variant="outline-secondary" size="sm" @click="load">Refresh</b-button>
@@ -67,7 +67,7 @@ const {
 const fields = [
   { key: 'id', label: 'ID' },
   { key: 'name', label: 'Name' },
-  { key: 'sku', label: 'SKU' },
+  { key: 'sku', label: 'Product Code' },
   { key: 'cost_price', label: 'Cost' },
   { key: 'selling_price', label: 'Selling price' },
   { key: 'stock_quantity', label: 'Stock' },

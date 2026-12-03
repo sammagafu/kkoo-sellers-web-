@@ -87,7 +87,7 @@
             </template>
           </b-col>
         </b-row>
-        <b-card-title tag="h6" class="mt-3 mb-2">SKUs</b-card-title>
+        <b-card-title tag="h6" class="mt-3 mb-2">Product Variants</b-card-title>
         <b-table
           v-if="skus.length"
           :items="skus"
@@ -100,7 +100,7 @@
             {{ formatVariantAttributesDisplay(data.value) }}
           </template>
         </b-table>
-        <p v-else class="text-muted">No SKUs.</p>
+        <p v-else class="text-muted">No product variants.</p>
       </b-card>
     </template>
   </VerticalLayout>

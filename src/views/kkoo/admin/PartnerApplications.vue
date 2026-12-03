@@ -2,7 +2,7 @@
   <VerticalLayout>
     <b-card title="Partner applications">
       <p class="text-muted mb-3">
-        Review B2B partner signup requests. Approving creates an active partner record for OAuth keys.
+        Review business partner signup requests. Approving creates an active partner record for OAuth keys.
       </p>
 
       <div class="d-flex flex-wrap gap-2 mb-3">

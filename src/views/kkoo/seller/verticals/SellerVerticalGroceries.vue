@@ -9,7 +9,7 @@
           <b-card body-class="d-flex flex-column gap-2" class="h-100 border shadow-sm">
             <Icon icon="solar:box-broken" class="fs-2 text-success" />
             <h6 class="mb-0">Products</h6>
-            <p class="small text-muted mb-0">List grocery SKUs with clear units and stock.</p>
+            <p class="small text-muted mb-0">List grocery products with clear units and stock.</p>
             <router-link :to="{ name: 'seller.products' }" class="btn btn-sm btn-primary mt-auto">My products</router-link>
           </b-card>
         </b-col>

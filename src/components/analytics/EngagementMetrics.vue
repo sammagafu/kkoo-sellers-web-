@@ -42,7 +42,7 @@
           <span>⏱️</span>
         </div>
         <div class="kpi-content">
-          <span class="kpi-label">Avg Session Duration</span>
+          <span class="kpi-label">Average Session Duration</span>
           <span class="kpi-value">{{ metrics.avgSessionDuration }}</span>
           <span class="kpi-change positive">{{ metrics.durationChange }}% vs period</span>
         </div>
@@ -96,7 +96,7 @@
               <span class="stat-value">{{ level.monthlySessions }}</span>
             </div>
             <div class="stat">
-              <span class="stat-label">Avg Duration</span>
+              <span class="stat-label">Average Duration</span>
               <span class="stat-value">{{ level.avgDuration }}</span>
             </div>
             <div class="stat">
@@ -120,7 +120,7 @@
               <th>Feature</th>
               <th>Daily Users</th>
               <th>Adoption Rate</th>
-              <th>Avg Uses/Day</th>
+              <th>Average Uses per Day</th>
               <th>Trend</th>
             </tr>
           </thead>
@@ -186,7 +186,7 @@
               <span class="metric-value">{{ formatNumber(platform.dau) }}</span>
             </div>
             <div class="metric-row">
-              <span class="metric-name">Avg Session</span>
+              <span class="metric-name">Average Session</span>
               <span class="metric-value">{{ platform.avgSession }}</span>
             </div>
             <div class="metric-row">

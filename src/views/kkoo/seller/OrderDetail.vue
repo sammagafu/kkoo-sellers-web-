@@ -249,9 +249,9 @@ const orderItems = computed(() => {
 
 const itemFields = [
   { key: 'id', label: 'ID' },
-  { key: 'quantity', label: 'Qty' },
+  { key: 'quantity', label: 'Quantity' },
   { key: 'total_price', label: 'Total' },
-  { key: 'sku', label: 'SKU' },
+  { key: 'sku', label: 'Product Code' },
 ]
 
 function formatDate(v: unknown): string {

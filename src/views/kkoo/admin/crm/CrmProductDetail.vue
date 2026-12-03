@@ -10,7 +10,7 @@
         <b-row>
           <b-col md="6">
             <p class="mb-1"><strong>Name</strong> {{ product.name || '—' }}</p>
-            <p class="mb-1"><strong>SKU</strong> {{ product.sku || '—' }}</p>
+            <p class="mb-1"><strong>Product Code</strong> {{ product.sku || '—' }}</p>
             <p class="mb-1"><strong>Barcode</strong> {{ product.barcode || '—' }}</p>
             <p class="mb-1"><strong>Cost price</strong> {{ formatCurrency(product.cost_price) }}</p>
             <p class="mb-1"><strong>Selling price</strong> {{ formatCurrency(product.selling_price) }}</p>
@@ -31,7 +31,7 @@
               <b-form-group label="Name" :invalid-feedback="editErrors.name">
                 <b-form-input v-model="editForm.name" />
               </b-form-group>
-              <b-form-group label="SKU" :invalid-feedback="editErrors.sku">
+              <b-form-group label="Product Code" :invalid-feedback="editErrors.sku">
                 <b-form-input v-model="editForm.sku" />
               </b-form-group>
               <b-form-group label="Barcode">

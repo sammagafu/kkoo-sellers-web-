@@ -20,10 +20,10 @@
         Queues waiting for review
         <template v-if="canManageSellers"> — sellers, </template>
         <template v-else> — </template>
-        KYC, returns, redemptions, and orders.
+        Verification documents, returns, redemptions, and orders.
       </p>
-      <b-row v-if="adminCounts.length" class="dashboard-stat-row mb-4 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5">
-        <b-col v-for="(item, idx) in adminCounts" :key="'count-' + idx" class="mb-3">
+      <b-row v-if="adminCounts.length" class="dashboard-stat-row mb-4 g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5">
+        <b-col v-for="(item, idx) in adminCounts" :key="'count-' + idx">
           <StatisticsCard :item="item" />
         </b-col>
       </b-row>
@@ -247,7 +247,7 @@ const adminOverviewCardConfig = computed(() => {
   { key: 'total_revenue', title: 'Total Revenue', icon: 'solar:wallet-money-bold-duotone', prefix: 'TZS ', to: { name: 'admin.analytics' } },
   { key: 'drivers_total', title: 'Drivers', icon: 'solar:delivery-bold-duotone', to: { name: 'admin.logistics' } },
   { key: 'earnings_total_platform_fee', title: 'Platform fee', icon: 'solar:wallet-money-bold-duotone', prefix: 'TZS ', to: { name: 'admin.analytics' } },
-  { key: 'average_order_value', title: 'Avg Order Value', icon: 'solar:wallet-bold-duotone', prefix: 'TZS ', to: { name: 'admin.analytics' } },
+  { key: 'average_order_value', title: 'Average Order Value', icon: 'solar:wallet-bold-duotone', prefix: 'TZS ', to: { name: 'admin.analytics' } },
   { key: 'return_rate', title: 'Return Rate', icon: 'solar:refresh-bold-duotone', suffix: '%', to: { name: 'admin.returns' } },
   { key: 'refund_amount', title: 'Refund Amount', icon: 'solar:money-bag-bold-duotone', prefix: 'TZS ', to: { name: 'admin.returns' } },
   { key: 'user_growth', nested: 'user_growth.monthly', growthKey: 'user_growth.growth_percentage', title: 'User Growth (monthly)', icon: 'solar:chart-2-bold-duotone', to: { name: 'admin.analytics' } },
@@ -363,7 +363,7 @@ const adminQuickActions = computed<QuickActionItem[]>(() => {
       ? [{ key: 'sellers', label: 'Sellers', icon: 'solar:shop-2-bold-duotone', tone: 'purple' as const, hint: 'Approve & verify merchants', to: { name: 'admin.sellers' } }]
       : []),
     { key: 'products', label: 'Products', icon: 'solar:box-bold-duotone', tone: 'red', hint: 'Marketplace catalog', to: { name: 'admin.catalog.products' } },
-    { key: 'kyc', label: 'KYC', icon: 'solar:document-bold-duotone', tone: 'warning', hint: 'Pending reviews', to: { name: 'admin.kyc-documents' } },
+    { key: 'kyc', label: 'Verification', icon: 'solar:document-bold-duotone', tone: 'warning', hint: 'Pending reviews', to: { name: 'admin.kyc-documents' } },
     { key: 'disputes', label: 'Disputes', icon: 'solar:shield-warning-bold-duotone', tone: 'danger', hint: 'Trust & resolution', to: { name: 'admin.disputes' } },
     { key: 'payouts', label: 'Payouts', icon: 'solar:wallet-money-bold-duotone', tone: 'orange', hint: 'Seller settlements', to: { name: 'admin.payouts' } },
     { key: 'logistics', label: 'Drivers', icon: 'solar:delivery-bold-duotone', tone: 'dark', hint: 'Dispatch & fleet', to: { name: 'admin.logistics' } },
@@ -398,7 +398,7 @@ const adminCountCards = computed<StatisticCardType[]>(() => {
   ...(canManageSellers.value
     ? [{ title: 'Pending Sellers', icon: 'solar:user-id-bold-duotone', statistic: 0, to: { name: 'admin.sellers' } }]
     : []),
-  { title: 'Pending KYC Documents', icon: 'solar:document-bold-duotone', statistic: 0, to: { name: 'admin.kyc-documents' } },
+  { title: 'Pending Verification Documents', icon: 'solar:document-bold-duotone', statistic: 0, to: { name: 'admin.kyc-documents' } },
   { title: 'Pending Returns', icon: 'solar:refresh-bold-duotone', statistic: 0, to: { name: 'admin.returns' } },
   { title: 'Pending Redemptions', icon: 'solar:gift-bold-duotone', statistic: 0, to: { name: 'admin.redemptions' } },
   { title: 'Pending Orders', icon: 'solar:cart-large-2-bold-duotone', statistic: 0, to: { name: 'admin.orders' } },
@@ -428,7 +428,7 @@ onMounted(async () => {
         const source =
           card.title === 'Pending Sellers'
             ? sellersRes
-            : card.title === 'Pending KYC Documents'
+            : card.title === 'Pending Verification Documents'
               ? kycRes
               : card.title === 'Pending Returns'
                 ? returnsRes

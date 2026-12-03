@@ -349,6 +349,7 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import LocalMapAddressPicker from '@/components/kkoo/LocalMapAddressPicker.vue'
+import { SELCOM_BANKS_FALLBACK, SELCOM_MOBILE_NETWORKS_FALLBACK } from '@/constants/selcomPayoutRails'
 import { Icon } from '@iconify/vue'
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
@@ -747,15 +748,17 @@ async function loadAvailablePayoutMethods(): Promise<void> {
       results?: PayoutMethodOption[]
       selcom_enabled?: boolean
     }
-    availableBanks.value = Array.isArray(d.banks) ? d.banks : []
+    availableBanks.value = Array.isArray(d.banks) && d.banks.length ? d.banks : SELCOM_BANKS_FALLBACK
     const providers = Array.isArray(d.mobile_money_providers) ? d.mobile_money_providers : []
     availableProviders.value = providers.length
       ? providers
-      : (Array.isArray(d.results) ? d.results.filter((r) => String(r.code || r.id) !== 'bank') : [])
+      : (Array.isArray(d.results) && d.results.filter((r) => String(r.code || r.id) !== 'bank').length
+          ? d.results.filter((r) => String(r.code || r.id) !== 'bank')
+          : SELCOM_MOBILE_NETWORKS_FALLBACK)
     selcomEnabled.value = d.selcom_enabled !== false
   } catch {
-    availableBanks.value = []
-    availableProviders.value = []
+    availableBanks.value = SELCOM_BANKS_FALLBACK
+    availableProviders.value = SELCOM_MOBILE_NETWORKS_FALLBACK
     selcomEnabled.value = false
   } finally {
     availableMethodsLoaded.value = true

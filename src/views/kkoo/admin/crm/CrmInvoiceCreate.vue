@@ -106,7 +106,7 @@
               <span class="text-muted small">{{ productMeta(row.product_id)?.item_type === 'service' ? 'Service' : 'Product' }}</span>
             </div>
             <div>
-              <label class="form-label small mb-1">Qty</label>
+              <label class="form-label small mb-1">Quantity</label>
               <b-form-input v-model.number="row.quantity" type="number" min="0.01" step="1" size="sm" />
             </div>
             <div>

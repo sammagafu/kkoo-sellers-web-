@@ -32,7 +32,7 @@
                 <span class="stat-value" :style="{ color: segment.color }">{{ segment.percentage }}%</span>
               </div>
               <div class="stat">
-                <span class="stat-label">Avg. Monthly Trips</span>
+                <span class="stat-label">Average Monthly Trips</span>
                 <span class="stat-value">{{ segment.avgTrips }}</span>
               </div>
               <div class="stat">
@@ -98,7 +98,7 @@
           </div>
           <div class="tier-metrics">
             <div class="metric">
-              <span class="metric-label">Avg Rating</span>
+              <span class="metric-label">Average Rating</span>
               <span class="metric-value">{{ tier.avgRating }}/5</span>
             </div>
             <div class="metric">
@@ -159,7 +159,7 @@
             <div class="behavior-stats">
               <span>{{ formatNumber(behavior.users) }} users</span>
               <span>•</span>
-              <span>Avg {{ behavior.value }}</span>
+              <span>Average {{ behavior.value }}</span>
             </div>
           </div>
           <span class="behavior-percentage">{{ behavior.percentage }}%</span>
@@ -176,7 +176,7 @@
             <tr>
               <th>Engagement Level</th>
               <th>Users</th>
-              <th>Avg Monthly Revenue</th>
+              <th>Average Monthly Revenue</th>
               <th>Churn Risk</th>
               <th>Recommended Action</th>
             </tr>

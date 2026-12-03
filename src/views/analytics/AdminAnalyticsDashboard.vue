@@ -80,7 +80,7 @@
           <i class="icon-star"></i>
         </div>
         <div class="kpi-content">
-          <p class="kpi-label">Avg. Rating</p>
+          <p class="kpi-label">Average Rating</p>
           <p class="kpi-value">{{ metrics.avgRating }}</p>
           <p class="kpi-change positive">↑ 0.2 pts vs last month</p>
         </div>
@@ -157,7 +157,7 @@
             <th>Users</th>
             <th>Revenue</th>
             <th>Growth</th>
-            <th>Avg Rating</th>
+            <th>Average Rating</th>
           </tr>
         </thead>
         <tbody>

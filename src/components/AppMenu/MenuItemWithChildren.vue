@@ -5,12 +5,16 @@
       :class="`${isVisible && 'active'} ${linkClassName}`"
       role="button"
       :aria-expanded="isVisible"
+      :title="menuTooltip"
       @click.prevent="toggleOpen"
     >
       <span v-if="item.icon" class="nav-icon">
         <Icon :icon="item.icon" />
       </span>
-      <span class="nav-text">{{ menuLabel }}</span>
+      <span class="nav-text">
+        <span class="nav-label">{{ menuLabel }}</span>
+        <small v-if="showHelpers && menuHelper" class="nav-desc">{{ menuHelper }}</small>
+      </span>
       <span v-if="item.badge" :class="`badge badge-pill text-end bg-${item.badge.variant}`">{{ item.badge.text }}</span>
     </a>
     <b-collapse :id="`menu-${item.key}`" v-model="isVisible">
@@ -37,6 +41,7 @@ import { useI18n } from 'vue-i18n'
 import MenuItem from '@/components/AppMenu/MenuItem.vue'
 import type { MenuItemType, SubMenus } from '@/types/menu'
 import { Icon } from '@iconify/vue'
+import { getMenuHelper } from '@/assets/data/menuHelpers'
 
 const props = withDefaults(defineProps<SubMenus & { topLevel?: boolean }>(), {
   topLevel: false,
@@ -44,11 +49,14 @@ const props = withDefaults(defineProps<SubMenus & { topLevel?: boolean }>(), {
 
 const route = useRoute()
 const { t } = useI18n()
+const showHelpers = inject<Ref<boolean>>('showMenuHelpers', ref(true))
 const menuLabel = computed(() => {
   const key = 'menu.' + props.item.key
   const translated = t(key)
   return translated && translated !== key ? translated : props.item.label
 })
+const menuHelper = computed(() => getMenuHelper(props.item.key, (props.item as { description?: string }).description))
+const menuTooltip = computed(() => (menuHelper.value ? `${menuLabel.value} — ${menuHelper.value}` : menuLabel.value))
 
 type AccordionCtl = {
   openKey: Ref<string>

@@ -2,7 +2,7 @@
   <VerticalLayout>
     <b-card title="CRM Dashboard">
       <div class="d-flex flex-wrap gap-2 mb-3">
-        <b-button variant="success" size="sm" :to="{ name: 'seller.pos' }">POS</b-button>
+        <b-button variant="success" size="sm" :to="{ name: 'seller.pos' }">Point of Sale</b-button>
         <b-button variant="outline-success" size="sm" :to="{ name: 'seller.crm.whatsapp' }">{{ t('sellerCrmWhatsapp.title') }}</b-button>
         <b-button variant="outline-primary" size="sm" :to="{ name: 'seller.crm.customers' }">{{ t('sellerCrmWhatsapp.customers') }}</b-button>
         <b-button variant="outline-warning" size="sm" :to="{ name: 'seller.follow-ups' }">Follow-ups</b-button>

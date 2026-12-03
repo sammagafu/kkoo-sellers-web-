@@ -31,7 +31,7 @@
         <div class="metric-change">↑ +12% vs previous</div>
       </div>
       <div class="metric-card amber">
-        <div class="metric-label">Avg Order Value</div>
+        <div class="metric-label">Average Order Value</div>
         <div class="metric-value">TSH 3,310</div>
         <div class="metric-change">↑ +5% vs previous</div>
       </div>
@@ -55,7 +55,7 @@
         </div>
         <div class="chart-stats">
           <span>Peak: TSH 2.1M (Day 15)</span>
-          <span>Avg: TSH 1.4M/day</span>
+          <span>Average: TZS 1.4M/day</span>
           <span>Min: TSH 800K (Day 22)</span>
         </div>
       </div>
@@ -121,7 +121,7 @@
             <td class="change">→ 83% Active</td>
           </tr>
           <tr>
-            <td>Avg Orders/Seller</td>
+            <td>Average Orders per Seller</td>
             <td class="value">37.5</td>
             <td class="change">↑ +6%</td>
           </tr>
@@ -148,14 +148,14 @@
             <td class="change">→ 46% Active</td>
           </tr>
           <tr>
-            <td>Avg Rating</td>
+            <td>Average Rating</td>
             <td class="value">4.72</td>
             <td class="change">↑ +0.15</td>
           </tr>
           <tr>
             <td>Total Deliveries</td>
             <td class="value">12,847</td>
-            <td class="change">Avg: 15.2 each</td>
+            <td class="change">Average: 15.2 each</td>
           </tr>
         </table>
       </div>
@@ -267,7 +267,7 @@
             <span class="status status-good">99.97%</span>
           </div>
           <div class="health-item">
-            <span class="label">Avg Response Time</span>
+            <span class="label">Average Response Time</span>
             <span class="status status-good">142ms</span>
           </div>
           <div class="health-item">

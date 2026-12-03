@@ -120,7 +120,7 @@ const invoiceItems = computed(() => {
 
 const itemFields = [
   { key: 'product_id', label: 'Product ID' },
-  { key: 'quantity', label: 'Qty' },
+  { key: 'quantity', label: 'Quantity' },
   { key: 'unit_price', label: 'Unit price' },
   { key: 'total', label: 'Total' },
   { key: 'discount', label: 'Discount' },

@@ -18,7 +18,7 @@
               Open follow-ups
             </b-button>
             <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.ml-insights' }">
-              ML insights
+              Machine Learning Insights
             </b-button>
           </div>
           <p v-if="summary" class="small text-muted">{{ summary }}</p>

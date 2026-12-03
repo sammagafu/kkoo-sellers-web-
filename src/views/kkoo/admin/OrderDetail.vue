@@ -240,7 +240,7 @@ async function quickSetStatus(st: string) {
 const itemFields = [
   { key: 'id', label: 'ID' },
   { key: 'product_title', label: 'Item' },
-  { key: 'quantity', label: 'Qty' },
+  { key: 'quantity', label: 'Quantity' },
   { key: 'total_price', label: 'Total' },
 ]
 

@@ -2,7 +2,7 @@
   <VerticalLayout>
     <b-row>
       <b-col>
-        <b-card title="ML insights">
+        <b-card title="Machine Learning Insights">
           <p class="text-muted">
             Campaign segments (k-means RFM), geo hotspots (DBSCAN), and product co-purchase. Sync runs offline jobs; this page reads results.
           </p>
@@ -138,7 +138,7 @@ const memberFields = [
   { key: 'recency_days', label: 'Recency' },
   { key: 'frequency', label: 'Freq' },
   { key: 'monetary', label: 'Monetary' },
-  { key: 'avg_order_value', label: 'AOV' },
+  { key: 'avg_order_value', label: 'Average Order Value' },
   { key: 'distance', label: 'Distance' },
 ]
 

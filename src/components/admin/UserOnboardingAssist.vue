@@ -166,7 +166,7 @@
             <b-col md="4">
               <b-form-group label="Delivery fleet" label-size="sm">
                 <b-form-checkbox v-model="riderForm.is_platform_fleet" class="mt-1">
-                  Enroll EV / tricycle fleet
+                  Enroll electric vehicle / tricycle fleet
                 </b-form-checkbox>
               </b-form-group>
             </b-col>
@@ -279,7 +279,7 @@ const vehicleTypeOptions = [
   { value: 'pikipiki', text: 'Pikipiki (motorbike)' },
   { value: 'guta', text: 'Guta (bicycle)' },
   { value: 'bajaj', text: 'Bajaj' },
-  { value: 'ev', text: 'EV (electric fleet)' },
+  { value: 'ev', text: 'Electric vehicle (delivery fleet)' },
   { value: 'tricycle', text: 'Tricycle (batch fleet)' },
   { value: 'pickup', text: 'Pickup' },
   { value: 'van', text: 'Van' },
@@ -291,7 +291,7 @@ const vehicleTypeOptions = [
 const energyTypeOptions = [
   { value: 'fuel', text: 'Fuel' },
   { value: 'gas', text: 'Gas' },
-  { value: 'ev', text: 'Electric (EV)' },
+  { value: 'ev', text: 'Electric vehicle' },
 ]
 
 const userIsSeller = computed(() => !!props.user?.is_seller)

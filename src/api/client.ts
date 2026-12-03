@@ -37,7 +37,12 @@ client.interceptors.request.use((config) => {
   } catch {
     // ignore storage unavailable
   }
-  if (config.data instanceof FormData) delete config.headers['Content-Type']
+  if (config.data instanceof FormData) {
+    if (typeof (config.headers as { delete?: (k: string) => void }).delete === 'function') {
+      ;(config.headers as { delete: (k: string) => void }).delete('Content-Type')
+    }
+    delete config.headers['Content-Type']
+  }
   return config
 })
 

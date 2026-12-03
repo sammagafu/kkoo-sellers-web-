@@ -28,7 +28,7 @@
             <div class="insight-icon">📈</div>
             <div class="insight-content">
               <h3>Strong Growth Momentum</h3>
-              <p>Platform revenue up 24% YoY. This momentum is driven by 18% order growth and 12% user acquisition.</p>
+              <p>Platform revenue up 24% year over year. This momentum is driven by 18% order growth and 12% user acquisition.</p>
               <div class="insight-metrics">
                 <span class="badge green">+24% Revenue</span>
                 <span class="badge blue">+18% Orders</span>
@@ -127,7 +127,7 @@
               <span class="priority-medium">MEDIUM PRIORITY</span>
             </div>
             <div class="opportunity-body">
-              <p>Currently 1,200 premium members (4.8% penetration). Increasing to 8% penetration = TSH 3.5M additional MRR.</p>
+              <p>Currently 1,200 premium members (4.8% penetration). Increasing to 8% penetration = TZS 3.5M additional Monthly Recurring Revenue.</p>
               <div class="opportunity-details">
                 <div class="detail-row">
                   <span>Current penetration:</span>
@@ -138,7 +138,7 @@
                   <strong>8% (1,900 members)</strong>
                 </div>
                 <div class="detail-row">
-                  <span>Additional MRR:</span>
+                  <span>Additional Monthly Recurring Revenue:</span>
                   <strong>TSH 3.5M</strong>
                 </div>
               </div>
@@ -202,11 +202,11 @@
               <div class="rec-priority">P1</div>
               <div class="rec-content">
                 <h4>Promotional Campaign: Weekend Rush</h4>
-                <p>Launch 20% discount on Fridays/Saturdays. Historical data shows 45% upsell during weekends. Est. additional TSH 2.5M/month.</p>
+                <p>Launch 20% discount on Fridays/Saturdays. Historical data shows 45% upsell during weekends. Estimated additional TZS 2.5M/month.</p>
                 <div class="rec-meta">
                   <span class="tag">Marketing</span>
-                  <span class="tag">High ROI</span>
-                  <span class="impact">Est. Impact: +TSH 2.5M</span>
+                  <span class="tag">High Return on Investment</span>
+                  <span class="impact">Estimated Impact: +TZS 2.5M</span>
                 </div>
               </div>
             </div>
@@ -215,11 +215,11 @@
               <div class="rec-priority">P1</div>
               <div class="rec-content">
                 <h4>Retention Email Campaign</h4>
-                <p>Target 14K churned users with re-engagement offers. Typical recovery rate: 8-12%. Est. revenue recovery: TSH 3.2M.</p>
+                <p>Target 14K churned users with re-engagement offers. Typical recovery rate: 8-12%. Estimated revenue recovery: TZS 3.2M.</p>
                 <div class="rec-meta">
                   <span class="tag">Retention</span>
                   <span class="tag">Low Cost</span>
-                  <span class="impact">Est. Impact: +TSH 3.2M</span>
+                  <span class="impact">Estimated Impact: +TZS 3.2M</span>
                 </div>
               </div>
             </div>
@@ -233,11 +233,11 @@
               <div class="rec-priority">P2</div>
               <div class="rec-content">
                 <h4>Seller Onboarding Optimization</h4>
-                <p>Streamline seller signup process. Current: 8 steps, 35 min to complete. Target: 3 steps, 5 min. Est. 30% more seller conversion.</p>
+                <p>Streamline seller signup process. Current: 8 steps, 35 min to complete. Target: 3 steps, 5 min. Estimated 30% more seller conversion.</p>
                 <div class="rec-meta">
                   <span class="tag">Growth</span>
                   <span class="tag">Product</span>
-                  <span class="impact">Est. Impact: +35 sellers, TSH 8M</span>
+                  <span class="impact">Estimated Impact: +35 sellers, TZS 8M</span>
                 </div>
               </div>
             </div>
@@ -249,8 +249,8 @@
                 <p>Implement demand-based delivery fee pricing. Peak hours: +30% delivery fees. Estimated additional TSH 5M+ annually.</p>
                 <div class="rec-meta">
                   <span class="tag">Revenue</span>
-                  <span class="tag">AI/ML</span>
-                  <span class="impact">Est. Impact: +TSH 5M/year</span>
+                  <span class="tag">Machine Learning</span>
+                  <span class="impact">Estimated Impact: +TZS 5M/year</span>
                 </div>
               </div>
             </div>

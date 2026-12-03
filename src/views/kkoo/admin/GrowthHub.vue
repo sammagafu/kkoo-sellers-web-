@@ -127,7 +127,7 @@ const offers = [
   },
   {
     to: 'admin.ml-insights',
-    title: 'ML insights',
+    title: 'Machine Learning Insights',
     what: 'Buyer segments, geo hotspots, and products often bought together.',
     crud: 'Sync · Browse segments · Hotspots · Co-purchase',
   },

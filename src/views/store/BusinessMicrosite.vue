@@ -796,7 +796,7 @@ async function addToCart(item: MenuItem) {
   addError.value = ''
   const skuId = item.skus?.[0]?.id ?? item.id
   if (!skuId) {
-    addError.value = 'No SKU available for this item.'
+    addError.value = 'No product variant available for this item.'
     return
   }
   if (!auth.isAuthenticated) {

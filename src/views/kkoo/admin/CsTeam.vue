@@ -87,7 +87,7 @@
             </label>
           </div>
           <b-button variant="success" :disabled="adding || (!phone.trim() && !userId)" @click="addMember">
-            {{ adding ? 'Adding…' : 'Add to CS team' }}
+            {{ adding ? 'Adding…' : 'Add to Customer Care team' }}
           </b-button>
           <p v-if="addError" class="text-danger small mt-2 mb-0">{{ addError }}</p>
           <p v-if="addOk" class="text-success small mt-2 mb-0">{{ addOk }}</p>

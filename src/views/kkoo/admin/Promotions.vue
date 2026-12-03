@@ -173,7 +173,7 @@
         <b-form>
           <b-form-group label="Promotion ID"><b-form-input v-model.number="bundleForm.promotion" type="number" /></b-form-group>
           <b-form-group label="Bundle price"><b-form-input v-model="bundleForm.bundle_price" type="number" step="0.01" /></b-form-group>
-          <b-form-group label="Bundle SKU IDs (comma-separated)"><b-form-input v-model="bundleForm.bundle_skus_text" placeholder="1,2,3" /></b-form-group>
+          <b-form-group label="Bundle Product Variant IDs (comma-separated)"><b-form-input v-model="bundleForm.bundle_skus_text" placeholder="1,2,3" /></b-form-group>
         </b-form>
       </b-modal>
     </b-card>

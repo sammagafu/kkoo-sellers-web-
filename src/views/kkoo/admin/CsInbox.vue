@@ -59,7 +59,7 @@
 
     <b-card v-if="activeId" class="mt-3" :title="`Conversation #${activeId}`">
       <div class="d-flex gap-2 mb-3">
-        <b-form-input v-model="draft" placeholder="Reply as CS…" @keyup.enter="send" />
+        <b-form-input v-model="draft" placeholder="Reply as Customer Care…" @keyup.enter="send" />
         <b-button variant="primary" :disabled="!draft.trim() || sending" @click="send">
           {{ sending ? '…' : 'Send' }}
         </b-button>

@@ -1,21 +1,19 @@
 <template>
   <component :is="item.to ? 'router-link' : 'div'" :to="item.to" class="dashboard-stat-card-wrapper" :class="{ 'dashboard-stat-card-wrapper--link': item.to }">
     <b-card no-body class="dashboard-stat-card" :class="`dashboard-stat-card--${colorVariant}`">
-      <b-card-body>
-        <b-row class="g-0">
-          <b-col cols="6">
-            <div class="stat-card-icon-wrap rounded" :class="`stat-card-icon-bg--${colorVariant}`">
-              <Icon :icon="item.icon" class="stat-card-icon" />
-            </div>
-          </b-col>
-          <b-col cols="6" class="d-flex flex-column justify-content-center ps-3">
-            <p class="stat-card-title mb-1 text-truncate">{{ item.title }}</p>
+      <b-card-body class="stat-card-body">
+        <div class="d-flex align-items-start gap-3">
+          <div class="stat-card-icon-wrap rounded" :class="`stat-card-icon-bg--${colorVariant}`">
+            <Icon :icon="item.icon" class="stat-card-icon" />
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <p class="stat-card-title mb-1">{{ item.title }}</p>
             <h3 class="stat-card-value m-0">{{ displayString }}</h3>
-          </b-col>
-        </b-row>
+          </div>
+        </div>
       </b-card-body>
-      <b-card-footer v-if="item.to || item.growth" class="stat-card-footer border-0 py-2">
-        <div class="d-flex align-items-center justify-content-between">
+      <b-card-footer v-if="item.to || item.growth" class="stat-card-footer border-0">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
           <div v-if="item.growth">
             <span :class="item.growth > 0 ? 'text-success' : 'text-danger'" class="stat-card-growth">
               <i class="bx stat-card-growth-icon" :class="item.growth > 0 ? 'bxs-up-arrow' : 'bxs-down-arrow'"></i>
@@ -92,12 +90,19 @@ const colorVariant = computed(() => {
   border: 1px solid #eee;
   transition: all 0.3s ease;
   border-radius: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-stat-card .stat-card-body {
+  padding: 1.15rem 1.2rem;
+  flex: 1 1 auto;
 }
 
-/* Golden ratio scale: φ ≈ 1.618. Numbers big like dashboard (2rem) */
+/* Balanced icon container so text column gets full remaining width */
 .dashboard-stat-card .stat-card-icon-wrap {
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -142,21 +147,27 @@ const colorVariant = computed(() => {
   height: 1.618rem;
 }
 .dashboard-stat-card .stat-card-title {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.4;
   color: #666 !important;
   font-weight: 500;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .dashboard-stat-card .stat-card-value {
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: clamp(1.15rem, 1.45vw, 1.6rem);
+  line-height: 1.28;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   color: var(--bs-body-color) !important;
 }
 .dashboard-stat-card .stat-card-footer {
   background: var(--bs-tertiary-bg);
   font-size: 0.8125rem;
+  padding: 0.7rem 1.2rem;
 }
 .dashboard-stat-card .stat-card-growth,
 .dashboard-stat-card .stat-card-meta {

@@ -73,7 +73,7 @@
 
         <b-card v-if="!endpointUnavailable && settings" title="Passenger ride pricing" class="mb-4">
           <p class="text-muted mb-3">
-            Per-kilometre rates by fuel type for ride quotes. Set each type separately — fuel, gas/LPG, and EV should not share the same rate.
+            Per-kilometre rates by fuel type for ride quotes. Set each type separately — fuel, gas, and electric vehicles should not share the same rate.
             Leave at <strong>0</strong> to fall back to the zone per-km from Delivery Zones.
           </p>
           <b-form @submit.prevent="savePassengerPricing">
@@ -101,7 +101,7 @@
                 </b-form-group>
               </b-col>
               <b-col md="4">
-                <b-form-group label="Per km — electric (EV)" label-for="per-km-ev">
+                <b-form-group label="Per kilometre — electric vehicle" label-for="per-km-ev">
                   <b-form-input
                     id="per-km-ev"
                     v-model.number="passengerForm.passenger_per_km_ev"
@@ -287,7 +287,7 @@
             </b-row>
             <b-row>
               <b-col md="4">
-                <b-form-group label="Max added ETA for bundle (min)" label-for="dispatch-bundle-eta">
+                <b-form-group label="Maximum added arrival time for bundle (minutes)" label-for="dispatch-bundle-eta">
                   <b-form-input
                     id="dispatch-bundle-eta"
                     v-model.number="dispatchForm.bundle_max_added_eta_minutes"

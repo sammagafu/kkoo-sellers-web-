@@ -3,7 +3,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
       <div>
         <h2 class="mb-1">Investor Analytics</h2>
-        <p class="text-muted mb-0 small">GMV, orders, deals, sales by channel, device, and delivery area — Tanzania launch focus.</p>
+        <p class="text-muted mb-0 small">Gross merchandise value, orders, deals, sales by channel, device, and delivery area — Tanzania launch focus.</p>
       </div>
       <b-button-group size="sm">
         <b-button
@@ -24,7 +24,7 @@
       <b-row class="g-3 mb-4">
         <b-col sm="6" lg="3">
           <b-card class="h-100 border-0 shadow-sm">
-            <h6 class="text-muted text-uppercase small mb-1">GMV</h6>
+            <h6 class="text-muted text-uppercase small mb-1">Gross Merchandise Value</h6>
             <p class="h4 mb-1">{{ formatMoney(data.summary?.gmv) }}</p>
             <p v-if="growthLabel(data.growth?.gmv_pct)" class="small mb-0" :class="growthClass(data.growth?.gmv_pct)">
               {{ growthLabel(data.growth?.gmv_pct) }} vs prior period
@@ -42,7 +42,7 @@
         </b-col>
         <b-col sm="6" lg="3">
           <b-card class="h-100 border-0 shadow-sm">
-            <h6 class="text-muted text-uppercase small mb-1">Avg order value</h6>
+            <h6 class="text-muted text-uppercase small mb-1">Average order value</h6>
             <p class="h4 mb-0">{{ formatMoney(data.summary?.average_order_value) }}</p>
           </b-card>
         </b-col>
@@ -57,7 +57,7 @@
         </b-col>
       </b-row>
 
-      <b-card v-if="gmvChart" title="GMV trend" class="mb-4">
+      <b-card v-if="gmvChart" title="Gross Merchandise Value trend" class="mb-4">
         <ApexChart :chart="gmvChart" />
       </b-card>
 
@@ -276,22 +276,22 @@ const navFields = [
 const channelFields = [
   { key: 'channel', label: 'Channel' },
   { key: 'orders', label: 'Orders' },
-  { key: 'gmv', label: 'GMV (TZS)' },
+  { key: 'gmv', label: 'Gross Merchandise Value (TZS)' },
 ]
 const deviceFields = [
   { key: 'device', label: 'Device' },
   { key: 'orders', label: 'Orders' },
-  { key: 'gmv', label: 'GMV (TZS)' },
+  { key: 'gmv', label: 'Gross Merchandise Value (TZS)' },
 ]
 const locationFields = [
   { key: 'name', label: 'Area / zone' },
   { key: 'orders', label: 'Orders' },
-  { key: 'gmv', label: 'GMV (TZS)' },
+  { key: 'gmv', label: 'Gross Merchandise Value (TZS)' },
 ]
 const categoryFields = [
   { key: 'category_name', label: 'Category' },
   { key: 'units', label: 'Units' },
-  { key: 'gmv', label: 'GMV (TZS)' },
+  { key: 'gmv', label: 'Gross Merchandise Value (TZS)' },
 ]
 const promoFields = [
   { key: 'name', label: 'Promotion' },
@@ -304,7 +304,7 @@ const flashFields = [
   { key: 'name', label: 'Flash sale' },
   { key: 'vertical', label: 'Vertical' },
   { key: 'units_sold', label: 'Units sold' },
-  { key: 'item_count', label: 'SKUs' },
+  { key: 'item_count', label: 'Products' },
 ]
 
 const gmvChart = computed<ApexChartType | null>(() => {
@@ -313,7 +313,7 @@ const gmvChart = computed<ApexChartType | null>(() => {
   return {
     height: 300,
     type: 'area',
-    series: [{ name: 'GMV', data: series.map((p) => p.gmv ?? 0) }],
+    series: [{ name: 'Gross Merchandise Value', data: series.map((p) => p.gmv ?? 0) }],
     options: {
       chart: { type: 'area', toolbar: { show: false }, zoom: { enabled: false } },
       stroke: { curve: 'smooth', width: 2 },

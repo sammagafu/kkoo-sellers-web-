@@ -9,7 +9,7 @@
           <b-card body-class="d-flex flex-column gap-2" class="h-100 border shadow-sm">
             <Icon icon="solar:box-broken" class="fs-2 text-primary" />
             <h6 class="mb-0">My products</h6>
-            <p class="small text-muted mb-0">List SKUs, prices, and stock.</p>
+            <p class="small text-muted mb-0">List products, prices, and stock.</p>
             <router-link :to="{ name: 'seller.products' }" class="btn btn-sm btn-primary mt-auto">Manage products</router-link>
           </b-card>
         </b-col>
@@ -17,7 +17,7 @@
           <b-card body-class="d-flex flex-column gap-2" class="h-100 border shadow-sm">
             <Icon icon="solar:cart-large-2-broken" class="fs-2 text-primary" />
             <h6 class="mb-0">Wholesale</h6>
-            <p class="small text-muted mb-0">Bulk pricing for B2B buyers.</p>
+            <p class="small text-muted mb-0">Bulk pricing for business buyers.</p>
             <router-link :to="{ name: 'seller.wholesale' }" class="btn btn-sm btn-outline-primary mt-auto">Wholesale tiers</router-link>
           </b-card>
         </b-col>

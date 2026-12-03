@@ -52,7 +52,7 @@
               v-model="documentType"
               :options="documentTypeOptions"
               required
-              @change="onTypeChange"
+              @update:model-value="onTypeChange"
             />
           </b-form-group>
           <b-form-group v-if="requiresExpiry" label="Expiry date" class="mb-2">
@@ -60,8 +60,8 @@
             <small class="text-muted">This document needs an expiry date.</small>
           </b-form-group>
           <b-form-group label="Photo or PDF" class="mb-3">
-            <b-form-file v-model="file" accept=".pdf,.jpg,.jpeg,.png" />
-            <small class="text-muted d-block mt-1">Use a clear photo — avoid glare and cut-off edges.</small>
+            <b-form-file v-model="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,image/*,application/pdf" />
+            <small class="text-muted d-block mt-1">Use a clear photo or PDF (max 10 MB) — avoid glare and cut-off edges.</small>
           </b-form-group>
           <div class="d-flex flex-wrap gap-2">
             <b-button type="submit" variant="primary" :disabled="!pickFile(file) || !documentType || uploading">
@@ -100,11 +100,26 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { sellerDocumentsApi, documentRequirementsPublicApi } from '@/api'
+import { useAuthStore } from '@/stores/auth'
 import { formatApiError } from '@/utils/formatApiError'
 
 type DocRow = Record<string, any>
+
+const DEFAULT_SELLER_DOC_TYPES: DocRow[] = [
+  { code: 'business_license', label: 'Business license', is_required: true },
+  { code: 'tin_certificate', label: 'Tax Identification Number certificate', is_required: false },
+  { code: 'business_registration', label: 'Business registration (BRELA)', is_required: false },
+  { code: 'national_id', label: 'National ID / Passport', is_required: false },
+  { code: 'address_proof', label: 'Proof of business address', is_required: false },
+]
+
+const auth = useAuthStore()
+const sellerCountryCode = computed(() => {
+  const raw = (auth.user as { seller_profile?: { country_code?: string }; country_code?: string } | null)
+  return (raw?.seller_profile?.country_code || raw?.country_code || 'TZ').toUpperCase()
+})
 
 const loading = ref(false)
 const uploading = ref(false)
@@ -210,21 +225,42 @@ const checklist = computed(() => {
 async function load() {
   loading.value = true
   error.value = ''
+  const cc = sellerCountryCode.value
   try {
-    const reqRes = await documentRequirementsPublicApi.list({ role: 'seller', country_code: 'TZ' })
-    requirements.value = normalizeList(reqRes.data)
+    const [reqSettled, docsSettled, statusSettled] = await Promise.allSettled([
+      documentRequirementsPublicApi.list({ role: 'seller', country_code: cc }),
+      sellerDocumentsApi.list(),
+      documentRequirementsPublicApi.status({ role: 'seller', country_code: cc }),
+    ])
+
+    const reqRows =
+      reqSettled.status === 'fulfilled' ? normalizeList(reqSettled.value.data) : []
+    requirements.value = reqRows.length ? reqRows : DEFAULT_SELLER_DOC_TYPES
     documentTypeOptions.value = [{ value: '', text: 'Choose…' }].concat(
       requirements.value.map((r) => ({
         value: String(r.code),
         text: `${r.label ?? r.code}${r.is_required ? ' (required)' : ''}`,
       })),
     )
-    const { data } = await sellerDocumentsApi.list()
-    items.value = normalizeList(data)
-    const statusRes = await documentRequirementsPublicApi.status({ role: 'seller', country_code: 'TZ' })
-    compliance.value = statusRes.data as DocRow
+
+    if (docsSettled.status === 'fulfilled') {
+      items.value = normalizeList(docsSettled.value.data)
+    } else {
+      error.value = formatApiError(docsSettled.reason, 'Could not load uploaded documents')
+      items.value = []
+    }
+
+    compliance.value =
+      statusSettled.status === 'fulfilled' ? (statusSettled.value.data as DocRow) : null
   } catch (e: unknown) {
     error.value = formatApiError(e, 'Could not load documents')
+    requirements.value = DEFAULT_SELLER_DOC_TYPES
+    documentTypeOptions.value = [{ value: '', text: 'Choose…' }].concat(
+      DEFAULT_SELLER_DOC_TYPES.map((r) => ({
+        value: String(r.code),
+        text: `${r.label}${r.is_required ? ' (required)' : ''}`,
+      })),
+    )
     items.value = []
     compliance.value = null
   } finally {
@@ -239,6 +275,8 @@ function onTypeChange() {
     (compliance.value?.results ?? []).find((r: DocRow) => String(r.code) === code)
   requiresExpiry.value = Boolean(row?.requires_expiry)
 }
+
+watch(documentType, onTypeChange)
 
 function startUpload(code: string) {
   uploadOpen.value = true

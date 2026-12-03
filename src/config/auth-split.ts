@@ -34,7 +34,7 @@ export const authSplitByPortal: Record<AuthPortal, AuthSplitContent> = {
     eyebrow: 'KkooApp Seller',
     tagline: 'Your business, one dashboard',
     title: 'Run your shop and get paid when buyers confirm.',
-    lead: 'List products, take orders, sync POS, and manage your business from one dashboard.',
+    lead: 'List products, take orders, sync Point of Sale, and manage your business from one dashboard.',
     points: ['Online + in-store sales', 'Inventory & CRM tools', 'Clear payouts after delivery'],
     footerLinks: [
       { label: 'Shop on KkooApp', href: buyerMarketplaceUrl, variant: 'ghost', external: true },

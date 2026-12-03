@@ -108,7 +108,7 @@ const memberFields = [
   { key: 'recency_days', label: 'Recency' },
   { key: 'frequency', label: 'Freq' },
   { key: 'monetary', label: 'Monetary' },
-  { key: 'avg_order_value', label: 'AOV' },
+  { key: 'avg_order_value', label: 'Average Order Value' },
 ]
 
 async function refresh() {

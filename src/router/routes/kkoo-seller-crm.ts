@@ -2,8 +2,9 @@ import { setTitle } from './meta'
 import { kkooMeta } from './kkoo-meta'
 
 export const kkooSellerCrmRoutes = [
+  { path: '/seller/documents', name: 'seller.documents', meta: { title: setTitle('Verification documents'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerDocuments.vue') },
   { path: '/seller/hotel', name: 'seller.hotel', meta: { title: setTitle('Hotel operations'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/verticals/SellerVerticalHotel.vue') },
-  { path: '/seller/pos', name: 'seller.pos', meta: { title: setTitle('POS'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerPos.vue') },
+  { path: '/seller/pos', name: 'seller.pos', meta: { title: setTitle('Point of Sale'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerPos.vue') },
   { path: '/seller/follow-ups', name: 'seller.follow-ups', meta: { title: setTitle('Follow-ups'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/FollowUps.vue') },
   { path: '/seller/ml-insights', name: 'seller.ml-insights', meta: { title: setTitle('Buyer insights'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/MlInsights.vue') },
   { path: '/seller/automations', name: 'seller.automations', meta: { title: setTitle('Automations'), ...kkooMeta }, component: () => import('@/views/kkoo/seller/SellerAutomations.vue') },

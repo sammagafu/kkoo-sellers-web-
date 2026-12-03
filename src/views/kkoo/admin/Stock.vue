@@ -2,7 +2,7 @@
   <VerticalLayout>
     <b-card title="Stock & inventory">
       <p class="text-muted mb-3">
-        Product and SKU stock levels. Low-stock items may need reordering. Open a product to edit SKU quantities. Stock appears here when the API returns <code>skus</code> in the product list.
+        Product and variant stock levels. Low-stock items may need reordering. Open a product to edit variant quantities. Stock appears here when the API returns <code>skus</code> in the product list.
       </p>
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <b-form-input v-model="search" placeholder="Search products..." class="w-auto" style="max-width: 220px;" @input="debouncedLoad" />
@@ -71,7 +71,7 @@ function getStockSummary(item: ProductRow): { total: number | null; text: string
   if (!Array.isArray(skus) || skus.length === 0) return { total: null, text: '—', low: false }
   const total = skus.reduce((sum, s) => sum + (Number(s.stock_quantity) || 0), 0)
   const low = total <= LOW_THRESHOLD
-  return { total, text: `${total} total (${skus.length} SKU(s))`, low }
+  return { total, text: `${total} total (${skus.length} variant(s))`, low }
 }
 
 const displayItems = computed(() => {
