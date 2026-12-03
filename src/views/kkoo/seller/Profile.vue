@@ -177,11 +177,6 @@
                     </b-form-group>
                   </b-col>
                 </template>
-                <template v-else-if="payoutMethodType === 'selcom'">
-                  <b-col cols="12">
-                    <p class="text-muted small mb-0">Selcom is the payout rail. Choose M-Pesa, Airtel Money, or Mixx by Yas under mobile money.</p>
-                  </b-col>
-                </template>
                 <b-col v-if="!availableMethodsLoaded && (form.preferred_payout_method || form.payout_account_details)" cols="12">
                   <b-form-group label="Payout account details (fallback)" description="Used if payment methods API is unavailable.">
                     <b-form-textarea id="payout_account_details" v-model="form.payout_account_details" rows="2" placeholder='e.g. {"bank_name":"...","account":"..."}' />
@@ -206,8 +201,12 @@
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="Business address" label-for="business_address">
-                    <b-form-input id="business_address" v-model="form.business_address" placeholder="Store or business address" />
+                  <b-form-group label="Pickup / business address *" label-for="business_address">
+                    <LocalMapAddressPicker
+                      v-model:address="form.business_address"
+                      v-model:latitude="form.business_latitude"
+                      v-model:longitude="form.business_longitude"
+                    />
                   </b-form-group>
                 </b-col>
               </b-row>
@@ -349,6 +348,7 @@
 
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
+import LocalMapAddressPicker from '@/components/kkoo/LocalMapAddressPicker.vue'
 import { Icon } from '@iconify/vue'
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
@@ -432,7 +432,7 @@ const availableBanks = ref<PayoutMethodOption[]>([])
 const availableProviders = ref<PayoutMethodOption[]>([])
 const selcomEnabled = ref(false)
 const availableMethodsLoaded = ref(false)
-const payoutMethodType = ref<'bank' | 'mobile_money' | 'selcom'>('bank')
+const payoutMethodType = ref<'bank' | 'mobile_money'>('bank')
 const payoutBankId = ref<string | number | null>(null)
 const payoutAccountNumber = ref('')
 const payoutAccountName = ref('')
@@ -456,6 +456,8 @@ const form = reactive<SellerProfileForm>({
   contact_phone: '',
   contact_email: '',
   business_address: '',
+  business_latitude: null as number | null,
+  business_longitude: null as number | null,
   seller_type: '',
   prep_time_minutes: undefined,
   opening_hours: '',
@@ -488,12 +490,12 @@ const logoPreview = computed(() => {
 
 
 const withdrawalMethodOptions = computed(() => {
-  const opts: { value: 'bank' | 'mobile_money' | 'selcom'; text: string }[] = []
+  const opts: { value: 'bank' | 'mobile_money'; text: string }[] = []
   if (availableProviders.value.some((p) => p.is_available !== false)) {
     opts.push({ value: 'mobile_money', text: 'Mobile money (via Selcom)' })
   }
-  if (availableBanks.value.some((b) => b.is_available !== false)) opts.push({ value: 'bank', text: 'Bank' })
-  if (opts.length === 0) opts.push({ value: 'mobile_money', text: 'Mobile money (via Selcom)' }, { value: 'bank', text: 'Bank' })
+  if (availableBanks.value.some((b) => b.is_available !== false)) opts.push({ value: 'bank', text: 'Bank Transfer' })
+  if (opts.length === 0) opts.push({ value: 'mobile_money', text: 'Mobile money (via Selcom)' }, { value: 'bank', text: 'Bank Transfer' })
   return opts
 })
 const availableBanksOptions = computed(() =>
@@ -546,9 +548,9 @@ function applyProfileToForm(d: Record<string, unknown>): void {
   try {
     details = form.payout_account_details ? JSON.parse(form.payout_account_details) : {}
   } catch {}
-  payoutBankId.value = details.bank_id != null ? (details.bank_id as string | number) : null
-  payoutAccountNumber.value = toString(details.account_number)
-  payoutAccountName.value = toString(details.account_name)
+  payoutBankId.value = details.bank_id != null ? (details.bank_id as string | number) : (details.bank_code as string | number) ?? null
+  payoutAccountNumber.value = toString(details.account_number || details.account)
+  payoutAccountName.value = toString(details.account_name || details.account_holder)
   payoutProviderId.value = details.provider_id != null
     ? (details.provider_id as string | number)
     : (['mpesa', 'airtel', 'mixx'].includes(method) ? method : 'mpesa')
@@ -556,6 +558,8 @@ function applyProfileToForm(d: Record<string, unknown>): void {
   form.contact_phone = toString(d.contact_phone)
   form.contact_email = toString(d.contact_email)
   form.business_address = toString(d.business_address)
+  form.business_latitude = toOptionalNumber(d.business_latitude) ?? null
+  form.business_longitude = toOptionalNumber(d.business_longitude) ?? null
   form.seller_type = toString(d.seller_type) || ''
   form.prep_time_minutes = toOptionalNumber(d.prep_time_minutes)
   form.opening_hours = toString(d.opening_hours)
@@ -583,6 +587,9 @@ function buildSavePayload(): Record<string, unknown> {
     contact_phone: trim(form.contact_phone) ?? undefined,
     contact_email: trim(form.contact_email) ?? undefined,
     business_address: trim(form.business_address) ?? undefined,
+    ...(form.business_latitude != null && form.business_longitude != null
+      ? { business_latitude: form.business_latitude, business_longitude: form.business_longitude }
+      : {}),
     seller_type: trim(form.seller_type) ?? undefined,
     prep_time_minutes: form.prep_time_minutes,
     opening_hours: trim(form.opening_hours) ?? undefined,
@@ -596,16 +603,15 @@ function buildSavePayload(): Record<string, unknown> {
     if (payoutMethodType.value === 'bank') {
       payload.payout_account_details = {
         bank_id: payoutBankId.value ?? undefined,
+        bank_code: payoutBankId.value ?? undefined,
         account_number: payoutAccountNumber.value?.trim() || undefined,
         account_name: payoutAccountName.value?.trim() || undefined,
       }
-    } else if (payoutMethodType.value === 'mobile_money') {
+    } else {
       payload.payout_account_details = {
         provider_id: payoutProviderId.value ?? undefined,
         phone_number: payoutPhoneNumber.value?.trim() || undefined,
       }
-    } else if (payoutMethodType.value === 'selcom') {
-      payload.payout_account_details = {}
     }
   } else if (form.payout_account_details) {
     try {

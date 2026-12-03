@@ -32,7 +32,7 @@ export interface StorePromocode {
 }
 
 export interface StorePublicPayload {
-  store_type: 'restaurant' | 'grocery' | 'marketplace' | 'pharmacy' | 'hotel'
+  store_type: 'restaurant' | 'grocery' | 'marketplace' | 'hotel'
   store: {
     business_name?: string
     business_address?: string

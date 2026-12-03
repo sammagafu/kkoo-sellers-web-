@@ -9,7 +9,7 @@ export type ProductListingKind = SellerMenuVertical
 
 /**
  * Vertical-aware copy for product create/edit so sellers know
- * whether they are adding food, a room, medicine, groceries, or a shop item.
+ * whether they are adding food, a room, groceries, or a shop item.
  */
 export function useProductListingKind() {
   const { t, te } = useI18n()
