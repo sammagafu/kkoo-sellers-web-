@@ -82,7 +82,23 @@ export type CsLookupResult = {
   needs_disambiguation?: boolean
 }
 
+export type CsSummary = {
+  open_cases: number
+  in_progress_cases: number
+  waiting_customer_cases: number
+  urgent_cases: number
+  unassigned_cases: number
+  my_cases: number
+  resolved_today: number
+  open_disputes: number
+  pending_returns: number
+  active_chats: number
+}
+
 export const supportCsApi = {
+  summary() {
+    return client.get<CsSummary>('/admin/cs/summary/')
+  },
   lookup(q: string) {
     return client.get<CsLookupResult>('/admin/cs/lookup/', { params: { q } })
   },

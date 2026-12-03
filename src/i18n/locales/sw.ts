@@ -43,7 +43,7 @@ export default {
   },
   errors: {
     notFoundTitle: 'Ukurasa haupatikani',
-    notFoundSubtitle: 'Kiungo hiki hakipo kwenye KKOO.',
+    notFoundSubtitle: 'Kiungo hiki hakipo kwenye KkooApp.',
     notFoundHint: 'Njia mbaya · Angalia URL · Rudi nyumbani',
     backHome: 'Rudi nyumbani',
   },
@@ -55,7 +55,7 @@ export default {
     signInInfo1: 'Escrow kwa kila muamala',
     signInInfo2: 'SMS, hakuna nenosiri',
     signInInfo3: 'Portal ya wauzaji & wasimamizi',
-    signUpInfo1: 'Nunua au uza kwenye KKOO',
+    signUpInfo1: 'Nunua au uza kwenye KkooApp',
     signUpInfo2: 'Nambari moja wanunuzi & wauzaji',
     signUpInfo3: 'Escrow kutoka kutafuta hadi kufikisha',
     verifyTitle: 'Weka msimbo',
@@ -75,7 +75,7 @@ export default {
     resendOtp: 'Tuma tena',
     newHere: 'Mpya?',
     signUp: 'Jisajili',
-    registerAsSeller: 'Uza kwenye KKOO',
+    registerAsSeller: 'Uza kwenye KkooApp',
     acceptTermsPrefix: 'Nakubali',
     termsLink: 'Masharti',
     acceptTermsRequired: 'Kubali Masharti ili uendelee.',
@@ -86,7 +86,7 @@ export default {
     lastName: 'Jina la mwisho',
     optional: 'hiari',
     signUpTitleBuyer: 'Fungua akaunti',
-    signUpTitleSeller: 'Uza kwenye KKOO',
+    signUpTitleSeller: 'Uza kwenye KkooApp',
     signUpCopyBuyer: 'Nunua kwa nambari moja.',
     signUpCopySeller: 'Bidhaa. Oda. Rahisi.',
     signUpSubmitBuyer: 'Fungua akaunti',
@@ -104,12 +104,12 @@ export default {
     otpRequired: 'Weka msimbo.',
     otpInvalidOrExpired: 'Msimbo si sahihi au umeisha.',
     signInSuccess: 'Umeingia.',
-    notAllowedPortal: 'Wauzaji na admin tu. Nunua kwenye app ya KKOO.',
+    notAllowedPortal: 'Wauzaji na admin tu. Nunua kwenye app ya KkooApp.',
     resetSuccess: 'Akaunti imesasishwa. Ingia kwa SMS.',
     sellerRegistered: 'Umesajiliwa. Ingia kumaliza.',
   },
   menu: {
-    'kkoo-menu': 'KKOO',
+    'kkoo-menu': 'KkooApp',
     dashboard: 'Dashibodi',
     'admin-section': 'MENEJA',
     'admin-group-rewards': 'Zawadi',
@@ -409,7 +409,7 @@ export default {
       step2Lede: 'Badilisha unachouza, hadithi, bei, rangi, au uzito.',
       step3Title: 'Wanunuzi waipate wapi',
       step4Title: 'Kategoria ndogo',
-      showMarketplace: 'Onyesha kwenye KKOO App / soko',
+      showMarketplace: 'Onyesha kwenye KkooApp App / soko',
       showMicrosite: 'Onyesha kwenye microsite / menyu yangu',
       save: 'Hifadhi mabadiliko',
       saveDraft: 'Hifadhi kama rasimu',
@@ -489,7 +489,7 @@ export default {
     approvedStatus: 'Imeidhinishwa',
   },
   shareEarn: {
-    earningsCopy: 'KKOO hulipa usambazaji wenye maana, si mibofyo ya bure. Pata unapoleta watu, wanaagiza, na wanaendelea kutumia.',
+    earningsCopy: 'KkooApp hulipa usambazaji wenye maana, si mibofyo ya bure. Pata unapoleta watu, wanaagiza, na wanaendelea kutumia.',
     howCopy: 'Anza na akaunti moja, msimbo mmoja, na seti moja ya viungo. Programu hufuatilia shughuli halisi zikianza.',
     breakdownCopy:
       'Mfumo ni rahisi: rufaa zinaweza kuleta mapato, kushiriki bidhaa kunaweza kuleta mapato, na matumizi yako yanaweza kuendelea kuunda thamani.',
@@ -503,9 +503,9 @@ export default {
   },
   vouchers: {
     mockup: {
-      brand: 'Zawadi ya KKOO',
+      brand: 'Zawadi ya KkooApp',
       codeLabel: 'Msimbo wa vocha',
-      redeemEverywhere: 'Tumia ndani ya KKOO',
+      redeemEverywhere: 'Tumia ndani ya KkooApp',
       pointsAndPromos: 'Pointi + promosheni zinatumika',
     },
   },
@@ -517,11 +517,11 @@ export default {
       favorites: 'Vipendwa',
       ride: 'Safari',
     },
-    heroEyebrow: 'KKOO Migahawa',
+    heroEyebrow: 'KkooApp Migahawa',
     heroTitle: 'Menyu halisi.',
     heroTitleAccent: 'Mtindo halisi wa delivery.',
     heroDesc:
-      'Vinjari migahawa zenye storefront za umma, chunguza biashara zilizo tayari na menyu, na waelekeze wateja kwenye mchakato sahihi wa kuagiza. Kila mgahawa unaweza kuonekana kwenye KKOO Eats, kuwa na microsite yake, na bado kufikia malipo ya moja kwa moja.',
+      'Vinjari migahawa zenye storefront za umma, chunguza biashara zilizo tayari na menyu, na waelekeze wateja kwenye mchakato sahihi wa kuagiza. Kila mgahawa unaweza kuonekana kwenye KkooApp Eats, kuwa na microsite yake, na bado kufikia malipo ya moja kwa moja.',
     heroImageAlt: 'Kielelezo cha frontend ya mgahawa',
     heroBadge: {
       label: 'Frontend imewezeshwa',
@@ -543,7 +543,7 @@ export default {
         kicker: 'Jinsi wauzaji wanavyoonekana',
         title: 'Mgahawa mmoja, sehemu tatu za kumfikia mteja.',
         copy:
-          'KKOO inaweza kuonyesha mgahawa mmoja kwa njia kadhaa: kama microsite yenye chapa, kama sehemu ya ugunduzi ya mtindo wa Eats, na kama safari ya mwisho ya malipo na delivery.',
+          'KkooApp inaweza kuonyesha mgahawa mmoja kwa njia kadhaa: kama microsite yenye chapa, kama sehemu ya ugunduzi ya mtindo wa Eats, na kama safari ya mwisho ya malipo na delivery.',
       },
       walkthrough: {
         kicker: 'Mwongozo wa kuagiza',
@@ -572,11 +572,11 @@ export default {
         tag: 'Microsite',
         title: 'Ukurasa wa mgahawa wenye chapa',
         copy:
-          'Kila mgahawa unaweza kuwa na microsite ya KKOO yenye kiungo chake, utambulisho wa biashara, vichujio vya menyu, na uwasilishaji wa kuagiza kwa umma.',
+          'Kila mgahawa unaweza kuwa na microsite ya KkooApp yenye kiungo chake, utambulisho wa biashara, vichujio vya menyu, na uwasilishaji wa kuagiza kwa umma.',
       },
       2: {
         tag: 'Eats feed',
-        title: 'Bidhaa zinaonekana pia kwenye ugunduzi wa KKOO Eats',
+        title: 'Bidhaa zinaonekana pia kwenye ugunduzi wa KkooApp Eats',
         copy:
           'Menyu ileile inaweza kuonekana ndani ya frontend ya mtindo wa Eats ili wanunuzi wavinjari chakula kama wanavyotarajia kwenye huduma za on-demand.',
       },
@@ -584,7 +584,7 @@ export default {
         tag: 'Malipo',
         title: 'Maagizo bado hukamilika kwenye mchakato mmoja',
         copy:
-          'Wateja wakishakuwa tayari, KKOO huwapeleka kutoka microsite au ugunduzi kwenda kwenye cart, malipo, na ufuatiliaji wa delivery.',
+          'Wateja wakishakuwa tayari, KkooApp huwapeleka kutoka microsite au ugunduzi kwenda kwenye cart, malipo, na ufuatiliaji wa delivery.',
       },
     },
     steps: {
@@ -597,18 +597,18 @@ export default {
         copy: 'Frontend huwapeleka kwenye storefront iliyo hai, ambapo menyu, kategoria, na bidhaa tayari zipo.',
       },
       3: {
-        title: 'Kamilisha malipo kwenye mchakato wa KKOO',
+        title: 'Kamilisha malipo kwenye mchakato wa KkooApp',
         copy: 'Wakiwa tayari, wanaingia kwenye safari kuu ya kuagiza kwa cart, malipo, na ufuatiliaji wa delivery.',
       },
     },
   },
   businessPage: {
     hero: {
-      eyebrow: 'KKOO Business',
+      eyebrow: 'KkooApp Business',
       ctaExploreMerchantTools: 'Chunguza zana za muuzaji',
       ctaSeeBusinessRequests: 'Angalia maombi ya biashara',
       ctaSeeMarketplaceDemand: 'Angalia mahitaji ya soko moja kwa moja',
-      imageAlt: 'Uendeshaji wa storefront ya KKOO Business',
+      imageAlt: 'Uendeshaji wa storefront ya KkooApp Business',
       overlayKicker: 'Imejengwa kwa waendeshaji halisi',
       overlayTitle: 'Uza, timiza, rudisha wateja, na elewa biashara kutoka sehemu moja.',
     },
@@ -637,7 +637,7 @@ export default {
         kicker: 'Kile jukwaa linachokusaidia kuendesha',
         title: 'Zana zinazorahisisha shughuli za kila siku kukua.',
         copy:
-          'KKOO Business huleta katalogi, maagizo, fulfilment, malipo, uaminifu, na retention kwenye mtiririko mmoja wa uendeshaji ili timu zitumie muda mdogo kuunganisha mifumo na muda mwingi kuhudumia wateja.',
+          'KkooApp Business huleta katalogi, maagizo, fulfilment, malipo, uaminifu, na retention kwenye mtiririko mmoja wa uendeshaji ili timu zitumie muda mdogo kuunganisha mifumo na muda mwingi kuhudumia wateja.',
       },
       useCases: {
         kicker: 'Imejengwa kwa mifumo tofauti ya biashara',
@@ -655,17 +655,17 @@ export default {
         kicker: 'Retention yenye thamani',
         title: 'Zana za ukuaji zinazowarudisha wateja.',
         copy:
-          'KKOO si kuchukua maagizo tu. Inasaidia biashara kuunda tabia ya kurudia kwa pointi, vocha, rufaa, zawadi za hatua, na vipengele vya gamification vinavyopimika.',
+          'KkooApp si kuchukua maagizo tu. Inasaidia biashara kuunda tabia ya kurudia kwa pointi, vocha, rufaa, zawadi za hatua, na vipengele vya gamification vinavyopimika.',
       },
       coverage: {
         kicker: 'Stack kamili ya uendeshaji',
-        title: 'Kila kitu upande wa biashara wa KKOO umejengwa kuunganisha.',
+        title: 'Kila kitu upande wa biashara wa KkooApp umejengwa kuunganisha.',
       },
       cta: {
         kicker: 'Uko tayari kuendesha kwenye mstari mmoja?',
         title: 'Unganisha storefront, fulfilment, uaminifu, na malipo.',
         copy:
-          'Kama timu yako inashughulikia spreadsheet, simu za delivery, na zana tofauti za promosheni, KKOO Business inaunganisha duka, utoaji, uaminifu na malipo katika njia moja.',
+          'Kama timu yako inashughulikia spreadsheet, simu za delivery, na zana tofauti za promosheni, KkooApp Business inaunganisha duka, utoaji, uaminifu na malipo katika njia moja.',
         goToMerchantSetup: 'Nenda kwenye setup ya muuzaji',
         seeRewards: 'Angalia zawadi na rufaa',
       },
@@ -722,7 +722,7 @@ export default {
         label: 'Timu zinazokua',
         title: 'Kwa wamiliki wanaohitaji uonekanaji bora kwa wafanyakazi na maeneo',
         copy:
-          'Biashara inapokua, shinikizo huwa kwenye mawasiliano na kumbukumbu. KKOO Business husaidia operesheni iwe rahisi kukagua na kuendesha.',
+          'Biashara inapokua, shinikizo huwa kwenye mawasiliano na kumbukumbu. KkooApp Business husaidia operesheni iwe rahisi kukagua na kuendesha.',
         points: {
           1: 'Mdundo safi wa uendeshaji wa kila siku',
           2: 'Ukaguzi rahisi wa malipo na maagizo',
@@ -795,11 +795,11 @@ export default {
     },
   },
   merchant: {
-    heroEyebrow: "KKOO Business",
+    heroEyebrow: "KkooApp Business",
     heroTitle: 'Biashara yako inastahili duka halisi.',
     heroTitleAccent: 'Maagizo zaidi. Malipo wazi. Simu moja.',
     heroDesc:
-      "Leta menyu, bidhaa, maagizo, maombi ya delivery, na wateja wa kurudia kwenye mtiririko mmoja. KKOO Business imejengwa kwa wauzaji wanaohitaji uonekanaji na uendeshaji safi hata mtandao ukiwa si mzuri.",
+      "Leta menyu, bidhaa, maagizo, maombi ya delivery, na wateja wa kurudia kwenye mtiririko mmoja. KkooApp Business imejengwa kwa wauzaji wanaohitaji uonekanaji na uendeshaji safi hata mtandao ukiwa si mzuri.",
     cta: {
       becomeMerchant: 'Kuwa muuzaji',
       seeRequests: 'Angalia wanachouliza wauzaji',
@@ -827,7 +827,7 @@ export default {
     },
     sections: {
       why: {
-        kicker: "Kwa nini wauzaji huchagua KKOO",
+        kicker: "Kwa nini wauzaji huchagua KkooApp",
         title: 'Mwendo zaidi, mzigo mdogo wa uendeshaji.',
         copy:
           'Lengo ni rahisi: kusaidia wauzaji kusonga haraka kutoka ugunduzi hadi fulfilment hadi malipo, huku uhusiano wa mteja ukibaki ndani ya biashara.',
@@ -855,7 +855,7 @@ export default {
     quote: {
       body:
         'Sitaki zana moja ya bidhaa, nyingine ya delivery, na spreadsheet ya pesa. Nataka sehemu moja inayoendelea kusonga.',
-      meta: "Uhalisia wa muuzaji ambao KKOO Business imeundwa kwa ajili yake.",
+      meta: "Uhalisia wa muuzaji ambao KkooApp Business imeundwa kwa ajili yake.",
     },
     benefits: {
       1: { title: 'Ugunduzi zaidi bila kelele', copy: 'Onekana pale wateja wanapovinjari na kuagiza — na duka linalofanya kazi hata ukiwa nje mtandaoni.' },
@@ -872,7 +872,7 @@ export default {
       1: { title: 'Unda akaunti ya muuzaji', copy: 'Ingia kwa nambari ya biashara. Akaunti moja kwa timu yako.' },
       2: { title: 'Ongeza katalogi', copy: 'Ongeza bidhaa moja moja au ingiza mistari mingi kutoka Excel. Picha zinafuata kwa jina la faili.' },
       3: { title: 'Thibitisha biashara na malipo', copy: 'Thibitisha wasifu na weka jinsi unavyolipwa kabla ya kutangaza.' },
-      4: { title: 'Tangaza', copy: 'Fungua duka kwa wanunuzi KKOO. Pickup, delivery, au zote — boresha unavyokua.' },
+      4: { title: 'Tangaza', copy: 'Fungua duka kwa wanunuzi KkooApp. Pickup, delivery, au zote — boresha unavyokua.' },
     },
     faqs: {
       1: { q: 'Hii ni kwa migahawa tu?', a: 'Hapana. Ukurasa huu unaunga mkono chakula, groceries, na rejareja kwa kuwa K\'KOO ni jukwaa pana la biashara na delivery.' },
@@ -888,7 +888,7 @@ export default {
     navMarketplace: 'Marketplace',
     navPersonal: 'Binafsi',
     navBusiness: 'Biashara',
-    navAbout: 'Kwa nini KKOO',
+    navAbout: 'Kwa nini KkooApp',
     navCommunity: 'Jumuiya',
     navWork: 'Uandikishaji',
     navOnboarding: 'Uandikishaji',
@@ -899,17 +899,17 @@ export default {
     headerGoToDashboard: 'Nenda kwenye dashibodi',
     headerSignedInAs: 'Umeingia kama',
     mobileMenuTagline: 'Nunua. Uza. Safirisha. Yote yanalindwa.',
-    ctaGetStarted: 'Pakua KKOO — ni bure',
-    ctaLearnMore: 'Fungua duka lako la KKOO',
-    heroBrandName: 'KKOO',
+    ctaGetStarted: 'Pakua KkooApp — ni bure',
+    ctaLearnMore: 'Fungua duka lako la KkooApp',
+    heroBrandName: 'KkooApp',
     heroEyebrow: 'Kkoo · Wanunuzi · Timu',
     heroBigWords: 'Nunua. Simamia.',
     heroAccentWord: 'Simamia',
     heroTitle: 'Kuokoa pamoja, kuamini kila safari.',
     heroSubtitle:
-      'Agizo kwenye Kkoo Buyers App. Simamia katalogi, maagizo, usafirishaji, na malipo kwenye KKOO kwa timu (tovuti hii). Mfumo mmoja wa KKOO—mnunuzi kwenye simu, timu kwenye wavuti, taarifa sawa.',
+      'Agizo kwenye Kkoo Buyers App. Simamia katalogi, maagizo, usafirishaji, na malipo kwenye KkooApp kwa timu (tovuti hii). Mfumo mmoja wa KkooApp—mnunuzi kwenye simu, timu kwenye wavuti, taarifa sawa.',
     heroTitleAccent: 'Simu kwa wanunuzi. Wavuti kwa timu.',
-    heroCtaPrimary: 'Pakua KKOO — ni bure',
+    heroCtaPrimary: 'Pakua KkooApp — ni bure',
     heroCtaSignIn: 'Orodhesha biashara yako',
     themeSwitchToDark: 'Badili hali ya giza',
     themeSwitchToLight: 'Badili hali ya mwanga',
@@ -932,9 +932,9 @@ export default {
     statPlatform: 'Jukwaa moja',
     sectionServeTitle: 'Jukwaa moja',
     sectionServeAccent: 'pande tatu, imani moja.',
-    sectionServeDesc: 'Mfumo mmoja wa KKOO. Nunua, kula, safiri. Uze. Safirisha. Foleni moja. Hakuna kurukaruka kwenye programu nyingi.',
+    sectionServeDesc: 'Mfumo mmoja wa KkooApp. Nunua, kula, safiri. Uze. Safirisha. Foleni moja. Hakuna kurukaruka kwenye programu nyingi.',
     imageCard1Title: 'Nunua. Uza. Safiri.',
-    imageCard1Sub: 'KKOO moja. Hakuna kuhangaika.',
+    imageCard1Sub: 'KkooApp moja. Hakuna kuhangaika.',
     imageCard2Title: 'Imetengenezwa kwa jinsi unavyoishi',
     imageCard2Sub: 'Malipo ya hapa nyumbani, maeneo yako, mtandao mmoja wa wasafirishaji. Rahisi.',
     navImpact: 'Matokeo',
@@ -964,7 +964,7 @@ export default {
     ctaEyebrow: 'Uko tayari kujiunga?',
     ctaTitle: 'Biashara bila wasiwasi.',
     ctaSubtitle: 'Agizo lako la kwanza linalindwa kutoka unapolipa. Wauzaji wanapata mpangilio. Madereva wanapata kazi thabiti.',
-    ctaPrimary: 'Pakua KKOO — ni bure',
+    ctaPrimary: 'Pakua KkooApp — ni bure',
     ctaSecondary: 'Orodhesha biashara yako',
     ctaBadgeSaving: 'Akiba',
     ctaBadgeTrust: 'Uaminifu',
@@ -972,25 +972,25 @@ export default {
     navDelivery: 'Usafirishaji',
     navEarn: 'Kipato',
     navGrow: 'Kua',
-    benefitEarnTitle: 'Tengeneza kipato na KKOO Rides',
+    benefitEarnTitle: 'Tengeneza kipato na KkooApp Rides',
     benefitEarnTitleLead: 'Tengeneza kipato',
-    benefitEarnTitleBrand: 'KKOO Rides',
+    benefitEarnTitleBrand: 'KkooApp Rides',
     benefitEarnDriveTitle: 'Foleni moja. Kazi yote.',
-    benefitEarnDriveDesc: 'Drops, chakula, mboga, safari—foleni moja. Kubali. Pokea malipo. Mfumo mmoja wa KKOO.',
+    benefitEarnDriveDesc: 'Drops, chakula, mboga, safari—foleni moja. Kubali. Pokea malipo. Mfumo mmoja wa KkooApp.',
     benefitEarnDeliverTitle: 'Earnings unaweza ona',
     benefitEarnDeliverDesc: 'Commission wazi. History yote. Disputes that work. No ghosting.',
-    benefitGrowTitle: 'Kua na KKOO',
+    benefitGrowTitle: 'Kua na KkooApp',
     benefitGrowTitleLead: 'Kua',
-    benefitGrowTitleBrand: 'KKOO',
+    benefitGrowTitleBrand: 'KkooApp',
     benefitGrowSellTitle: 'Orodhesha mara moja, uza kila mahali',
     benefitGrowSellDesc: 'Marketplace, menu, or grocery—one platform. Microsite included. Sell more.',
     benefitGrowDeliverTitle: 'Delivery unapohitaji',
     benefitGrowDeliverDesc: 'Zone pricing. One rider network. Get it there.',
     benefitGrowPayTitle: 'Get paid. On schedule.',
     benefitGrowPayDesc: 'Settlement when orders deliver. You know when pesa inaland.',
-    benefitOrderTitle: 'Pata order yako na KKOO Eats',
+    benefitOrderTitle: 'Pata order yako na KkooApp Eats',
     benefitOrderTitleLead: 'Pata order yako',
-    benefitOrderTitleBrand: 'KKOO Eats',
+    benefitOrderTitleBrand: 'KkooApp Eats',
     benefitOrderExpressTitle: 'Express',
     benefitOrderExpressDesc: 'Food & groceries. Fast. When soon si soon enough.',
     benefitOrderNormalTitle: 'Kawaida',
@@ -1082,14 +1082,14 @@ export default {
     navShareEarn: 'Shiriki na tengeneza kipato',
     navApps: 'Programu',
     sectionWhatOur: 'Kwa nini watu wanachagua',
-    sectionPartnersSay: 'KKOO.',
+    sectionPartnersSay: 'KkooApp.',
     testimonial1Name: 'Sarah M.',
     testimonial1Role: 'Muuzaji',
     testimonial1Text: 'Mahali pamoja. Maagizo, bidhaa, ankara, wateja. Karatasi → mfumo. Imebadilisha kila kitu.',
     testimonial2Text: 'Foleni moja kwa soko, chakula, duka. Malipo na mizozo wazi. Jukwaa moja linalokua.',
     testimonial3Text: 'Ukurasa wa duka kwa mgahawa wangu—wateja wanaoda bila tovuti. Menu, maagizo, usafirishaji. Ninaangalia chakula tu.',
-    footerTagline: 'Biashara ya kuaminika. Mfumo mmoja wa KKOO, mkokoteni mmoja, mtandao mmoja wa wasafirishaji.',
-    footerGetApp: 'Pata KKOO kwenye simu yako',
+    footerTagline: 'Biashara ya kuaminika. Mfumo mmoja wa KkooApp, mkokoteni mmoja, mtandao mmoja wa wasafirishaji.',
+    footerGetApp: 'Pata KkooApp kwenye simu yako',
     downloadSectionPill: 'Pata programu',
     downloadSectionHeadline: 'Programu moja. Nunua. Kula. Safiri.',
     downloadWhisper1: 'Usakinishaji mmoja. Escrow kwa kila order.',
@@ -1099,7 +1099,7 @@ export default {
     downloadWhisper5: 'Tabaka moja la uaminifu—Marketplace, Eats, Rides.',
     downloadLaneBuyers: 'Ninanunua',
     downloadLaneSellers: 'Ninauza',
-    downloadLaneA11y: 'Chagua njia yako ya KKOO',
+    downloadLaneA11y: 'Chagua njia yako ya KkooApp',
     downloadPillA11y: 'Pata programu — gonga mara nne kwa mshangao',
     downloadBridgeLabel: 'Uaminifu mmoja',
     downloadBurstTitle: 'Tayari unapohitaji',
@@ -1124,7 +1124,7 @@ export default {
     footerDashboard: 'Dashibodi',
     footerOurWork: 'Kazi Zetu',
     footerPartners: 'Washirika',
-    footerBecomeSeller: 'Fungua duka lako la KKOO',
+    footerBecomeSeller: 'Fungua duka lako la KkooApp',
     footerDriversNote: "Madereva: tumia programu ya Kkoo Ride. Wanunuzi: tumia Kkoo Store / Eats / Go.",
     footerCompany: 'Kampuni',
     footerAbout: 'Kuhusu',
@@ -1150,14 +1150,14 @@ export default {
     ifYouShopHeadline1: 'Nunua kwa ujasiri',
     ifYouShopHeadline2: 'kutoka malipo hadi kufikishwa.',
     ifYouShopBody:
-      'Lipa KKOO kwa escrow, ufuatiliaji wa moja kwa moja na msaada wa migogoro. Pesa yako salama hadi agizo lifike kama lilivyoelezwa — ndipo muuzaji analipwa.',
+      'Lipa KkooApp kwa escrow, ufuatiliaji wa moja kwa moja na msaada wa migogoro. Pesa yako salama hadi agizo lifike kama lilivyoelezwa — ndipo muuzaji analipwa.',
     ifYouShopFeature1: 'Wauzaji waliothibitishwa na KYC',
     ifYouShopFeature2: 'Ufuatiliaji wa wakati halisi',
     ifYouShopFeature3: 'Pesa za simu na kadi',
     ifYouShopFeature4: 'Utatuzi wa mizozo',
     ifYouShopFeature5: 'Maoni na ukadiriaji',
     ifYouShopFeature6: 'Orodha ya matamanio, rufaa na zawadi',
-    ifYouShopCta: 'Pakua KKOO — ni bure',
+    ifYouShopCta: 'Pakua KkooApp — ni bure',
     buyersFeaturesSwipe: 'Sogeza vipengele',
     ifYouSellLabel: 'JUKWAA LA WAUZAJI',
     ifYouSellHeadline: 'Kukuza biashara kwenye jukwaa moja.',
@@ -1184,12 +1184,12 @@ export default {
     ifYouRideFeature4: 'Utatuzi wa mizozo na malipo',
     ifYouRideFeature5: 'Mfumo wa ukadiriaji',
     ifYouRideFeature6: 'Sheria wazi za malipo',
-    ifYouRideCta: 'Safiri na KKOO',
+    ifYouRideCta: 'Safiri na KkooApp',
     movementLabel: 'HARAKATI',
     movementHeadline1: 'Jukwaa hili lina mapigo.',
     movementHeadline2: 'Linasikika kama mji wako.',
     movementBody: 'Limejengwa hapa. Kwa wanunuzi wanaonunua salama, wauzaji waliolipwa, wasafirishaji wanaopata kipato kutoka foleni moja, na biashara zinazoacha karatasi. Imani. Lugha yako, malipo yako, mitaa yako.',
-    whatsInsideLabel: 'KINACHO NDANI YA KKOO',
+    whatsInsideLabel: 'KINACHO NDANI YA KkooApp',
     whatsInsideHeadline: 'Nchi nne. Nyumba moja.',
     whatsInsideMarketplace: 'Nunua',
     whatsInsideMarketplaceDesc: 'Wauzaji waliothibitishwa. Tafuta, orodha ya matamanio, nunua. Fuatilia kutoka muuzaji hadi mlangoni.',
@@ -1199,21 +1199,21 @@ export default {
     whatsInsideGroceriesDesc: 'Maduka karibu nawe. Agiza. Imesafirishwa. Rahisi.',
     whatsInsideRides: 'Safari',
     whatsInsideRidesDesc: 'Taja bei. Rekodi. Fuatilia. Aminifu.',
-    whatsInsideConnector: 'KKOO moja. Mkokoteni mmoja. Historia moja. Kamwe usichanganyiki.',
+    whatsInsideConnector: 'KkooApp moja. Mkokoteni mmoja. Historia moja. Kamwe usichanganyiki.',
     smeLabel: 'KWA BIASHARA ZILIZOACHA KUCHEZA NDOGO',
     smeHeadline1: 'Biashara yako imekuwa',
     smeHeadline2: 'Inaendesha hasara.',
-    smeHeadline3: 'Badilisha kwa KKOO.',
+    smeHeadline3: 'Badilisha kwa KkooApp.',
     smeBody: 'Endesha biashara yako na sisi. Pata mauzo na maagizo, CRM (wateja, ankara, stock, wasambazaji), usafirishaji na malipo, na mipango inayokua kutoka Bure hadi Pro. Jukwaa moja. Acha kupoteza. Anza kukua.',
     smePlanTiers: 'Bure → Kukua → Pro',
     smeCta: 'Tafuta mpango wako',
     finalLabel: 'PATA PROGRAMU',
     finalHeadline1: 'Programu moja.',
     finalHeadline2: 'Nunua. Kula. Safiri.',
-    finalBody: 'Pakua KKOO. Agizo lako la kwanza linalindwa kutoka unapolipa.',
-    finalCtaDownload: 'Pakua KKOO — ni bure',
-    finalCtaSell: 'Fungua duka lako la KKOO',
-    finalCtaRide: 'Safiri na KKOO',
+    finalBody: 'Pakua KkooApp. Agizo lako la kwanza linalindwa kutoka unapolipa.',
+    finalCtaDownload: 'Pakua KkooApp — ni bure',
+    finalCtaSell: 'Fungua duka lako la KkooApp',
+    finalCtaRide: 'Safiri na KkooApp',
     finalCtaDownloadShort: 'Pakua',
     finalCtaSellShort: 'Uza',
     finalCtaRideShort: 'Safiri',
@@ -1226,11 +1226,11 @@ export default {
     ctaFloat3Value: 'Agizo limethibitishwa',
   },
   personal: {
-    heroTitle: 'KKOO Eats, Groceries, Rides & Delivery.',
+    heroTitle: 'KkooApp Eats, Groceries, Rides & Delivery.',
     heroTitleAccent: 'Mfumo mmoja. Mkokoteni mmoja.',
     heroDesc:
-      'Pata order yako na KKOO Eats—nunua bidhaa, oda kutoka migahawa na maduka, lipa kwa pesa za simu au kadi. Pesa yako iko salama mpaka order ifike; usafirishaji una bima. Fuatilia usafirishaji, weka safari na KKOO Rides. Mkokoteni mmoja, orodha moja ya maagizo—mfumo mmoja wa KKOO kwenye simu yako.',
-    cta: 'Pakua KKOO — ni bure',
+      'Pata order yako na KkooApp Eats—nunua bidhaa, oda kutoka migahawa na maduka, lipa kwa pesa za simu au kadi. Pesa yako iko salama mpaka order ifike; usafirishaji una bima. Fuatilia usafirishaji, weka safari na KkooApp Rides. Mkokoteni mmoja, orodha moja ya maagizo—mfumo mmoja wa KkooApp kwenye simu yako.',
+    cta: 'Pakua KkooApp — ni bure',
   },
   business: {
     heroTitle: 'Uza kwenye jukwaa moja.',
@@ -1241,7 +1241,7 @@ export default {
   community: {
     eyebrow: 'JUMUIYA',
     heroTitle: 'Uliza. Jibu.',
-    heroTitleAccent: 'Jenga na KKOO.',
+    heroTitleAccent: 'Jenga na KkooApp.',
     heroLead: 'Bodi ya moja kwa moja ya maswali, maoni, na maombi ya huduma mpya. Tunasikiliza, tunapanga, tunatekeleza.',
     heroImageAlt: 'Mwonekano wa bodi ya jumuiya',
     actions: {
@@ -1299,7 +1299,7 @@ export default {
     coverage: {
       kicker: 'KINACHOFAA HAPA',
       title: 'Biashara, pesa, zawadi—',
-      titleAccent: 'mfumo mzima wa KKOO.',
+      titleAccent: 'mfumo mzima wa KkooApp.',
       copy:
         'Oda, malipo, usafirishaji, rufaa, vocha, pointi, na streaks. Kikiugusa bidhaa, kiko kwenye ubao huu.',
     },
@@ -1362,7 +1362,7 @@ export default {
         tag: 'Biashara',
         title: 'Marketplace, chakula, na workflows za biashara',
         copy:
-          'Watumiaji wanaweza kuuliza kuhusu discovery, checkout, oda, uendeshaji wa muuzaji, fulfilment, na tabia ya storefront kwenye upande wa commerce wa KKOO.',
+          'Watumiaji wanaweza kuuliza kuhusu discovery, checkout, oda, uendeshaji wa muuzaji, fulfilment, na tabia ya storefront kwenye upande wa commerce wa KkooApp.',
       },
       money: {
         tag: 'Fedha',
@@ -1400,7 +1400,7 @@ export default {
     ask: {
       kicker: 'ULIZA',
       title: 'Jibu la moja kwa moja',
-      titleAccent: ' kutoka KKOO na jumuiya.',
+      titleAccent: ' kutoka KkooApp na jumuiya.',
     },
     feature: {
       kicker: 'PENDEKEZA',
@@ -1440,7 +1440,7 @@ export default {
       featuresLoading: 'Inapakia maombi…',
       features: 'Hakuna maombi bado. Ongeza wazo la kwanza.',
     },
-    replies: { teamBadge: 'Timu ya KKOO', supportersLabel: 'waungaji mkono' },
+    replies: { teamBadge: 'Timu ya KkooApp', supportersLabel: 'waungaji mkono' },
     messages: {
       boardError: 'Imeshindikana kupakia bodi. Tafadhali jaribu tena.',
       questionValidation: 'Tafadhali weka kichwa na maelezo ya swali.',
@@ -1480,11 +1480,11 @@ export default {
       driverApp: 'Programu ya dereva',
     },
     hero: {
-      eyebrow: "KKOO Driver",
+      eyebrow: "KkooApp Driver",
       title1: 'Tengeneza kipato kila safari.',
       title2: 'Dhibiti wiki yako.',
       lead:
-        "KKOO Driver ni kwa couriers wanaotaka mapato yaliyo wazi, uhuru wa kusogea, na mshangao mdogo. Deliver chakula, mboga, na oda za ndani kupitia flow moja ya dereva iliyoendana na kasi ya kazi ya mjini.",
+        "KkooApp Driver ni kwa couriers wanaotaka mapato yaliyo wazi, uhuru wa kusogea, na mshangao mdogo. Deliver chakula, mboga, na oda za ndani kupitia flow moja ya dereva iliyoendana na kasi ya kazi ya mjini.",
       ctaWeb: 'Omba safari/delivery kwenye wavuti',
       ctaRegister: 'Jisajili kama courier',
       imageAlt: 'Picha ya mfano wa app ya courier',
@@ -1507,7 +1507,7 @@ export default {
         kicker: 'Kwa nini madereva hujiunga',
         title: 'Fanya ujumbe uwe rahisi na wa kuaminika.',
         copy:
-          "Ukurasa huu unapaswa kuwapa madereva imani kwamba KKOO Driver inaheshimu muda wao, inaonyesha jinsi wanavyopata, na inawapa sehemu moja ya kusimamia kazi inayoendelea.",
+          "Ukurasa huu unapaswa kuwapa madereva imani kwamba KkooApp Driver inaheshimu muda wao, inaonyesha jinsi wanavyopata, na inawapa sehemu moja ya kusimamia kazi inayoendelea.",
       },
       earningsBoosters: {
         kicker: 'Nini huongeza wiki nzuri',
@@ -1531,11 +1531,11 @@ export default {
         title: 'Jibu maswali muhimu kwa dereva kwanza.',
       },
       cta: {
-        kicker: "Uko tayari kusogea na KKOO?",
+        kicker: "Uko tayari kusogea na KkooApp?",
         title: 'Jiunge na flow ya courier yenye ishara wazi.',
         copy:
           'Ukurasa huu unawapa madereva sababu ya kuamini kabla ya kujisajili: matarajio yaliyo wazi, ujumbe thabiti, na hisia kwamba tunawasikiliza walioko barabarani.',
-        joinAria: "Jiunge na KKOO Driver",
+        joinAria: "Jiunge na KkooApp Driver",
         join: 'Jiunge',
         talkAria: 'Zungumza na timu',
         talk: 'Zungumza na timu',
@@ -1602,7 +1602,7 @@ export default {
       1: {
         q: 'Je, ukurasa huu ni wa madereva wa chakula tu?',
         a:
-          "Hapana. Ujumbe unataja chakula, mboga, na oda za ndani ili KKOO Driver ionekane pana na yenye manufaa zaidi.",
+          "Hapana. Ujumbe unataja chakula, mboga, na oda za ndani ili KkooApp Driver ionekane pana na yenye manufaa zaidi.",
       },
       2: {
         q: 'Je, flexibility inaeleweka vizuri?',
@@ -1630,11 +1630,11 @@ export default {
       ride: 'Safari',
     },
     hero: {
-      eyebrow: 'KKOO Hotels',
+      eyebrow: 'KkooApp Hotels',
       title1: 'Orodha za malazi',
       title2: 'zenye frontend halisi.',
       lead:
-        'Hoteli na malazi sasa yanaweza kuonekana kwenye tovuti kupitia kurasa za umma. Onyesha vyumba, huduma, mawasiliano, na waelekeze wateja kwenye KKOO storefront iliyo live. Kila hoteli inaweza kuwa na microsite yake yenye brand yake, huku ikiendelea kugundulika kwenye utafutaji mpana wa KKOO.',
+        'Hoteli na malazi sasa yanaweza kuonekana kwenye tovuti kupitia kurasa za umma. Onyesha vyumba, huduma, mawasiliano, na waelekeze wateja kwenye KkooApp storefront iliyo live. Kila hoteli inaweza kuwa na microsite yake yenye brand yake, huku ikiendelea kugundulika kwenye utafutaji mpana wa KkooApp.',
       ctaBookWeb: 'Weka nafasi kwenye wavuti',
       ctaCheckout: 'Nenda checkout',
       imageAlt: 'Picha ya mfano ya frontend ya hoteli',
@@ -1647,13 +1647,13 @@ export default {
         kicker: 'Hotels frontend',
         title: 'Tabaka la mbele kwa malazi na hospitality.',
         copy:
-          'Hoteli sasa zina kurasa za umma pia. Badala ya kujificha nyuma ya backoffice, biashara za hospitality zinaweza kugundulika kwenye frontend na kufunguliwa kwenye storefront yao iliyo live. Lengo ni uwepo wa kisasa: hoteli moja, microsite moja, na discovery pana ndani ya KKOO.',
+          'Hoteli sasa zina kurasa za umma pia. Badala ya kujificha nyuma ya backoffice, biashara za hospitality zinaweza kugundulika kwenye frontend na kufunguliwa kwenye storefront yao iliyo live. Lengo ni uwepo wa kisasa: hoteli moja, microsite moja, na discovery pana ndani ya KkooApp.',
       },
       surfaces: {
         kicker: 'Jinsi hoteli zinavyoonekana',
-        title: 'Hoteli inaweza kuuza kupitia ukurasa wake na mtandao mpana wa KKOO.',
+        title: 'Hoteli inaweza kuuza kupitia ukurasa wake na mtandao mpana wa KkooApp.',
         copy:
-          'Wauzaji wa hospitality wasifungwe kwenye listing ya kawaida. KKOO inaweza kuwapa microsite yenye hisia kama Shopify, discovery ndani ya stay/commerce browsing, na booking flow iliyounganishwa.',
+          'Wauzaji wa hospitality wasifungwe kwenye listing ya kawaida. KkooApp inaweza kuwapa microsite yenye hisia kama Shopify, discovery ndani ya stay/commerce browsing, na booking flow iliyounganishwa.',
       },
       walkthrough: {
         kicker: 'Mwongozo wa booking',
@@ -1683,7 +1683,7 @@ export default {
         tag: 'Discovery',
         title: 'Ofa za malazi zinaweza kuonekana kwenye frontend pana',
         copy:
-          'Hoteli zinaweza kuonekana kwenye discovery ya KKOO ili wateja wavinjari malazi kama wanavyovinjari kategoria nyingine.',
+          'Hoteli zinaweza kuonekana kwenye discovery ya KkooApp ili wateja wavinjari malazi kama wanavyovinjari kategoria nyingine.',
       },
       3: {
         tag: 'Conversion',
@@ -1713,18 +1713,18 @@ export default {
   legal: {
     lastUpdated: 'Imesasishwa mwisho',
     termsTitle: 'Masharti ya Matumizi',
-    termsIntro: 'Karibu KKOO. Kwa kutumia programu na huduma zetu, unakubali masharti haya. Soma kwa makini.',
+    termsIntro: 'Karibu KkooApp. Kwa kutumia programu na huduma zetu, unakubali masharti haya. Soma kwa makini.',
     termsAcceptance: 'Kukubali masharti',
-    termsAcceptanceBody: 'Kwa kufikia au kutumia huduma za KKOO, unakubali kufuata Masharti ya Matumizi na Sera yetu ya Faragha. Usipokubali, usitumie huduma zetu. Unaweza kuvinjari katalogi ya umma bila akaunti. Kuingia kwa mnunuzi kunatumia namba ya simu na msimbo wa mara moja, si nenosiri. Hadi mwisho wa tarehe 6 Novemba 2026 (saa za Afrika Mashariki), ununuzi kwenye huduma hai unaweza kuigwa na si malipo halisi; risiti ya WhatsApp ina lebo ya MAJARIBIO.',
+    termsAcceptanceBody: 'Kwa kufikia au kutumia huduma za KkooApp, unakubali kufuata Masharti ya Matumizi na Sera yetu ya Faragha. Usipokubali, usitumie huduma zetu. Unaweza kuvinjari katalogi ya umma bila akaunti. Kuingia kwa mnunuzi kunatumia namba ya simu na msimbo wa mara moja, si nenosiri. Hadi mwisho wa tarehe 6 Novemba 2026 (saa za Afrika Mashariki), ununuzi kwenye huduma hai unaweza kuigwa na si malipo halisi; risiti ya WhatsApp ina lebo ya MAJARIBIO.',
     termsServices: 'Huduma zetu',
-    termsServicesBody: 'KKOO inatoa jukwaa la biashara na usafirishaji: soko, chakula na duka, safari, na usafirishaji. Huduma zinaweza kutofautiana kwa mkoa na programu.',
+    termsServicesBody: 'KkooApp inatoa jukwaa la biashara na usafirishaji: soko, chakula na duka, safari, na usafirishaji. Huduma zinaweza kutofautiana kwa mkoa na programu.',
     termsConduct: 'Tabia yako',
     termsConductBody: 'Lazima utumie huduma zetu kwa sheria na kwa nia nzuri. Hauruhusiwi kutumia vibaya jukwaa, kudhuru watumiaji wengine, au kukiuka sheria.',
     termsContact: 'Wasiliana',
     termsContactBody: 'Kwa maswali kuhusu masharti haya, wasiliana nasi kupitia chaguo za msaada kwenye programu au maelezo ya mawasiliano kwenye tovuti yetu. Kwa taarifa yoyote, wasiliana nasi kupitia info@kkooapp.co.tz.',
     contactEmail: 'info@kkooapp.co.tz',
     privacyTitle: 'Sera ya Faragha',
-    privacyIntro: 'KKOO inaheshimu faragha yako. Sera hii inaeleza jinsi tunavyokusanya, kutumia na kulinda taarifa zako unapotumia programu na huduma zetu.',
+    privacyIntro: 'KkooApp inaheshimu faragha yako. Sera hii inaeleza jinsi tunavyokusanya, kutumia na kulinda taarifa zako unapotumia programu na huduma zetu.',
     privacyCollect: 'Taarifa tunazokusanya',
     privacyCollectBody: 'Tunakusanya taarifa unazotoa (akaunti, maagizo, malipo) na data inayotokana na matumizi yako (mahali kwa usafirishaji na safari, taarifa za kifaa). Tunatumia hii kutoa na kuboresha huduma, kuchakata malipo, na kufuata sheria.',
     privacyUse: 'Jinsi tunavyotumia taarifa zako',
@@ -1737,10 +1737,10 @@ export default {
       'Unapochagua kuingia kwa Google, tunaweza kupata taarifa za msingi za wasifu wa akaunti ya Google kama jina, barua pepe, na picha ya wasifu. Data halisi inayopatikana hutegemea scopes unazokubali kwenye skrini ya ridhaa ya Google.',
     googleUserDataUsage: 'Jinsi tunavyotumia',
     googleUserDataUsageBody:
-      'Tunatumia data ya Google kwa ajili ya kukuthibitisha (auth), kuunda au kuunganisha akaunti yako ya KKOO, na kuonyesha utambulisho wako kwenye programu. Hatutumii data ya Google kwa matangazo/profiling, na hatauzi data ya Google.',
+      'Tunatumia data ya Google kwa ajili ya kukuthibitisha (auth), kuunda au kuunganisha akaunti yako ya KkooApp, na kuonyesha utambulisho wako kwenye programu. Hatutumii data ya Google kwa matangazo/profiling, na hatauzi data ya Google.',
     googleUserDataStorage: 'Uhifadhi na muda wa kuhifadhi',
     googleUserDataStorageBody:
-      'Tunahifadhi taarifa ndogo zinazohitajika kuendesha akaunti yako ya KKOO (kwa mfano, barua pepe ikiwa imetolewa) na tunaihifadhi kwa muda ambao akaunti yako ipo hai au kama sheria zinavyohitaji. Unaweza kuomba kufutwa kwa kuwasiliana nasi kupitia info@kkooapp.co.tz.',
+      'Tunahifadhi taarifa ndogo zinazohitajika kuendesha akaunti yako ya KkooApp (kwa mfano, barua pepe ikiwa imetolewa) na tunaihifadhi kwa muda ambao akaunti yako ipo hai au kama sheria zinavyohitaji. Unaweza kuomba kufutwa kwa kuwasiliana nasi kupitia info@kkooapp.co.tz.',
     googleUserDataSharing: 'Kushiriki',
     googleUserDataSharingBody:
       'Hatushiriki data ya Google na wahusika wa tatu isipokuwa kwa watoa huduma wanaohitajika kuendesha huduma (kama hosting na database) chini ya wajibu wa usiri na usalama, au inapohitajika na sheria.',
@@ -1751,7 +1751,7 @@ export default {
     privacyContactBody: 'Kwa maswali ya faragha au maombi (kufikia au kufuta data yako), wasiliana nasi kupitia programu au maelezo kwenye tovuti yetu. Kwa taarifa yoyote, wasiliana nasi kupitia info@kkooapp.co.tz.',
 
     cookiesTitle: 'Sera ya Vidakuzi',
-    cookiesIntro: 'Sera hii inaeleza jinsi KKOO inavyotumia vidakuzi (cookies) na teknolojia zinazofanana kwenye tovuti na uzoefu wa wavuti.',
+    cookiesIntro: 'Sera hii inaeleza jinsi KkooApp inavyotumia vidakuzi (cookies) na teknolojia zinazofanana kwenye tovuti na uzoefu wa wavuti.',
     cookiesWhat: 'Vidakuzi ni nini?',
     cookiesWhatBody: 'Vidakuzi ni faili ndogo za maandishi zinazohifadhiwa kwenye kifaa chako. Husaidia tovuti kukumbuka mapendeleo yako na kuelewa matumizi ya kurasa.',
     cookiesManage: 'Kudhibiti vidakuzi',
@@ -1760,7 +1760,7 @@ export default {
     cookiesContactBody: 'Kwa maswali kuhusu vidakuzi na ufuatiliaji, wasiliana nasi kupitia msaada kwenye programu au barua pepe info@kkooapp.co.tz.',
 
     refundsTitle: 'Sera ya Marejesho',
-    refundsIntro: 'Sera hii inaeleza jinsi marejesho, migogoro na marejesho ya fedha (refunds) yanavyoshughulikiwa KKOO. Muda unaweza kutofautiana kulingana na aina ya oda na eneo.',
+    refundsIntro: 'Sera hii inaeleza jinsi marejesho, migogoro na marejesho ya fedha (refunds) yanavyoshughulikiwa KkooApp. Muda unaweza kutofautiana kulingana na aina ya oda na eneo.',
     refundsEligibility: 'Kustahiki',
     refundsEligibilityBody: 'Marejesho ya fedha yanaweza kupatikana pale oda haijafika, imefika tofauti na ulichoodha, au imeharibika. Ushahidi unaweza kuhitajika kulingana na kesi.',
     refundsProcess: 'Mchakato wa marejesho',
@@ -1769,9 +1769,9 @@ export default {
     refundsContactBody: 'Kwa msaada wa mgogoro au marejesho, wasiliana na support kupitia programu au tuma barua pepe info@kkooapp.co.tz.',
 
     acceptableUseTitle: 'Sera ya Matumizi Yanayokubalika',
-    acceptableUseIntro: 'Ili KKOO iwe salama kwa wote, lazima utumie jukwaa kwa njia halali na yenye heshima.',
+    acceptableUseIntro: 'Ili KkooApp iwe salama kwa wote, lazima utumie jukwaa kwa njia halali na yenye heshima.',
     acceptableUseRules: 'Sheria',
-    acceptableUseRulesBody: 'Usitumie KKOO kwa udanganyifu, unyanyasaji, bidhaa/huduma haramu, spam, au jambo lolote linalodhuru watumiaji, wauzaji, wasafirishaji, au jukwaa.',
+    acceptableUseRulesBody: 'Usitumie KkooApp kwa udanganyifu, unyanyasaji, bidhaa/huduma haramu, spam, au jambo lolote linalodhuru watumiaji, wauzaji, wasafirishaji, au jukwaa.',
     acceptableUseEnforcement: 'Utekelezaji',
     acceptableUseEnforcementBody: 'Tunaweza kusimamisha au kufunga akaunti, kuondoa listings, au kupunguza vipengele tunapogundua ukiukwaji au hatari kwa watumiaji na jukwaa.',
     acceptableUseContact: 'Wasiliana',
@@ -1779,9 +1779,9 @@ export default {
   },
   appHomepage: {
     footerLink: 'Programu & data (umma)',
-    pageTitle: 'KKOO — Programu & taarifa za data',
+    pageTitle: 'KkooApp — Programu & taarifa za data',
     lead:
-      'Nunua, agiza, fuatilia utoaji, na lipa kwa escrow kwenye programu ya mnunuzi. Wauzaji na timu wanaendesha orodha, maagizo, na malipo kwenye KKOO kwa timu. Ukurasa huu pia huelezea KKOO ni nani, programu zinafanya nini, na kwa nini tunataka data—huhitaji kuingia ili kusoma.',
+      'Nunua, agiza, fuatilia utoaji, na lipa kwa escrow kwenye programu ya mnunuzi. Wauzaji na timu wanaendesha orodha, maagizo, na malipo kwenye KkooApp kwa timu. Ukurasa huu pia huelezea KkooApp ni nani, programu zinafanya nini, na kwa nini tunataka data—huhitaji kuingia ili kusoma.',
     functionTitle: 'Programu zetu hufanya nini',
     functionIntro: 'Vipengele vinaweza kutofautiana kwa mkoa na programu. Muhtasari huu ni kwa uwazi na orodha za duka la programu.',
     functionMarketplace:
@@ -1791,7 +1791,7 @@ export default {
     functionRides:
       'Usafiri & utoaji — omba usafiri au utoaji; tunatumia eneo na maagizo kukuunganisha na washirika.',
     functionBusiness:
-      'Biashara — wauzaji wanadhibiti orodha, maagizo, na shughuli (ikiwa CRM, ankara, stoki) kwenye KKOO kwa timu.',
+      'Biashara — wauzaji wanadhibiti orodha, maagizo, na shughuli (ikiwa CRM, ankara, stoki) kwenye KkooApp kwa timu.',
     functionAccount: 'Akaunti & msaada — kuingia, wasifu, msaada, na historia ya maagizo kama ilivyo katika kila programu.',
     dataTitle: 'Kwa nini tunaomba data ya mtumiaji',
     dataIntro: 'Tunaomba data inayohitajika tu kutoa huduma unayochagua. Hii inalingana na Sera ya faragha (link hapa chini).',

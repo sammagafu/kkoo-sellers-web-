@@ -272,7 +272,7 @@ const ownerFound = ref(false)
 const creating = ref(false)
 const createdBusinessId = ref<number | null>(null)
 
-const inviteRows = ref([{ phone: '', role: KKOO_CRM_ROLES.STEWARD }])
+const inviteRows = ref<{ phone: string; role: string }[]>([{ phone: '', role: KKOO_CRM_ROLES.STEWARD }])
 const inviting = ref(false)
 const inviteBatchError = ref('')
 const inviteResults = ref<{ phone: string; role: string; join_url?: string }[]>([])

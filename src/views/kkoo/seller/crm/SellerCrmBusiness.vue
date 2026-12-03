@@ -402,7 +402,13 @@ async function inviteByEmail() {
   inviteByEmailSaving.value = true
   inviteByEmailError.value = ''
   try {
-    await crmApi.createBusinessInvitation(id, { email: inviteEmailTrimmed.value, role: inviteRole.value })
+    const rawContact = inviteEmailTrimmed.value
+    const looksLikePhone = /^\+?\d[\d\s-]{6,}$/.test(rawContact)
+    await crmApi.createBusinessInvitation(id, {
+      phone_number: looksLikePhone ? rawContact.replace(/[\s-]/g, '') : rawContact,
+      email: looksLikePhone ? undefined : rawContact,
+      role: inviteRole.value,
+    })
     inviteEmail.value = ''
     await refreshTeamData()
   } catch (e: unknown) {

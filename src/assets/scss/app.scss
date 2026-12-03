@@ -94,3 +94,24 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+// Prevent duplicate native + custom chevrons in WebKit/Safari on Bootstrap selects
+select.form-select,
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+// Prevent sidebar labels like "People & merchants" from colliding with expand chevron
+.main-nav .navbar-nav .nav-item .nav-link {
+  position: relative;
+}
+.main-nav .navbar-nav .nav-item .nav-link.menu-arrow {
+  padding-right: 2.4rem;
+}
+.main-nav .navbar-nav .nav-item .nav-link .nav-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -311,7 +311,11 @@ $auth-cream: #f0e8df;
   }
 
   &:disabled {
-    opacity: 0.55;
+    background: #c9bed6 !important;
+    color: #5c4b70 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    opacity: 0.85;
   }
 }
 

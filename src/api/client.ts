@@ -29,6 +29,14 @@ const client: AxiosInstance = axios.create({
 client.interceptors.request.use((config) => {
   const { access } = readAdminAuthTokens()
   if (access) config.headers.Authorization = `Bearer ${access}`
+  try {
+    const bizId = sessionStorage.getItem('kkoo_crm_selected_business_id')
+    if (bizId && !config.headers['X-Crm-Business-Id']) {
+      config.headers['X-Crm-Business-Id'] = bizId
+    }
+  } catch {
+    // ignore storage unavailable
+  }
   if (config.data instanceof FormData) delete config.headers['Content-Type']
   return config
 })

@@ -24,8 +24,7 @@
   <path d="M852 570C852 523.056 890.056 485 937 485H958C1004.94 485 1043 523.056 1043 570V603H852V570Z" fill="#F1C59F"/>
   <circle cx="949" cy="548" r="62" fill="#6B38A6"/>
   <rect x="888" y="605" width="122" height="48" rx="18" fill="#F7A829"/>
-  <text x="136" y="108" fill="#FFFFFF" fill-opacity="0.78" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">PLACEHOLDER</text>
-  <defs>
+<defs>
     <linearGradient id="bg" x1="54" y1="54" x2="1146" y2="846" gradientUnits="userSpaceOnUse">
       <stop stop-color="#341752"/>
       <stop offset="0.55" stop-color="#5C308F"/>

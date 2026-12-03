@@ -42,9 +42,15 @@
 
 // Container
 .swal2-container {
-	&.swal2-shown {
+	z-index: 1200 !important;
+
+	&.swal2-shown:not(.swal2-toast-shown) {
 		background-color: var(--#{$prefix}tertiary-color);
 		opacity: 0.5;
+	}
+
+	&.swal2-top-end {
+		top: 4.5rem !important;
 	}
 
 	// Content

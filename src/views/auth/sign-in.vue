@@ -5,7 +5,6 @@
       :title="otpSent ? t('auth.verifyTitle') : t('auth.signInWithPhone')"
       :subtitle="otpSent ? t('auth.otpPromptSent') : t('auth.signInSubtitle')"
       :otp="otpSent"
-      :divider-label="t('auth.dontHaveAccount')"
     >
       <b-form class="auth-center-form" @submit.prevent="otpSent ? handleVerifyOtp() : handleRequestOtp()" novalidate>
         <div v-if="route.query.reset === 'success'" class="auth-alert auth-alert--success">{{ t('auth.resetSuccess') }}</div>
@@ -58,13 +57,6 @@
           {{ submitLabel }}
         </b-button>
       </b-form>
-
-      <template #alt>
-        <router-link :to="{ name: 'auth.sign-up' }" class="auth-alt-btn">{{ t('auth.signUp') }}</router-link>
-        <router-link :to="{ name: 'auth.sign-up', query: { as: 'seller' } }" class="auth-alt-btn auth-alt-btn--accent">
-          {{ t('auth.registerAsSeller') }}
-        </router-link>
-      </template>
     </AuthCard>
 
     <b-modal id="backup-codes-modal" v-model="showBackupCodes" title="Backup codes" hide-footer centered>

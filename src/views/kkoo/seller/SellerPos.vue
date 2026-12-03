@@ -118,7 +118,7 @@ const customerOptions = ref<{ id: number | null; name: string }[]>([{ id: null, 
 const paymentOptions = [
   { value: 'cash', text: 'Cash' },
   { value: 'mpesa', text: 'M-Pesa' },
-  { value: 'tigo', text: 'Tigo Pesa' },
+  { value: 'tigo', text: 'Mixx by Yas' },
   { value: 'airtel', text: 'Airtel Money' },
   { value: 'bank', text: 'Bank' },
 ]

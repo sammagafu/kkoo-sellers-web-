@@ -307,6 +307,7 @@ export const useAuthStore = defineStore('auth_store', () => {
 
   function defaultRouteAfterAuth(): { name: string; query?: Record<string, string> } {
     if (isAdminOrStaff.value) return { name: 'dashboards.index' }
+    if (hasCsAccess.value) return { name: 'admin.cs.workbench' }
     if (isSeller.value) return { name: 'seller.dashboard' }
     if (typeof window !== 'undefined') {
       window.location.href = buyerWebPath('/marketplace')

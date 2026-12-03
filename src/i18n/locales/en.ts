@@ -43,7 +43,7 @@ export default {
   },
   errors: {
     notFoundTitle: 'Page not found',
-    notFoundSubtitle: 'This link doesn’t go anywhere on KKOO.',
+    notFoundSubtitle: 'This link doesn’t go anywhere on KkooApp.',
     notFoundHint: 'Wrong turn · Check the URL · Head back home',
     backHome: 'Back to home',
   },
@@ -78,7 +78,7 @@ export default {
     resendOtp: 'Resend',
     newHere: 'New?',
     signUp: 'Sign up',
-    registerAsSeller: 'Sell on KKOO',
+    registerAsSeller: 'Sell on KkooApp',
     acceptTermsPrefix: 'I agree to the',
     termsLink: 'Terms',
     acceptTermsRequired: 'Accept the Terms to continue.',
@@ -89,7 +89,7 @@ export default {
     lastName: 'Last name',
     optional: 'optional',
     signUpTitleBuyer: 'Create account',
-    signUpTitleSeller: 'Sell on KKOO',
+    signUpTitleSeller: 'Sell on KkooApp',
     signUpCopyBuyer: 'One phone number to shop.',
     signUpCopySeller: 'List products. Run orders.',
     signUpSubmitBuyer: 'Create account',
@@ -111,7 +111,7 @@ export default {
     sellerRegistered: 'Registered. Sign in to finish setup.',
   },
   menu: {
-    'kkoo-menu': 'KKOO',
+    'kkoo-menu': 'KkooApp',
     dashboard: 'Dashboard',
     'admin-section': 'ADMIN',
     'admin-group-rewards': 'Rewards',
@@ -408,7 +408,7 @@ export default {
       step2Lede: 'Change what you’re selling, the story, price, colors, or weight.',
       step3Title: 'Where buyers find it',
       step4Title: 'Subcategory',
-      showMarketplace: 'Show in KKOO App / marketplace',
+      showMarketplace: 'Show in KkooApp App / marketplace',
       showMicrosite: 'Show on my microsite / menu',
       save: 'Save changes',
       saveDraft: 'Save as draft',
@@ -488,9 +488,9 @@ export default {
     approvedStatus: 'Approved',
   },
   shareEarn: {
-    earningsCopy: 'KKOO rewards useful distribution, not empty clicks. Earn when people join, order, and keep using the platform.',
+    earningsCopy: 'KkooApp rewards useful distribution, not empty clicks. Earn when people join, order, and keep using the platform.',
     howCopy:
-      'Start inside the KKOO ecosystem with one code and one set of links. The app handles the tracking once real activity begins.',
+      'Start inside the KkooApp ecosystem with one code and one set of links. The app handles the tracking once real activity begins.',
     breakdownCopy:
       'The model is simple: referrals can earn, product shares can earn, and your own spending can keep creating value too.',
     stats: {
@@ -503,9 +503,9 @@ export default {
   },
   vouchers: {
     mockup: {
-      brand: 'KKOO Gift',
+      brand: 'KkooApp Gift',
       codeLabel: 'Voucher code',
-      redeemEverywhere: 'Redeem across KKOO',
+      redeemEverywhere: 'Redeem across KkooApp',
       pointsAndPromos: 'Points + promos apply',
     },
   },
@@ -517,11 +517,11 @@ export default {
       favorites: 'Favorites',
       ride: 'Ride',
     },
-    heroEyebrow: 'KKOO Restaurants',
+    heroEyebrow: 'KkooApp Restaurants',
     heroTitle: 'Real menus.',
     heroTitleAccent: 'Real delivery flow.',
     heroDesc:
-      'Browse restaurants with public storefronts, explore menu-ready businesses, and send customers into a proper ordering flow. Each restaurant can show up in KKOO Eats discovery, keep its own branded microsite, and still reach the live checkout.',
+      'Browse restaurants with public storefronts, explore menu-ready businesses, and send customers into a proper ordering flow. Each restaurant can show up in KkooApp Eats discovery, keep its own branded microsite, and still reach the live checkout.',
     heroImageAlt: 'Restaurant frontend placeholder',
     heroBadge: {
       label: 'Frontend enabled',
@@ -543,7 +543,7 @@ export default {
         kicker: 'How sellers show up',
         title: 'One restaurant, three customer touchpoints.',
         copy:
-          'KKOO can present the same restaurant in a few coordinated ways: as a branded microsite, as a product and menu discovery surface inside an Eats-like app flow, and as the final checkout journey where delivery happens.',
+          'KkooApp can present the same restaurant in a few coordinated ways: as a branded microsite, as a product and menu discovery surface inside an Eats-like app flow, and as the final checkout journey where delivery happens.',
       },
       walkthrough: {
         kicker: 'Ordering walkthrough',
@@ -572,11 +572,11 @@ export default {
         tag: 'Microsite',
         title: 'Own branded restaurant page',
         copy:
-          'Each restaurant can keep a separate KKOO microsite with its own link, business identity, menu filters, and public ordering presentation.',
+          'Each restaurant can keep a separate KkooApp microsite with its own link, business identity, menu filters, and public ordering presentation.',
       },
       2: {
         tag: 'Eats feed',
-        title: 'Products also appear in KKOO Eats discovery',
+        title: 'Products also appear in KkooApp Eats discovery',
         copy:
           'The same menu can be surfaced inside the Eats-style frontend so buyers browse food the way they expect from an on-demand ordering app.',
       },
@@ -584,7 +584,7 @@ export default {
         tag: 'Checkout',
         title: 'Orders still finish in one ordering flow',
         copy:
-          'When customers are ready, KKOO takes them from the microsite or discovery feed into cart, payment, and delivery tracking.',
+          'When customers are ready, KkooApp takes them from the microsite or discovery feed into cart, payment, and delivery tracking.',
       },
     },
     steps: {
@@ -599,18 +599,18 @@ export default {
           'The frontend sends them into the active restaurant storefront, where the menu, categories, and products already exist.',
       },
       3: {
-        title: 'Complete checkout in the KKOO flow',
+        title: 'Complete checkout in the KkooApp flow',
         copy: 'Once they are ready, they move into the main ordering flow for cart, payment, and delivery tracking.',
       },
     },
   },
   businessPage: {
     hero: {
-      eyebrow: 'KKOO Business',
-      ctaExploreMerchantTools: 'Open your KKOO store',
+      eyebrow: 'KkooApp Business',
+      ctaExploreMerchantTools: 'Open your KkooApp store',
       ctaSeeBusinessRequests: 'Join verified merchants on KkooApp',
       ctaSeeMarketplaceDemand: 'See live marketplace demand',
-      imageAlt: 'KKOO Business storefront operations',
+      imageAlt: 'KkooApp Business storefront operations',
       overlayKicker: 'Built for real operators',
       overlayTitle: 'Sell, fulfil, retain, and understand the business from one place.',
     },
@@ -640,7 +640,7 @@ export default {
         kicker: 'What the platform helps you run',
         title: 'Tools that make daily operations easier to scale.',
         copy:
-          'KKOO Business brings catalogs, orders, fulfilment, payouts, loyalty, and retention into one operating flow so teams spend less time stitching systems together and more time serving customers well.',
+          'KkooApp Business brings catalogs, orders, fulfilment, payouts, loyalty, and retention into one operating flow so teams spend less time stitching systems together and more time serving customers well.',
       },
       useCases: {
         kicker: 'Built for different business models',
@@ -658,17 +658,17 @@ export default {
         kicker: 'Retention that earns its place',
         title: 'Growth tools that keep customers coming back.',
         copy:
-          'KKOO is not only about taking orders. It helps businesses create repeat behavior with points, vouchers, referrals, milestone rewards, and gamified moments that make campaigns easier to run and easier to measure.',
+          'KkooApp is not only about taking orders. It helps businesses create repeat behavior with points, vouchers, referrals, milestone rewards, and gamified moments that make campaigns easier to run and easier to measure.',
       },
       coverage: {
         kicker: 'Full operating coverage',
-        title: 'Everything the business side of KKOO is built to connect.',
+        title: 'Everything the business side of KkooApp is built to connect.',
       },
       cta: {
         kicker: 'Ready to operate in one lane?',
         title: 'Bring storefront, fulfilment, loyalty, and payouts together.',
         copy:
-          'If your team is juggling spreadsheets, delivery calls, and separate promo tools, KKOO Business brings storefront, fulfilment, loyalty, and payouts into one connected lane.',
+          'If your team is juggling spreadsheets, delivery calls, and separate promo tools, KkooApp Business brings storefront, fulfilment, loyalty, and payouts into one connected lane.',
         goToMerchantSetup: 'Start selling now',
         seeRewards: 'List your business',
       },
@@ -725,7 +725,7 @@ export default {
         label: 'Growing teams',
         title: 'For owners who need better visibility across staff and locations',
         copy:
-          'As the business grows, the pressure usually lands on communication and records. KKOO Business helps keep the operation easier to inspect and easier to run.',
+          'As the business grows, the pressure usually lands on communication and records. KkooApp Business helps keep the operation easier to inspect and easier to run.',
         points: {
           1: 'Cleaner day-to-day operating rhythm',
           2: 'Easier payout and order review',
@@ -801,11 +801,11 @@ export default {
     },
   },
   merchant: {
-    heroEyebrow: "KKOO Business",
+    heroEyebrow: "KkooApp Business",
     heroTitle: 'A storefront your customers can trust.',
     heroTitleAccent: 'More orders. Clear payouts. One workspace.',
     heroDesc:
-      'KKOO gives you a professional storefront, delivery network, analytics, and predictable payouts — built for East African merchants without enterprise complexity or cost.',
+      'KkooApp gives you a professional storefront, delivery network, analytics, and predictable payouts — built for East African merchants without enterprise complexity or cost.',
     cta: {
       becomeMerchant: 'List your business',
       seeRequests: 'Join verified merchants on KkooApp',
@@ -833,7 +833,7 @@ export default {
     },
     sections: {
       why: {
-        kicker: "Why merchants choose KKOO",
+        kicker: "Why merchants choose KkooApp",
         title: 'More momentum, less operating drag.',
         copy:
           'Help merchants move faster from discovery to fulfilment to payout, while keeping every customer relationship inside the business — not scattered across side channels.',
@@ -864,13 +864,13 @@ export default {
         kicker: 'Ready to grow with more clarity?',
         title: 'Bring your business into one sharper flow.',
         copy:
-          'If you sell, fulfil, and follow up in the same week, you need tools that feel lighter — not another spreadsheet. KKOO Business keeps catalog, orders, delivery, and payouts in one place.',
+          'If you sell, fulfil, and follow up in the same week, you need tools that feel lighter — not another spreadsheet. KkooApp Business keeps catalog, orders, delivery, and payouts in one place.',
       },
     },
     quote: {
       body:
         'I do not want one tool for products, another for delivery, and a spreadsheet for money. I want one place that keeps moving.',
-      meta: 'Merchant on KKOO Business',
+      meta: 'Merchant on KkooApp Business',
     },
     benefits: {
       1: {
@@ -901,12 +901,12 @@ export default {
       1: { title: 'Create your merchant account', copy: 'Sign in with your business phone. One account for your team.' },
       2: { title: 'Add your catalog', copy: 'List products one by one or import many rows from Excel. Add photos by filename when you are ready.' },
       3: { title: 'Confirm business and payout details', copy: 'Verify your profile and set how you get paid before you go live.' },
-      4: { title: 'Go live', copy: 'Open your storefront to KKOO buyers. Pickup, delivery, or both — tune as you grow.' },
+      4: { title: 'Go live', copy: 'Open your storefront to KkooApp buyers. Pickup, delivery, or both — tune as you grow.' },
     },
     faqs: {
       1: {
         q: 'Is this only for restaurants?',
-        a: 'No. KKOO works for restaurants, groceries, and retail — one platform for food, essentials, and shop inventory.',
+        a: 'No. KkooApp works for restaurants, groceries, and retail — one platform for food, essentials, and shop inventory.',
       },
       2: {
         q: 'Do I need separate tools for delivery and customer management?',
@@ -943,7 +943,7 @@ export default {
     headerGoToDashboard: 'Go to dashboard',
     headerSignedInAs: 'Signed in as',
     mobileMenuTagline: 'Sell, Buy & GO — in One trusted ecosystem.',
-    heroBrandName: "KKOO",
+    heroBrandName: "KkooApp",
     heroEyebrow: 'For buyers · For sellers',
     heroHeadlineSell: 'Sell',
     heroHeadlineBuy: 'Buy',
@@ -955,7 +955,7 @@ export default {
     heroAccentWord: '',
     heroTitle: 'Shop. Eat. Order.',
     heroSubtitle:
-      'KKOO is where buyers shop with guaranteed protection and sellers run operations without the chaos.',
+      'KkooApp is where buyers shop with guaranteed protection and sellers run operations without the chaos.',
     heroCtaPrimary: 'Download KkooApp — free to start',
     heroCtaSignIn: 'List your business',
     themeSwitchToDark: 'Switch to dark mode',
@@ -970,9 +970,9 @@ export default {
     heroTrust1: 'Escrow protection',
     heroTrust2: 'Live GPS tracking',
     heroTrust3: 'Full refund guarantee',
-    heroTrust4: 'M-Pesa, Airtel Money, Tigo Pesa',
+    heroTrust4: 'M-Pesa, Airtel Money, Mixx by Yas',
     heroTrustLine:
-      'No card needed · Pay with M-Pesa, Airtel Money, or Tigo Pesa · Your money is protected until delivery is confirmed',
+      'No card needed · Pay with M-Pesa, Airtel Money, or Mixx by Yas · Your money is protected until delivery is confirmed',
     heroDesc:
       'Shop on the buyers app. Run catalog, orders, delivery, and payouts on the web. One ecosystem — same payment rails, same rider network, same trust layer.',
     statAdminModules: 'Platform modules',
@@ -983,7 +983,7 @@ export default {
     statsByTheNumbers: 'By the numbers',
     sectionServeTitle: 'One ecosystem',
     sectionServeAccent: 'two apps, one story.',
-    sectionServeDesc: 'Phone for shopping and tracking. Web for prices, stock, routes, and payouts. Same KKOO—less app-hopping.',
+    sectionServeDesc: 'Phone for shopping and tracking. Web for prices, stock, routes, and payouts. Same KkooApp—less app-hopping.',
     imageCard1Title: 'On the phone',
     imageCard1Sub: 'Browse, pay, track, redeem.',
     imageCard2Title: 'On the web',
@@ -1027,21 +1027,21 @@ export default {
     benefitEarnTitleLead: 'Earn',
     benefitEarnTitleBrand: 'Kkoo Ride',
     benefitEarnDriveTitle: 'One queue. All the work. Zero app-switching.',
-    benefitEarnDriveDesc: 'Drops, food, groceries, rides—one queue. Accept. Get paid. Same KKOO ecosystem.',
+    benefitEarnDriveDesc: 'Drops, food, groceries, rides—one queue. Accept. Get paid. Same KkooApp ecosystem.',
     benefitEarnDeliverTitle: 'Earnings you can see',
     benefitEarnDeliverDesc: 'Clear commission. Full history. Disputes that work. No ghosting.',
-    benefitGrowTitle: 'Grow with KKOO',
+    benefitGrowTitle: 'Grow with KkooApp',
     benefitGrowTitleLead: 'Grow',
-    benefitGrowTitleBrand: 'KKOO',
+    benefitGrowTitleBrand: 'KkooApp',
     benefitGrowSellTitle: 'List once, sell everywhere',
     benefitGrowSellDesc: 'Marketplace, menu, or grocery-one platform. Microsite included. Sell more.',
     benefitGrowDeliverTitle: 'Delivery when you need it',
     benefitGrowDeliverDesc: 'Zone pricing. One rider network. Get it there.',
     benefitGrowPayTitle: 'Get paid. On schedule.',
     benefitGrowPayDesc: 'Settlement when orders deliver. You know when money lands.',
-    benefitOrderTitle: 'Get your order with KKOO Eats',
+    benefitOrderTitle: 'Get your order with KkooApp Eats',
     benefitOrderTitleLead: 'Get your order',
-    benefitOrderTitleBrand: 'KKOO Eats',
+    benefitOrderTitleBrand: 'KkooApp Eats',
     benefitOrderExpressTitle: 'Express',
     benefitOrderExpressDesc: 'Food & groceries. Fast. When soon isn\'t soon enough.',
     benefitOrderNormalTitle: 'Normal',
@@ -1062,7 +1062,7 @@ export default {
     seeHowItWorks: 'See how it works',
     servingHeadline: 'We are serving',
     servingHeadline2: 'In various countries.',
-    servingBody: 'Shopping lives on the phone. Running the shop lives on the web. Same KKOO—less back-and-forth.',
+    servingBody: 'Shopping lives on the phone. Running the shop lives on the web. Same KkooApp—less back-and-forth.',
     servingCard1Title: 'Kkoo Buyers App',
     servingCard1Sub: 'Shop, track, redeem. Quick sign-in on your phone.',
     servingCard2Title: 'Kkoo for teams',
@@ -1102,7 +1102,7 @@ export default {
     sectionModulesBuilt: 'Built to run',
     sectionHaveBuilt: 'and ready to extend.',
     becomePartner: 'List your business',
-    viewAll: 'Open your KKOO store',
+    viewAll: 'Open your KkooApp store',
     project1Title: 'HQ & operations',
     project1Desc: 'Users, company members, onboarding, KYC, catalog, orders, returns, promos, logistics, payouts, disputes, analytics. One backend.',
     project2Title: 'Seller hub',
@@ -1125,7 +1125,7 @@ export default {
     statsSectionHeadline1: 'Built for scale',
     statsSectionHeadline2: 'you can trust',
     downloadSectionPill: 'Get the app',
-    downloadSectionHeadline: 'Get KKOO where you need it.',
+    downloadSectionHeadline: 'Get KkooApp where you need it.',
     downloadSectionSub:
       'Buyers shop in the app. Sellers run stores on desktop or in the browser. Same escrow, tracking, and trust on both sides.',
     downloadBuyersDesc:
@@ -1142,7 +1142,7 @@ export default {
     downloadWhisper5: 'Same trust layer—Marketplace, Eats, Rides.',
     downloadLaneBuyers: "I'm shopping",
     downloadLaneSellers: "I'm selling",
-    downloadLaneA11y: 'Choose your KKOO app lane',
+    downloadLaneA11y: 'Choose your KkooApp app lane',
     downloadPillA11y: 'Get the app — tap four times for a surprise',
     downloadBridgeLabel: 'Same trust',
     downloadBurstTitle: 'Ready when you are',
@@ -1177,15 +1177,15 @@ export default {
     navShareEarn: 'Share & earn',
     navApps: 'Apps',
     sectionWhatOur: 'Why people choose',
-    sectionPartnersSay: 'KKOO.',
+    sectionPartnersSay: 'KkooApp.',
     testimonial1Name: 'Amina M.',
     testimonial1Role: 'Kinondoni · regular buyer',
     testimonial1Text:
-      "Before KKOO, I called the seller after every order just to know if it was coming. Now I watch the rider on the map from my kitchen. The food arrived on time, and I haven't stressed about an online order since.",
+      "Before KkooApp, I called the seller after every order just to know if it was coming. Now I watch the rider on the map from my kitchen. The food arrived on time, and I haven't stressed about an online order since.",
     testimonial2Name: 'Daniel K.',
     testimonial2Role: 'Kariakoo area · freelancer',
     testimonial2Text:
-      "KKOO is the first time I bought from a stranger online and didn't worry once. When my order had a wrong item, the replacement came the same afternoon. No argument. Just sorted.",
+      "KkooApp is the first time I bought from a stranger online and didn't worry once. When my order had a wrong item, the replacement came the same afternoon. No argument. Just sorted.",
     testimonial3Name: 'Fatuma M.',
     testimonial3Role: 'Msasani · office manager',
     testimonial3Text:
@@ -1193,7 +1193,7 @@ export default {
     testimonial4Name: 'Hassan K.',
     testimonial4Role: 'Kariakoo electronics · Verified seller',
     testimonial4Text:
-      "KKOO gave me a storefront, a delivery network, and a dashboard that tells me which products are moving. Monthly revenue is up — and for the first time, I actually understand why.",
+      "KkooApp gave me a storefront, a delivery network, and a dashboard that tells me which products are moving. Monthly revenue is up — and for the first time, I actually understand why.",
     testimonial5Name: 'Grace N.',
     testimonial5Role: 'Kinondoni grocery · Trusted seller',
     testimonial5Text:
@@ -1205,9 +1205,9 @@ export default {
     sellerTestimonialsLabel: 'SELLER VOICES',
     sellerTestimonialsHeadline1: 'What changed when they',
     sellerTestimonialsHeadline2: 'went professional.',
-    sellerTestimonialsCallout: 'Your business is already running. KKOO gives it the infrastructure it deserves.',
+    sellerTestimonialsCallout: 'Your business is already running. KkooApp gives it the infrastructure it deserves.',
     footerTagline: 'Shop with confidence. Sell with structure.',
-    footerGetApp: 'Get KKOO on your phone',
+    footerGetApp: 'Get KkooApp on your phone',
     storeBadgeGoogleKicker: 'Get it on',
     storeBadgeAppleKicker: 'Download on',
     storeBadgeDesktopKicker: 'Download for',
@@ -1228,7 +1228,7 @@ export default {
     footerDashboard: 'Dashboard',
     footerOurWork: 'How it works',
     footerPartners: 'Partners',
-    footerBecomeSeller: 'Open your KKOO store',
+    footerBecomeSeller: 'Open your KkooApp store',
     footerDriversNote: 'Shoppers: Kkoo Buyers App. HQ & staff: sign in here on kkooapp.co.tz.',
     footerCompany: 'Company',
     footerAbout: 'About',
@@ -1238,7 +1238,7 @@ export default {
     footerCookiePolicy: 'Cookie policy',
     footerRefundPolicy: 'Refund policy',
     footerAcceptableUse: 'Acceptable use',
-    footerCopyright: '© {year} KKOO. All rights reserved.',
+    footerCopyright: '© {year} KkooApp. All rights reserved.',
     footerPulseOrders: 'escrow moments today',
     footerPulseRiders: 'riders on the map',
     footerWhisper1: 'Your cart is patient. Your seller is accountable.',
@@ -1258,12 +1258,12 @@ export default {
     footerNavBusinessTools: 'Business tools',
     footerNavCompany: 'Company',
     footerTermsOfService: 'Terms of service',
-    marqueeText: 'SHOPPERS · TEAM · ESCROW · REWARDS · PAYOUTS · DELIVERY · KKOO →',
-    situationLabel: "WHY KKOO EXISTS",
+    marqueeText: 'SHOPPERS · TEAM · ESCROW · REWARDS · PAYOUTS · DELIVERY · KkooApp →',
+    situationLabel: "WHY KkooApp EXISTS",
     situationHeadline1: 'African commerce has never lacked energy.',
     situationHeadline2: 'It lacked infrastructure.',
     situationBody:
-      "Walk through Kariakoo on any morning. Then watch what happens when something goes wrong — a customer sends M-Pesa, the seller goes quiet, the rider takes the wrong route. Not because people are untrustworthy. Because the system was never built to hold anyone accountable. KKOO was built to fix that — from the ground up, for commerce in East African cities.",
+      "Walk through Kariakoo on any morning. Then watch what happens when something goes wrong — a customer sends M-Pesa, the seller goes quiet, the rider takes the wrong route. Not because people are untrustworthy. Because the system was never built to hold anyone accountable. KkooApp was built to fix that — from the ground up, for commerce in East African cities.",
     enterKkooLabel: 'THE SUPER-APP LOOP',
     enterKkooHeadline1: 'One ecosystem.',
     enterKkooHeadline2: 'Everything connected.',
@@ -1275,7 +1275,7 @@ export default {
     ifYouShopHeadline1: 'Shop with confidence',
     ifYouShopHeadline2: 'from checkout to delivery.',
     ifYouShopBody:
-      'Pay on KKOO with escrow protection, live tracking, and clear dispute support. Your money stays secure until your order arrives as described — then the seller is paid.',
+      'Pay on KkooApp with escrow protection, live tracking, and clear dispute support. Your money stays secure until your order arrives as described — then the seller is paid.',
     ifYouShopFeature1: 'Verified sellers & KYC',
     ifYouShopFeature2: 'Real-time tracking',
     ifYouShopFeature3: 'Mobile money & card',
@@ -1284,7 +1284,7 @@ export default {
     ifYouShopFeature6: 'Wishlist, referrals & rewards',
     buyerFeature1Title: 'Your money stays safe until it arrives',
     buyerFeature1Desc:
-      'Pay on KKOO and your money goes into escrow — not to the seller. It stays there until your order arrives exactly as described. You confirm. Then the seller gets paid.',
+      'Pay on KkooApp and your money goes into escrow — not to the seller. It stays there until your order arrives exactly as described. You confirm. Then the seller gets paid.',
     buyerFeature2Title: 'Watch your order arrive in real time',
     buyerFeature2Desc:
       'GPS updates every 30 seconds from pickup to your door. Photo confirmation at delivery. You are not asking "where is my order?" — you are watching it on your screen.',
@@ -1299,7 +1299,7 @@ export default {
       'Member-only flash sales and group orders with friends or neighbours — the more people in, the better the price. The app handles coordination.',
     buyerFeature6Title: 'Pay the way East Africa pays',
     buyerFeature6Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa. No card. No conversion fee. Mobile money you already use — now plugged into a system that protects what you send.',
+      'M-Pesa, Airtel Money, Mixx by Yas. No card. No conversion fee. Mobile money you already use — now plugged into a system that protects what you send.',
     ifYouShopCta: 'Download KkooApp — free to start',
     buyersFeaturesSwipe: 'Swipe features',
     ifYouSellLabel: 'SELLER PLATFORM',
@@ -1311,7 +1311,7 @@ export default {
       'List products, accept orders, track stock, and get paid on schedule — storefront, delivery, analytics, CRM, and payouts in one place built for how you already sell.',
     sellerFeature1Title: 'A storefront that works while you sleep',
     sellerFeature1Desc:
-      'Always open and searchable by every buyer on KKOO. Professional listing with verified badge, product photos, and pricing — customers find you without you being online 24/7.',
+      'Always open and searchable by every buyer on KkooApp. Professional listing with verified badge, product photos, and pricing — customers find you without you being online 24/7.',
     sellerFeature2Title: 'Get paid in 48 hours. Every time.',
     sellerFeature2Desc:
       'Delivery confirmed — payment released to your mobile money within 48 hours. No chasing. No reconciliation. Predictable cash flow you can plan around.',
@@ -1326,7 +1326,7 @@ export default {
       'Stock levels update as orders arrive. Low-stock alerts before you run out. Never confirm an order you cannot fulfill. Never restock what is not selling.',
     sellerFeature6Title: 'Offers and promotions that reach buyers',
     sellerFeature6Desc:
-      'Flash sales, bundle deals, and loyalty offers — shown to KKOO buyers near you who are already shopping. Real reach where purchases happen.',
+      'Flash sales, bundle deals, and loyalty offers — shown to KkooApp buyers near you who are already shopping. Real reach where purchases happen.',
     ifYouSellFeature1: 'Listings, categories & media',
     ifYouSellFeature2: 'Menu & microsite',
     ifYouSellFeature3: 'Delivery request & tracking',
@@ -1357,10 +1357,10 @@ export default {
       'Late delivery? Automatic credit. Wrong item? Replacement same day. Damaged goods? Full refund. Written commitments backed by a financial reserve.',
     buyerProtection4Title: '24-hour dispute resolution',
     buyerProtection4Desc:
-      'A real KKOO team member reviews your case within hours. Minor issues resolved automatically. Complex cases escalated within 24 hours, every time.',
+      'A real KkooApp team member reviews your case within hours. Minor issues resolved automatically. Complex cases escalated within 24 hours, every time.',
     movementLabel: 'OUR PROMISE',
     movementHeadline1: 'You get exactly what you ordered,',
-    movementHeadline2: 'on time. Or KKOO makes it right.',
+    movementHeadline2: 'on time. Or KkooApp makes it right.',
     movementBody:
       'For buyers: your money is protected until delivery is confirmed. For sellers: your orders are fulfilled, your payments are guaranteed, your reputation is protected. Built from escrow, GPS, photo proof, verified tiers, 24-hour disputes, and a guarantee fund — not a policy, infrastructure.',
     whyLabel: 'TRUST',
@@ -1372,13 +1372,13 @@ export default {
     whyPillar3Body: 'Identity-verified sellers and document-checked riders before they handle your order.',
     whyPillar4Title: '24-hour disputes',
     whyPillar4Body: 'Raise an issue in the app. A real team reviews it within hours — with refund guarantees when we’re wrong.',
-    whatsInsideLabel: 'WHAT IS INSIDE KKOO',
+    whatsInsideLabel: 'WHAT IS INSIDE KkooApp',
     whatsInsideHeadline: 'Shop. Sell.',
     whatsInsideMarketplace: 'Buyers app',
     whatsInsideMarketplaceDesc: 'Search, cart, quick sign-in, tracking, rewards—on the buyers app.',
     whatsInsideFood: 'Team tools on the web',
     whatsInsideFoodDesc: 'Catalog, orders, delivery, payouts, disputes, CRM—on the web.',
-    whatsInsideGroceries: 'Same KKOO',
+    whatsInsideGroceries: 'Same KkooApp',
     whatsInsideGroceriesDesc: 'Promos and notices line up so the phone and the laptop do not disagree.',
     whatsInsideRides: 'Rewards',
     whatsInsideRidesDesc: 'Turn rewards on here. Shoppers redeem in the app.',
@@ -1386,10 +1386,10 @@ export default {
     smeLabel: 'FOR BUSINESSES DONE PLAYING SMALL',
     smeHeadline1: 'Your business has been',
     smeHeadline2: 'Running on losses.',
-    smeHeadline3: 'Switch to KKOO.',
-    smeBody: 'Pair the buyers app with KKOO on the web: CRM, delivery, payouts, promos, and reports that grow from your first hundred orders to your next million—without swapping systems every year.',
+    smeHeadline3: 'Switch to KkooApp.',
+    smeBody: 'Pair the buyers app with KkooApp on the web: CRM, delivery, payouts, promos, and reports that grow from your first hundred orders to your next million—without swapping systems every year.',
     smePlanTiers: 'Free → Growth → Pro',
-    smeCta: 'Start selling on KKOO',
+    smeCta: 'Start selling on KkooApp',
     rewardsLabel: 'REWARDS',
     rewardsHeadline: 'Earn as you spend.',
     rewardsBody: 'Points on purchases. Redeem at checkout. Gift vouchers. Referrals. Promos.',
@@ -1401,17 +1401,17 @@ export default {
     rewardsCta: 'Shop with confidence',
     influencerLabel: 'SHARE & EARN',
     influencerHeadline: 'Share. Recommend. Earn.',
-    influencerHeadline1: 'Recommend KKOO.',
+    influencerHeadline1: 'Recommend KkooApp.',
     influencerHeadline2: 'Get paid when they shop.',
     influencerBody:
-      'Share a product or your personal link from the buyers app. When someone joins or orders through you, KKOO tracks it—you see earnings in the app and get paid on our published schedule.',
+      'Share a product or your personal link from the buyers app. When someone joins or orders through you, KkooApp tracks it—you see earnings in the app and get paid on our published schedule.',
     influencerHowLabel: 'How it works',
     influencerNote:
-      'M-Pesa, Airtel Money, Tigo Pesa, or bank transfer. Commission rates are published upfront—nothing buried in settings.',
+      'M-Pesa, Airtel Money, Mixx by Yas, or bank transfer. Commission rates are published upfront—nothing buried in settings.',
     influencerStep1Title: 'Share your link',
     influencerStep1Desc:
       'From the buyers app to WhatsApp, Stories, or your bio. One tap—no messy copy-paste.',
-    influencerStep2Title: 'KKOO tracks every order',
+    influencerStep2Title: 'KkooApp tracks every order',
     influencerStep2Desc:
       'Sign-ups and purchases stay tied to you. No spreadsheets and no chasing anyone for proof.',
     influencerStep3Title: 'Cash out locally',
@@ -1428,7 +1428,7 @@ export default {
       'Commissions update as people join and buy. Always know what you are owed.',
     influencerPerk3Title: 'Paid the local way',
     influencerPerk3Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa, or bank—on the payout dates we publish.',
+      'M-Pesa, Airtel Money, Mixx by Yas, or bank—on the payout dates we publish.',
     influencerPerksAria: 'Share and earn program benefits',
     influencerCta: 'Get your link in the app',
     testimonialsLabel: 'BUYER VOICES',
@@ -1447,9 +1447,9 @@ export default {
     testimonial1Quote: 'One app for shopping. Protected payments. I order with confidence now.',
     testimonial2Quote: 'Storefront, orders, pay on schedule. My business finally feels like a business.',
     testimonial3Quote: 'One queue. I know what I earn and why. That is all I wanted.',
-    testimonial4Quote: 'Invoices, customers, stock — in one place. KKOO changed how I run my shop.',
+    testimonial4Quote: 'Invoices, customers, stock — in one place. KkooApp changed how I run my shop.',
     testimonial5Quote: 'I used to restock by memory. Now I know what sold, when, and what margin I made.',
-    testimonial6Quote: 'I cook. KKOO handles orders, payouts, and my regulars — properly.',
+    testimonial6Quote: 'I cook. KkooApp handles orders, payouts, and my regulars — properly.',
     globalLabel: 'WHERE THIS IS GOING',
     globalHeadline1: 'The continent built this.',
     globalHeadline2: 'The world is next.',
@@ -1457,13 +1457,13 @@ export default {
     finalLabel: 'GET THE APP',
     finalHeadline1: 'One app.',
     finalHeadline2: 'Shop. Eat. Move.',
-    finalBody: 'Download KKOO. Your first order is protected from the moment you pay.',
+    finalBody: 'Download KkooApp. Your first order is protected from the moment you pay.',
     finalCtaDownload: 'Download KkooApp — free to start',
-    finalCtaSell: 'Open your KKOO store',
-    finalCtaRide: 'Ride with KKOO',
+    finalCtaSell: 'Open your KkooApp store',
+    finalCtaRide: 'Ride with KkooApp',
     finalCtaDownloadShort: 'Download app',
-    finalCtaSellShort: 'Sell on KKOO',
-    finalCtaRideShort: 'Ride with KKOO',
+    finalCtaSellShort: 'Sell on KkooApp',
+    finalCtaRideShort: 'Ride with KkooApp',
     finalMicrocopy: 'Free to download. Free to join. Trusted by design.',
     ctaFloat1Label: 'Escrow',
     ctaFloat1Value: 'Payment protected',
@@ -1477,7 +1477,7 @@ export default {
     // ===========================
 
     // Hero Section (extra keys used by modern LP hero)
-    heroBadge: "KKOO · Shop · Sell",
+    heroBadge: "KkooApp · Shop · Sell",
     heroTitleAccent: 'Two sides. One trusted ecosystem.',
     statUsers: 'Active Users',
     statVerticals: 'Verticals',
@@ -1488,29 +1488,29 @@ export default {
     onboardingHeadline2: 'instantly.',
     onboardingHeadlineAccent: 'A guided setup — clear steps, fast review, no waiting weeks.',
     onboarding1Title: 'Application review',
-    onboarding1Desc: 'Submit your ID and product photos. KKOO reviews within hours. Clear, fast, transparent.',
+    onboarding1Desc: 'Submit your ID and product photos. KkooApp reviews within hours. Clear, fast, transparent.',
     onboarding2Title: 'Platform orientation',
     onboarding2Desc: 'A focused walkthrough of your dashboard, commission, payout timing, and quality standards.',
     onboarding3Title: 'Catalogue setup',
-    onboarding3Desc: 'Upload your first products. KKOO reviews each listing — if anything needs adjusting, we tell you why.',
+    onboarding3Desc: 'Upload your first products. KkooApp reviews each listing — if anything needs adjusting, we tell you why.',
     onboarding4Title: 'Test order',
-    onboarding4Desc: 'KKOO places a real test order. You fulfill it. Timing, packaging, handover — all verified.',
+    onboarding4Desc: 'KkooApp places a real test order. You fulfill it. Timing, packaging, handover — all verified.',
     onboarding5Title: 'Go live',
-    onboarding5Desc: 'Your storefront opens to KKOO buyers. A merchant success manager for your first 30 days.',
-    onboarding6Title: 'Ready to sell on KKOO?',
+    onboarding5Desc: 'Your storefront opens to KkooApp buyers. A merchant success manager for your first 30 days.',
+    onboarding6Title: 'Ready to sell on KkooApp?',
     onboarding6Desc: 'Five guided steps, then your storefront goes live — fast review, clear standards, support in your first month.',
-    onboarding6Cta: 'Start selling on KKOO',
+    onboarding6Cta: 'Start selling on KkooApp',
     onboarding6CtaSecondary: 'Download KkooApp — free to start',
     onboardingStatSteps: 'guided steps',
     onboardingStatReview: 'typical review',
-    onboardingCta: 'Start selling on KKOO',
-    sellerTiersLabel: 'Seller levels on KKOO',
+    onboardingCta: 'Start selling on KkooApp',
+    sellerTiersLabel: 'Seller levels on KkooApp',
     sellerTiersSub:
       'Your level reflects how reliably you sell and deliver — unlock more buyer trust, visibility, and perks as you grow.',
     sellerTier1Level: 'Level 1',
     sellerTier1Name: 'Launch',
     sellerTier1Desc:
-      'Store is live. List products, take orders, and get paid through KKOO escrow — same protection buyers expect.',
+      'Store is live. List products, take orders, and get paid through KkooApp escrow — same protection buyers expect.',
     sellerTier2Level: 'Level 2',
     sellerTier2Name: 'Verified',
     sellerTier2Desc:
@@ -1528,15 +1528,15 @@ export default {
     verticalsLabel: 'Two apps',
     verticalsTitleAccent: 'Protected.',
     verticalsSub:
-      'KKOO Buyers App for shopping with guaranteed protection. KKOO for sellers for storefront, delivery, payouts, and CRM. Same trust layer on both sides.',
+      'KkooApp Buyers App for shopping with guaranteed protection. KkooApp for sellers for storefront, delivery, payouts, and CRM. Same trust layer on both sides.',
     verticalBuyersTag: 'Buyers app',
-    verticalBuyersTitle: 'KKOO Buyers App',
+    verticalBuyersTitle: 'KkooApp Buyers App',
     verticalBuyersDesc:
       'Shop products, order food, buy groceries — one checkout, one delivery guarantee, rewards on every order.',
     verticalBuyersContext:
       'Pay into escrow, track delivery live, and open a dispute in-app if something is not right.',
     verticalSellersTag: 'Seller hub',
-    verticalSellersTitle: 'KKOO for sellers',
+    verticalSellersTitle: 'KkooApp for sellers',
     verticalSellersDesc:
       'Run your business from your phone — storefront, delivery network, analytics, and 48-hour payouts.',
     verticalSellersContext:
@@ -1545,11 +1545,11 @@ export default {
     // Services Section
     servicesTitle: 'For',
     servicesTitleAccent: 'shoppers and teams',
-    servicesSub: 'Shoppers live in the buyers app. Your crew works on the web. KKOO keeps both in sync.',
+    servicesSub: 'Shoppers live in the buyers app. Your crew works on the web. KkooApp keeps both in sync.',
 
     // Features Section
-    featuresTitle: 'When buyers win on KKOO,',
-    featuresTitleAccent: 'sellers win on KKOO.',
+    featuresTitle: 'When buyers win on KkooApp,',
+    featuresTitleAccent: 'sellers win on KkooApp.',
     featuresSub:
       'Buyers and sellers share the same payment infrastructure, trust layer, and loyalty engine. Every transaction builds the next — not another isolated app switch.',
     ecosystemCard1Title: 'For buyers',
@@ -1560,7 +1560,7 @@ export default {
       'Buyer loyalty is seller revenue without a marketing spend. Your best customers are already rewarded to return — be there when they do.',
     ecosystemCard3Title: 'The result',
     ecosystemCard3Desc:
-      'On fragmented platforms, every transaction is isolated. On KKOO, every transaction builds the next one. That compounding is the whole point.',
+      'On fragmented platforms, every transaction is isolated. On KkooApp, every transaction builds the next one. That compounding is the whole point.',
 
     // Testimonials
     testimonialsTitle: 'Loved By',
@@ -1569,7 +1569,7 @@ export default {
     // CTA Section
     ctaMainTitle: 'Ready to shop',
     ctaMainAccent: 'with confidence?',
-    ctaMainSubtitle: 'Download KKOO for buyers. List your business for sellers. Same ecosystem, same guarantees.',
+    ctaMainSubtitle: 'Download KkooApp for buyers. List your business for sellers. Same ecosystem, same guarantees.',
     ctaDownload: 'Download KkooApp — free to start',
     ctaInvestor: 'List your business',
   },
@@ -1635,7 +1635,7 @@ export default {
     coverage: {
       kicker: 'WHAT BELONGS HERE',
       title: 'Commerce, money, rewards—',
-      titleAccent: 'the full KKOO stack.',
+      titleAccent: 'the full KkooApp stack.',
       copy:
         'Orders, payouts, delivery, referrals, vouchers, points, streaks, and levels. If it touches the product, it belongs on this board.',
     },
@@ -1693,7 +1693,7 @@ export default {
       commerce: {
         tag: 'Commerce',
         title: 'Shop, eat, sell',
-        copy: 'Discovery, checkout, orders, menus, storefronts, and fulfilment across the commerce side of KKOO.',
+        copy: 'Discovery, checkout, orders, menus, storefronts, and fulfilment across the commerce side of KkooApp.',
       },
       money: {
         tag: 'Money',
@@ -1703,7 +1703,7 @@ export default {
       rewards: {
         tag: 'Rewards',
         title: 'Earn and share',
-        copy: 'Referrals, vouchers, gifts, and loyalty redemption—how people save and earn on KKOO.',
+        copy: 'Referrals, vouchers, gifts, and loyalty redemption—how people save and earn on KkooApp.',
       },
       gamification: {
         tag: 'Levels',
@@ -1728,7 +1728,7 @@ export default {
     ask: {
       kicker: 'ASK',
       title: 'Get a straight answer',
-      titleAccent: ' from KKOO and the community.',
+      titleAccent: ' from KkooApp and the community.',
     },
     feature: {
       kicker: 'SUGGEST',
@@ -1769,7 +1769,7 @@ export default {
       features: 'No feature requests yet. Add the first idea.',
     },
     replies: {
-      teamBadge: 'KKOO team',
+      teamBadge: 'KkooApp team',
       supportersLabel: 'supporters',
     },
     messages: {
@@ -1814,11 +1814,11 @@ export default {
       driverApp: 'Driver app',
     },
     hero: {
-      eyebrow: "KKOO Driver",
+      eyebrow: "KkooApp Driver",
       title1: 'Earn on every run.',
       title2: 'Keep your week in your control.',
       lead:
-        "KKOO Driver is for couriers who want clearer earnings, flexible movement, and fewer surprises. Deliver food, groceries, and local orders from one rider flow built for the pace of real city work.",
+        "KkooApp Driver is for couriers who want clearer earnings, flexible movement, and fewer surprises. Deliver food, groceries, and local orders from one rider flow built for the pace of real city work.",
       ctaWeb: 'Request a ride/delivery on web',
       ctaRegister: 'Start earning today',
       imageAlt: 'Courier app placeholder visual',
@@ -1841,7 +1841,7 @@ export default {
         kicker: 'Why riders join',
         title: 'Earn on your schedule.',
         copy:
-          'KKOO Driver respects your time, shows how you earn, and keeps active jobs in one app — food, groceries, and local deliveries.',
+          'KkooApp Driver respects your time, shows how you earn, and keeps active jobs in one app — food, groceries, and local deliveries.',
       },
       earningsBoosters: {
         kicker: 'What improves a strong week',
@@ -1865,12 +1865,12 @@ export default {
         title: 'Questions riders ask first.',
       },
       cta: {
-        kicker: "Ready to move with KKOO?",
+        kicker: "Ready to move with KkooApp?",
         title: 'Join the rider network.',
         copy:
           'See how jobs, earnings, and support work before you sign up. Clear expectations — and a team that listens to people on the road.',
-        joinAria: 'Join the KKOO rider network',
-        join: 'Ride with KKOO',
+        joinAria: 'Join the KkooApp rider network',
+        join: 'Ride with KkooApp',
         talkAria: 'Talk to the team',
         talk: 'Talk to team',
       },
@@ -1951,7 +1951,7 @@ export default {
       4: {
         q: 'How do I get started?',
         a:
-          'Download KKOO Driver, verify your account, and go online when you are ready. Clear steps before your first job.',
+          'Download KkooApp Driver, verify your account, and go online when you are ready. Clear steps before your first job.',
       },
     },
   },
@@ -1959,14 +1959,14 @@ export default {
     heroTitle: 'Commerce with clear protection.',
     heroTitleAccent: 'One app. Everything protected.',
     heroDesc:
-      "Order lunch, restock groceries, book a ride — all from one app. Your money stays in escrow until delivery is confirmed. GPS tracking, photo proof at your door, and rewards on every order. Pay with M-Pesa, Airtel Money, or Tigo Pesa.",
+      "Order lunch, restock groceries, book a ride — all from one app. Your money stays in escrow until delivery is confirmed. GPS tracking, photo proof at your door, and rewards on every order. Pay with M-Pesa, Airtel Money, or Mixx by Yas.",
     cta: 'Download KkooApp — free to start',
   },
   business: {
     heroTitle: 'A storefront your customers can trust.',
     heroTitleAccent: 'More orders. Clear payouts. One workspace.',
     heroDesc:
-      "A storefront that's always open. KKOO riders when you're ready. Payouts within 48 hours after delivery. Analytics, CRM, invoicing, and debt tracking — professional tools without enterprise complexity.",
+      "A storefront that's always open. KkooApp riders when you're ready. Payouts within 48 hours after delivery. Analytics, CRM, invoicing, and debt tracking — professional tools without enterprise complexity.",
     cta: 'Start selling now',
   },
   hotels: {
@@ -1978,11 +1978,11 @@ export default {
       ride: 'Ride',
     },
     hero: {
-      eyebrow: 'KKOO Hotels',
+      eyebrow: 'KkooApp Hotels',
       title1: 'Stay listings',
       title2: 'with a real frontend.',
       lead:
-        'Hotels and stays can now be surfaced on the website with public-facing pages. Showcase rooms, services, contact details, and direct customers into the live KKOO storefront flow. Each property can keep a separate branded microsite while still being discoverable inside the broader stay and commerce frontend.',
+        'Hotels and stays can now be surfaced on the website with public-facing pages. Showcase rooms, services, contact details, and direct customers into the live KkooApp storefront flow. Each property can keep a separate branded microsite while still being discoverable inside the broader stay and commerce frontend.',
       ctaBookWeb: 'Book on web',
       ctaCheckout: 'Go to checkout',
       imageAlt: 'Hotel frontend placeholder',
@@ -1995,13 +1995,13 @@ export default {
         kicker: 'Hotels frontend',
         title: 'A buyer-facing layer for stays and hospitality.',
         copy:
-          'Hotels now have public-facing website pages too. Instead of hiding behind backoffice tools, hospitality businesses can be discovered on the frontend and opened into their live storefront. The goal is a more modern seller presence: one hotel, one microsite, plus wider discovery inside KKOO.',
+          'Hotels now have public-facing website pages too. Instead of hiding behind backoffice tools, hospitality businesses can be discovered on the frontend and opened into their live storefront. The goal is a more modern seller presence: one hotel, one microsite, plus wider discovery inside KkooApp.',
       },
       surfaces: {
         kicker: 'How properties show up',
-        title: 'A hotel can sell through its own page and the wider KKOO network.',
+        title: 'A hotel can sell through its own page and the wider KkooApp network.',
         copy:
-          'Hospitality sellers should not be trapped in a generic listing. KKOO can give them a Shopify-like microsite feel, a discovery lane inside stay and commerce browsing, and one connected booking flow.',
+          'Hospitality sellers should not be trapped in a generic listing. KkooApp can give them a Shopify-like microsite feel, a discovery lane inside stay and commerce browsing, and one connected booking flow.',
       },
       walkthrough: {
         kicker: 'Booking walkthrough',
@@ -2031,7 +2031,7 @@ export default {
         tag: 'Discovery',
         title: 'Stay offers can surface in the wider frontend',
         copy:
-          'Hotels can still be featured inside the broader KKOO discovery layer so customers can browse stays the way they browse other categories.',
+          'Hotels can still be featured inside the broader KkooApp discovery layer so customers can browse stays the way they browse other categories.',
       },
       3: {
         tag: 'Conversion',
@@ -2061,18 +2061,18 @@ export default {
   legal: {
     lastUpdated: 'Last updated',
     termsTitle: 'Terms of Use',
-    termsIntro: 'Welcome to KKOO. By using our apps and services (KKOO Marketplace, Eats, Rides & Delivery), you agree to these terms. Please read them carefully.',
+    termsIntro: 'Welcome to KkooApp. By using our apps and services (KkooApp Marketplace, Eats, Rides & Delivery), you agree to these terms. Please read them carefully.',
     termsAcceptance: 'Acceptance of terms',
-    termsAcceptanceBody: 'By accessing or using KKOO services, you agree to be bound by these Terms of Use and our Privacy Policy. If you do not agree, do not use our services. You may browse the public catalogue without an account. Buyer sign-in uses a phone number and a one-time code, not a password. Through the end of 6 November 2026 (East Africa Time), purchases on the live service may be simulated and are not live charges; the WhatsApp receipt is labeled TEST receipt.',
+    termsAcceptanceBody: 'By accessing or using KkooApp services, you agree to be bound by these Terms of Use and our Privacy Policy. If you do not agree, do not use our services. You may browse the public catalogue without an account. Buyer sign-in uses a phone number and a one-time code, not a password. Through the end of 6 November 2026 (East Africa Time), purchases on the live service may be simulated and are not live charges; the WhatsApp receipt is labeled TEST receipt.',
     termsServices: 'Our services',
-    termsServicesBody: 'KKOO provides a trust-driven commerce and delivery platform: marketplace, food and grocery ordering, rides, and delivery. Services may vary by region and app. We reserve the right to modify or discontinue features with reasonable notice.',
+    termsServicesBody: 'KkooApp provides a trust-driven commerce and delivery platform: marketplace, food and grocery ordering, rides, and delivery. Services may vary by region and app. We reserve the right to modify or discontinue features with reasonable notice.',
     termsConduct: 'Your conduct',
     termsConductBody: 'You must use our services lawfully and in good faith. You may not misuse the platform, harm other users, or violate applicable laws. We may suspend or terminate accounts that breach these terms.',
     termsContact: 'Contact',
     termsContactBody: 'For questions about these terms, contact us through the support options in the app or via the contact details on our website. For any information, contact us at info@kkooapp.co.tz.',
     contactEmail: 'info@kkooapp.co.tz',
     privacyTitle: 'Privacy Policy',
-    privacyIntro: 'KKOO respects your privacy. This policy describes how we collect, use, and protect your information when you use our apps and services.',
+    privacyIntro: 'KkooApp respects your privacy. This policy describes how we collect, use, and protect your information when you use our apps and services.',
     privacyCollect: 'Information we collect',
     privacyCollectBody: 'We collect information you provide (e.g. account details, orders, payment information) and data generated by your use of our services (e.g. location for delivery and rides, device information). We use this to provide and improve our services, process payments, and comply with legal obligations.',
     privacyUse: 'How we use your information',
@@ -2085,10 +2085,10 @@ export default {
       'When you choose to sign in with Google, we may access basic Google account profile information such as your name, email address, and profile photo. The specific data we access depends on the OAuth scopes you consent to on the Google consent screen.',
     googleUserDataUsage: 'How we use it',
     googleUserDataUsageBody:
-      'We use Google user data only to authenticate you, create or link your KKOO account, and display your account identity in the app. We do not use Google user data for advertising profiling, and we do not sell Google user data.',
+      'We use Google user data only to authenticate you, create or link your KkooApp account, and display your account identity in the app. We do not use Google user data for advertising profiling, and we do not sell Google user data.',
     googleUserDataStorage: 'Storage and retention',
     googleUserDataStorageBody:
-      'We store only the minimum account information needed to operate your KKOO account (for example, your email address if provided) and retain it for as long as your account remains active or as required by law. You can request deletion by contacting us at info@kkooapp.co.tz.',
+      'We store only the minimum account information needed to operate your KkooApp account (for example, your email address if provided) and retain it for as long as your account remains active or as required by law. You can request deletion by contacting us at info@kkooapp.co.tz.',
     googleUserDataSharing: 'Sharing',
     googleUserDataSharingBody:
       'We do not share Google user data with third parties except with service providers strictly necessary to operate our services (e.g., hosting and database providers) under confidentiality and security obligations, or when required by law.',
@@ -2099,7 +2099,7 @@ export default {
     privacyContactBody: 'For privacy-related questions or requests (e.g. access or deletion of your data), contact us through the app or the contact details on our website. For any information, contact us at info@kkooapp.co.tz.',
 
     cookiesTitle: 'Cookie Policy',
-    cookiesIntro: 'This Cookie Policy explains how KKOO uses cookies and similar technologies on our websites and web experiences.',
+    cookiesIntro: 'This Cookie Policy explains how KkooApp uses cookies and similar technologies on our websites and web experiences.',
     cookiesWhat: 'What are cookies?',
     cookiesWhatBody: 'Cookies are small text files stored on your device. They help websites remember your preferences and understand how pages are used.',
     cookiesManage: 'Managing cookies',
@@ -2117,9 +2117,9 @@ export default {
     refundsContactBody: 'If you need help with a dispute or refund, contact support through the app or email info@kkooapp.co.tz.',
 
     acceptableUseTitle: 'Acceptable Use Policy',
-    acceptableUseIntro: 'To keep KKOO safe for everyone, you must use the platform lawfully and respectfully.',
+    acceptableUseIntro: 'To keep KkooApp safe for everyone, you must use the platform lawfully and respectfully.',
     acceptableUseRules: 'Rules',
-    acceptableUseRulesBody: 'Do not use KKOO for fraud, harassment, illegal goods/services, spam, or any activity that harms users, sellers, riders, or the platform.',
+    acceptableUseRulesBody: 'Do not use KkooApp for fraud, harassment, illegal goods/services, spam, or any activity that harms users, sellers, riders, or the platform.',
     acceptableUseEnforcement: 'Enforcement',
     acceptableUseEnforcementBody: 'We may suspend or terminate accounts, remove listings, or restrict features when we detect violations or risks to users and the platform.',
     acceptableUseContact: 'Contact',
@@ -2127,9 +2127,9 @@ export default {
   },
   appHomepage: {
     footerLink: 'App & data (public)',
-    pageTitle: 'KKOO — App & data information',
+    pageTitle: 'KkooApp — App & data information',
     lead:
-      'Shop, order, track delivery, and pay with escrow on the Kkoo buyers app. Sellers and staff run listings, orders, and payouts on KKOO for teams. This page also explains who KKOO is, what the apps do, and why we request data—no sign-in required.',
+      'Shop, order, track delivery, and pay with escrow on the Kkoo buyers app. Sellers and staff run listings, orders, and payouts on KkooApp for teams. This page also explains who KkooApp is, what the apps do, and why we request data—no sign-in required.',
     functionTitle: 'What our apps do',
     functionIntro: 'Features may vary by region and app. This summary is for transparency and app store listings.',
     functionMarketplace:
@@ -2139,7 +2139,7 @@ export default {
     functionRides:
       'Rides & delivery — request rides or deliveries; we use location and order details to match you with partners and complete the service.',
     functionBusiness:
-      'Business & merchant tools — sellers manage listings, orders, and operations (including CRM, invoices, stock) on KKOO for teams.',
+      'Business & merchant tools — sellers manage listings, orders, and operations (including CRM, invoices, stock) on KkooApp for teams.',
     functionAccount: 'Account & support — sign-in, profile, help, and order history as described in each app.',
     dataTitle: 'Why we request user data',
     dataIntro:

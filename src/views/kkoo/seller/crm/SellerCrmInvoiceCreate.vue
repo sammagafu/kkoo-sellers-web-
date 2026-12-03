@@ -78,7 +78,7 @@ const productOptions = ref<{ id: number; name: string }[]>([])
 const paymentMethodOptions = [
   { value: 'cash', text: 'Cash' },
   { value: 'mpesa', text: 'M-Pesa' },
-  { value: 'tigo', text: 'Tigo Pesa' },
+  { value: 'tigo', text: 'Mixx by Yas' },
   { value: 'airtel', text: 'Airtel Money' },
   { value: 'bank', text: 'Bank' },
   { value: 'credit', text: 'Credit' },

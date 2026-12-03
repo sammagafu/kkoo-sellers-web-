@@ -18,8 +18,7 @@
   <circle cx="858" cy="694" r="40" fill="#181024"/>
   <circle cx="960" cy="694" r="40" fill="#181024"/>
   <path d="M820 620L792 662H1014L988 620H820Z" fill="#F7A829"/>
-  <text x="136" y="108" fill="#FFFFFF" fill-opacity="0.78" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">PLACEHOLDER</text>
-  <defs>
+<defs>
     <linearGradient id="bg" x1="54" y1="54" x2="1146" y2="846" gradientUnits="userSpaceOnUse">
       <stop stop-color="#371657"/>
       <stop offset="0.52" stop-color="#5C308F"/>

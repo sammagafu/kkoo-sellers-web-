@@ -4,7 +4,7 @@
       <div class="footer__inner">
         <div class="footer__brand-block">
           <p class="footer__copyright mb-0">
-            <span>{{ new Date().getFullYear() }} © KKOO Admin</span>
+            <span>{{ new Date().getFullYear() }} © KkooApp Admin</span>
             <span class="footer__version" :title="`Build ${buildLabel}`">v{{ displayVersion }}</span>
           </p>
           <p class="footer__meta mb-0">
@@ -23,7 +23,7 @@
         </div>
 
         <div class="footer__links-block">
-          <nav class="footer__app-links" aria-label="KKOO apps">
+          <nav class="footer__app-links" aria-label="KkooApp apps">
             <a
               v-for="item in kkooWebFooterLinks"
               :key="item.key"
@@ -31,11 +31,13 @@
               class="footer-app-link"
             >{{ item.label }}</a>
             <a
+              v-if="appLinks.marketplace.appStore"
               :href="appLinks.marketplace.appStore"
               target="_blank"
               rel="noopener noreferrer"
               class="footer-app-link"
             >App Store</a>
+            <span v-else class="footer-app-link text-muted">iOS · Coming soon</span>
             <a
               :href="appLinks.marketplace.googlePlay"
               target="_blank"

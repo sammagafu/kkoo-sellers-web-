@@ -103,7 +103,7 @@ const pdfLoading = ref(false)
 const paymentMethodOptions = [
   { value: 'cash', text: 'Cash' },
   { value: 'mpesa', text: 'M-Pesa' },
-  { value: 'tigopesa', text: 'Tigo Pesa' },
+  { value: 'tigopesa', text: 'Mixx by Yas' },
   { value: 'airtel', text: 'Airtel Money' },
   { value: 'bank', text: 'Bank' },
   { value: 'credit', text: 'Credit' },

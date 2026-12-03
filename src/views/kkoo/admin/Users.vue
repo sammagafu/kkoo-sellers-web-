@@ -219,7 +219,7 @@ function userDisplayName(u: UserRow): string {
   return parts.length ? parts.join(' ') : '—'
 }
 
-/** Display order: Seller, Staff, Superuser, Rider, Buyer. */
+/** Display order: Full admin, Admin, Seller, Creator, Rider, Buyer. */
 function rolesDisplay(u: UserRow): string {
   const seen = new Set<string>()
   const parts: string[] = []
@@ -228,9 +228,12 @@ function rolesDisplay(u: UserRow): string {
     seen.add(label)
     parts.push(label)
   }
-  if (u.is_seller) add('Seller')
-  if (u.is_staff) add('Admin')
+  const raw = u as unknown as Record<string, unknown>
   if (u.is_superuser) add('Full admin')
+  if (u.is_staff) add('Admin')
+  if (u.is_seller) add('Seller')
+  if (raw.is_content_creator === true) add('Creator')
+  if (raw.rider_profile != null) add('Rider')
   const roles = u.roles
   if (Array.isArray(roles) && roles.length) {
     for (const r of roles) {
@@ -238,13 +241,14 @@ function rolesDisplay(u: UserRow): string {
       if (s === 'seller') add('Seller')
       else if (s === 'staff') add('Admin')
       else if (s === 'admin' || s === 'superuser' || s === 'all') add('Full admin')
+      else if (s === 'content_creator' || s === 'creator' || s === 'influencer') add('Creator')
       else if (s === 'buyer') add('Buyer')
-      else if (s === 'rider') add('Rider')
+      else if (s === 'rider' || s === 'driver') add('Rider')
       else if (r) add(String(r))
     }
   }
-  if (parts.length === 0) return '—'
-  const order = ['Seller', 'Admin', 'Full admin', 'Rider', 'Buyer']
+  if (parts.length === 0) return 'Buyer'
+  const order = ['Full admin', 'Admin', 'Seller', 'Creator', 'Rider', 'Buyer']
   const ordered = order.filter((l) => parts.includes(l))
   const rest = parts.filter((p) => !order.includes(p))
   return [...ordered, ...rest].join(', ')

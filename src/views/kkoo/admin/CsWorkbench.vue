@@ -1,5 +1,64 @@
 <template>
   <VerticalLayout>
+    <!-- Customer Care Live Workload Dashboard -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div>
+        <h4 class="mb-0 fw-bold">Customer Care Dashboard</h4>
+        <p class="text-muted small mb-0">Live queue of customer cases, order lookups, disputes, returns, and support chats.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <router-link :to="{ name: 'admin.cs.inbox' }" class="btn btn-sm btn-outline-primary">
+          Support Inbox <span v-if="csSummary" class="badge text-bg-primary ms-1">{{ csSummary.active_chats }}</span>
+        </router-link>
+        <router-link :to="{ name: 'admin.orders' }" class="btn btn-sm btn-outline-secondary">Orders</router-link>
+        <router-link :to="{ name: 'admin.returns' }" class="btn btn-sm btn-outline-secondary">
+          Returns <span v-if="csSummary?.pending_returns" class="badge text-bg-warning ms-1">{{ csSummary.pending_returns }}</span>
+        </router-link>
+        <router-link :to="{ name: 'admin.disputes' }" class="btn btn-sm btn-outline-secondary">
+          Disputes <span v-if="csSummary?.open_disputes" class="badge text-bg-danger ms-1">{{ csSummary.open_disputes }}</span>
+        </router-link>
+      </div>
+    </div>
+
+    <b-row v-if="csSummary" class="g-2 mb-4">
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="statusFilter = 'open'; mineOnly = false; loadCases()">
+          <div class="small text-muted">Open Cases</div>
+          <div class="fs-4 fw-bold text-warning">{{ csSummary.open_cases }}</div>
+        </b-card>
+      </b-col>
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="priorityFilter = 'urgent'; statusFilter = 'all'; loadCases()">
+          <div class="small text-muted">Urgent</div>
+          <div class="fs-4 fw-bold text-danger">{{ csSummary.urgent_cases }}</div>
+        </b-card>
+      </b-col>
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2">
+          <div class="small text-muted">Unassigned</div>
+          <div class="fs-4 fw-bold text-dark">{{ csSummary.unassigned_cases }}</div>
+        </b-card>
+      </b-col>
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="mineOnly = true; statusFilter = 'all'; loadCases()">
+          <div class="small text-muted">My Active</div>
+          <div class="fs-4 fw-bold text-primary">{{ csSummary.my_cases }}</div>
+        </b-card>
+      </b-col>
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2">
+          <div class="small text-muted">Open Disputes</div>
+          <div class="fs-4 fw-bold text-danger">{{ csSummary.open_disputes }}</div>
+        </b-card>
+      </b-col>
+      <b-col cols="6" md="4" lg="2">
+        <b-card class="h-100 border-0 shadow-sm text-center py-2">
+          <div class="small text-muted">Resolved Today</div>
+          <div class="fs-4 fw-bold text-success">{{ csSummary.resolved_today }}</div>
+        </b-card>
+      </b-col>
+    </b-row>
+
     <b-row>
       <b-col cols="12" lg="5" class="mb-3">
         <b-card title="Customer lookup">
@@ -161,7 +220,7 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
               <span class="fw-semibold">Cases</span>
               <div class="d-flex flex-wrap gap-2">
-                <router-link :to="{ name: 'admin.cs.team' }" class="btn btn-sm btn-outline-secondary">
+                <router-link v-if="auth.isAdminOrStaff" :to="{ name: 'admin.cs.team' }" class="btn btn-sm btn-outline-secondary">
                   CS team
                 </router-link>
                 <b-button size="sm" variant="outline-secondary" :pressed="mineOnly" @click="mineOnly = !mineOnly; loadCases()">
@@ -202,22 +261,31 @@
               <span v-else class="text-muted">—</span>
             </template>
             <template #cell(actions)="row">
-              <b-button
-                v-if="row.item.status !== 'resolved' && row.item.status !== 'closed'"
-                size="sm"
-                variant="outline-info"
-                class="me-1"
-                @click="assignMe(row.item)"
-              >
-                Assign me
-              </b-button>
-              <b-button
-                size="sm"
-                variant="outline-primary"
-                :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }"
-              >
-                Open
-              </b-button>
+              <div class="d-inline-flex flex-wrap gap-1">
+                <b-button
+                  v-if="row.item.status === 'open'"
+                  size="sm"
+                  variant="outline-info"
+                  @click="assignMe(row.item)"
+                >
+                  Take
+                </b-button>
+                <b-button
+                  v-if="row.item.status !== 'resolved' && row.item.status !== 'closed'"
+                  size="sm"
+                  variant="outline-success"
+                  @click="quickResolveCase(row.item)"
+                >
+                  Resolve
+                </b-button>
+                <b-button
+                  size="sm"
+                  variant="outline-primary"
+                  :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }"
+                >
+                  Open
+                </b-button>
+              </div>
             </template>
           </b-table>
           <p v-else-if="casesLoading" class="text-muted">Loading…</p>
@@ -234,10 +302,31 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { supportCsApi, type CsLookupResult, type SupportCase } from '@/api/supportCs'
+import { supportCsApi, type CsLookupResult, type CsSummary, type SupportCase } from '@/api/supportCs'
+import { useAuthStore } from '@/stores/auth'
 import { formatApiError } from '@/utils/formatApiError'
 
 const router = useRouter()
+const auth = useAuthStore()
+const csSummary = ref<CsSummary | null>(null)
+
+async function loadSummary() {
+  try {
+    const { data } = await supportCsApi.summary()
+    csSummary.value = data ?? null
+  } catch {
+    csSummary.value = null
+  }
+}
+
+async function quickResolveCase(c: SupportCase) {
+  try {
+    await supportCsApi.patchCase(c.id, { status: 'resolved' })
+    await Promise.all([loadCases(), loadSummary()])
+  } catch (e: unknown) {
+    casesError.value = formatApiError(e, 'Could not resolve case')
+  }
+}
 
 const lookupQ = ref('')
 const looking = ref(false)
@@ -437,5 +526,6 @@ async function assignMe(row: SupportCase) {
 
 onMounted(() => {
   void loadCases()
+  void loadSummary()
 })
 </script>

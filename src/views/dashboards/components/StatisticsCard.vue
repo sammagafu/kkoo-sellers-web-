@@ -54,8 +54,11 @@ const { displayValue } = useCountUp(target, { duration: 1200, from: 0 });
 
 const displayString = computed(() => {
   const n = displayValue.value;
-  const fix = decimals.value > 0 ? n.toFixed(decimals.value) : Math.round(n).toString();
-  return (props.item.prefix ?? "") + fix + (props.item.suffix ?? "");
+  const formatted =
+    decimals.value > 0
+      ? n.toLocaleString('en-US', { minimumFractionDigits: decimals.value, maximumFractionDigits: decimals.value })
+      : Math.round(n).toLocaleString('en-US');
+  return (props.item.prefix ?? "") + formatted + (props.item.suffix ?? "");
 });
 
 // Cycle through colors based on item index or use provided variant

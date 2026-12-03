@@ -165,6 +165,7 @@ const adminMenu: MenuItemType[] = [
           { key: 'admin-crm-businesses', label: 'Businesses', route: { name: 'admin.crm.businesses' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-customers', label: 'Customers', route: { name: 'admin.crm.customers' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-invoices', label: 'Invoices', route: { name: 'admin.crm.invoices' }, parentKey: 'admin-hub-crm-ops' },
+          { key: 'admin-crm-debts', label: 'Debts (Deni)', route: { name: 'admin.crm.debts' }, parentKey: 'admin-hub-crm-ops' },
           { key: 'admin-crm-recurring', label: 'Repeat billing', route: { name: 'admin.crm.recurring' }, parentKey: 'admin-hub-crm-ops' },
         ],
       },

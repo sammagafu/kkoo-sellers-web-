@@ -43,19 +43,23 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
   if (auth.isAuthenticated) {
     const isBuyerWorkspace =
       auth.activeAccountRole === BUYER_ACCOUNT_ROLE ||
-      (!auth.isAdminOrStaff && !auth.isSeller && !auth.hasRole(ROLES.CRM_MEMBER));
+      (!auth.isAdminOrStaff && !auth.hasCsAccess && !auth.isSeller && !auth.hasRole(ROLES.CRM_MEMBER));
     const hitsAdminHome =
       routeTo.path === '/' ||
       routeTo.name === 'dashboards.index' ||
       routeTo.path === '/dashboard';
+    if (auth.isCsOnly && hitsAdminHome) {
+      return next({ name: 'admin.cs.workbench' });
+    }
     if (isBuyerWorkspace && hitsAdminHome) {
       window.location.href = buyerWebPath('/marketplace');
       return;
     }
-    // Pure sellers (no staff/superuser): send to biz seller portal — admin is platform ops only.
+    // Pure sellers (no staff/superuser/CS): send to biz seller portal — admin is platform ops only.
     const isSellerOnly =
       auth.isSeller &&
       !auth.isAdminOrStaff &&
+      !auth.hasCsAccess &&
       !auth.hasRole(ROLES.ADMIN) &&
       !auth.hasRole(ROLES.STAFF);
     if (isSellerOnly && (hitsAdminHome || routeTo.path.startsWith('/admin'))) {
@@ -85,7 +89,15 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
     ) {
       auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF)
     }
-    const isCsRoute = path === '/admin/cs' || path.startsWith('/admin/cs/');
+    const isCsRoute =
+      path === '/admin/cs' ||
+      path.startsWith('/admin/cs/') ||
+      path === '/admin/orders' ||
+      path.startsWith('/admin/orders/') ||
+      path === '/admin/returns' ||
+      path.startsWith('/admin/returns/') ||
+      path === '/admin/disputes' ||
+      path.startsWith('/admin/disputes/');
     if (auth.isCsOnly && (path === '/dashboard' || path === '/' || path.startsWith('/preview/'))) {
       return next({ name: 'admin.cs.workbench' });
     }

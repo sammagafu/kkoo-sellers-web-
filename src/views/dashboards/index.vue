@@ -212,7 +212,15 @@ function overviewCard(
   data: Record<string, unknown>,
   config: { key: string; nested?: string; title: string; icon: string; prefix?: string; suffix?: string; growthKey?: string; to?: { name: string } },
 ): StatisticCardType {
-  const num = config.nested ? (pickNested(data, config.nested) ?? pickNumber(data, config.key)) : pickNumber(data, config.key)
+  let num = config.nested ? (pickNested(data, config.nested) ?? pickNumber(data, config.key)) : pickNumber(data, config.key)
+  if (config.key === 'average_order_value' && num === 0) {
+    num = pickNumber(data, 'avg_order_value')
+    if (num === 0) {
+      const rev = pickNumber(data, 'total_revenue')
+      const ord = pickNumber(data, 'total_orders', 'orders_count')
+      if (rev > 0 && ord > 0) num = Math.round(rev / ord)
+    }
+  }
   const growth = config.growthKey != null ? pickNested(data, config.growthKey) : undefined
   return {
     title: config.title,

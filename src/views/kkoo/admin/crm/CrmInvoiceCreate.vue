@@ -268,7 +268,7 @@ const paymentMethodOptions = [
   { value: 'credit', text: 'Pay later (credit)' },
   { value: 'cash', text: 'Cash' },
   { value: 'mpesa', text: 'M-Pesa' },
-  { value: 'tigo', text: 'Tigo Pesa' },
+  { value: 'tigo', text: 'Mixx by Yas' },
   { value: 'airtel', text: 'Airtel Money' },
   { value: 'bank', text: 'Bank' },
 ]

@@ -173,19 +173,23 @@ const router = useRouter()
 
 const { user, activeAccountRole, availableAccountRoles } = storeToRefs(auth)
 
-const roleMeta: Record<AccountRole, { label: string; icon: string }> = {
+const roleMeta: Record<string, { label: string; icon: string }> = {
   [BUYER_ACCOUNT_ROLE]: { label: 'Buyer', icon: 'solar:cart-large-2-bold' },
   [ROLES.SELLER]: { label: 'Seller', icon: 'solar:shop-2-bold' },
+  [ROLES.CONTENT_CREATOR]: { label: 'Creator', icon: 'solar:stars-minimalistic-bold' },
   [ROLES.ADMIN]: { label: 'Admin', icon: 'solar:shield-user-bold' },
   [ROLES.STAFF]: { label: 'Staff', icon: 'solar:users-group-rounded-bold' },
+  [ROLES.CS]: { label: 'Customer Care', icon: 'solar:headphones-round-sound-bold' },
   [ROLES.CRM_MEMBER]: { label: 'Business team', icon: 'solar:buildings-3-bold' },
 }
 
-const roleDefaultRoutes: Record<AccountRole, { name?: string; href?: string }> = {
+const roleDefaultRoutes: Record<string, { name?: string; href?: string }> = {
   [BUYER_ACCOUNT_ROLE]: { href: buyerWebPath('/account') },
   [ROLES.SELLER]: { href: bizSellerAccountUrl },
+  [ROLES.CONTENT_CREATOR]: { href: bizWebPath('/creator') },
   [ROLES.ADMIN]: { name: 'dashboards.index' },
   [ROLES.STAFF]: { name: 'dashboards.index' },
+  [ROLES.CS]: { name: 'admin.cs.workbench' },
   [ROLES.CRM_MEMBER]: { href: bizWebPath('/seller/crm') },
 }
 
@@ -224,8 +228,8 @@ const restrictedMessage = computed(() => {
 const roleSwitchOptions = computed(() =>
   availableAccountRoles.value.map((role) => ({
     role,
-    label: roleMeta[role].label,
-    icon: roleMeta[role].icon,
+    label: roleMeta[role]?.label ?? String(role),
+    icon: roleMeta[role]?.icon ?? 'solar:user-circle-bold',
   }))
 )
 

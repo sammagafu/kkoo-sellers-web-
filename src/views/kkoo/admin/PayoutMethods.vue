@@ -51,7 +51,7 @@
       </b-table>
       <p v-else class="text-muted small">No mobile money providers. Add one below.</p>
       <div class="d-flex flex-wrap align-items-end gap-2 mb-4">
-        <b-form-input v-model="newMM.name" placeholder="Provider name (e.g. M-Pesa, Tigo Pesa)" class="w-auto" style="min-width: 160px;" />
+        <b-form-input v-model="newMM.name" placeholder="Provider name (e.g. M-Pesa, Mixx by Yas)" class="w-auto" style="min-width: 160px;" />
         <b-form-input v-model="newMM.code" placeholder="Code (optional)" class="w-auto" style="max-width: 100px;" />
         <b-button variant="outline-primary" size="sm" :disabled="!newMM.name.trim()" @click="addMobileMoney">Add provider</b-button>
       </div>

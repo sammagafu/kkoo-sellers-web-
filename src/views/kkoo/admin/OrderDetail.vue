@@ -15,13 +15,44 @@
         <b-button v-if="orderHasDispute" variant="warning" size="sm" @click="showDisputeModal = true">Resolve dispute</b-button>
       </div>
       <b-card :title="`Order #${order.order_number ?? order.id}`" class="mb-0">
+        <!-- 1-tap visual progress tracker -->
+        <div v-if="order.status !== 'cancelled' && order.status !== 'refunded'" class="d-flex flex-wrap gap-2 mb-3">
+          <b-button
+            v-for="(st, idx) in adminStages"
+            :key="st.value"
+            size="sm"
+            :variant="idx < currentAdminStageIdx ? 'success' : idx === currentAdminStageIdx ? 'primary' : 'outline-secondary'"
+            :disabled="idx <= currentAdminStageIdx"
+            @click="quickSetStatus(st.value)"
+          >
+            {{ idx < currentAdminStageIdx ? '✓ ' : `${idx + 1}. ` }}{{ st.label }}
+          </b-button>
+        </div>
+
         <b-list-group class="mb-3">
-          <b-list-group-item><strong>Status</strong> {{ order.status ?? '—' }}</b-list-group-item>
+          <b-list-group-item><strong>Status</strong> <b-badge variant="primary" class="text-capitalize">{{ order.status ?? '—' }}</b-badge></b-list-group-item>
+          <b-list-group-item v-if="order.buyer_name || order.buyer_phone">
+            <strong>Customer</strong> {{ order.buyer_name || 'Buyer' }} <span v-if="order.buyer_phone" class="text-muted">({{ order.buyer_phone }})</span>
+          </b-list-group-item>
           <b-list-group-item><strong>Total</strong> {{ formatMoney(order.final_total ?? order.total_amount ?? order.total) }}</b-list-group-item>
+          <b-list-group-item v-if="order.payment_status"><strong>Payment</strong> {{ order.payment_method || '—' }} · {{ order.payment_status }}</b-list-group-item>
           <b-list-group-item><strong>Created</strong> {{ formatDate(order.created_at) }}</b-list-group-item>
           <b-list-group-item v-if="order.delivery_type"><strong>Delivery type</strong> {{ order.delivery_type }}</b-list-group-item>
           <b-list-group-item v-if="order.delivery_fee != null"><strong>Delivery fee</strong> {{ formatMoney(order.delivery_fee) }}</b-list-group-item>
         </b-list-group>
+
+        <template v-if="Array.isArray(order.sub_orders) && order.sub_orders.length">
+          <b-card-title tag="h6" class="mt-3 mb-2">Seller Sub-Orders</b-card-title>
+          <div class="d-flex flex-column gap-2 mb-3">
+            <div v-for="so in (order.sub_orders as Record<string, unknown>[])" :key="String(so.id)" class="border rounded p-2 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">{{ so.business_name || `Seller #${so.seller_id}` }}</div>
+                <div class="small text-muted">{{ so.channel || 'marketplace' }} · {{ so.fulfillment_type || 'delivery' }} · {{ formatMoney(so.amount ?? so.subtotal) }}</div>
+              </div>
+              <b-badge variant="info" class="text-capitalize">{{ so.status }}</b-badge>
+            </div>
+          </div>
+        </template>
         <b-card-title tag="h6" class="mt-3 mb-2">Items</b-card-title>
         <b-table
           v-if="orderItems.length"
@@ -183,11 +214,34 @@ const orderHasDispute = computed(() => {
   return o?.has_dispute === true || o?.dispute_status != null
 })
 
+const adminStages = [
+  { value: 'pending', label: 'Pending' },
+  { value: 'confirmed', label: 'Confirmed' },
+  { value: 'processing', label: 'Processing' },
+  { value: 'shipped', label: 'Shipped' },
+  { value: 'delivered', label: 'Delivered' },
+  { value: 'completed', label: 'Completed' },
+]
+
+const currentAdminStageIdx = computed(() =>
+  adminStages.findIndex((s) => s.value === String(order.value?.status ?? '').toLowerCase()),
+)
+
+async function quickSetStatus(st: string) {
+  if (!id.value) return
+  try {
+    await ordersAdminApi.updateStatus(id.value, st)
+    await load()
+  } catch (e: unknown) {
+    error.value = formatApiError(e, 'Could not update order status')
+  }
+}
+
 const itemFields = [
   { key: 'id', label: 'ID' },
+  { key: 'product_title', label: 'Item' },
   { key: 'quantity', label: 'Qty' },
   { key: 'total_price', label: 'Total' },
-  { key: 'sku', label: 'SKU' },
 ]
 
 function formatDate(v: unknown): string {
@@ -199,7 +253,7 @@ function formatDate(v: unknown): string {
 function formatMoney(v: unknown): string {
   if (v == null) return '—'
   const n = Number(v)
-  return isNaN(n) ? String(v) : n.toFixed(2)
+  return isNaN(n) ? String(v) : `TZS ${Math.round(n).toLocaleString('en-US')}`
 }
 
 async function loadInvoice() {
