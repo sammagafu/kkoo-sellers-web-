@@ -334,6 +334,110 @@
       </template>
     </b-card>
 
+    <!-- Rider Peak-Hour Boost Rules -->
+    <b-card class="mb-3" title="Rider Peak-Hour Boost Rules">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <p class="text-muted mb-0">
+          Reward riders with fixed TZS or % payout bonuses during peak hours and weekly windows (EAT).
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <b-button variant="primary" size="sm" @click="openBoostCreate">
+            Create Boost Rule
+          </b-button>
+          <b-button
+            variant="outline-secondary"
+            size="sm"
+            :disabled="boostLoading"
+            @click="loadBoostRules"
+          >
+            Refresh
+          </b-button>
+        </div>
+      </div>
+
+      <b-alert v-if="boostError" variant="danger" show dismissible @dismissed="boostError = ''">
+        {{ boostError }}
+      </b-alert>
+      <b-alert v-if="boostOk" variant="success" show dismissible @dismissed="boostOk = ''">
+        {{ boostOk }}
+      </b-alert>
+
+      <div v-if="boostLoading" class="text-muted py-3">Loading rider boost rules…</div>
+      <div v-else class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Vertical / Zone</th>
+              <th>Bonus</th>
+              <th>Weekly Schedule (EAT)</th>
+              <th>Active Window</th>
+              <th>Active</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="rule in boostRules" :key="rule.id">
+              <td>
+                <div class="fw-semibold">{{ rule.name }}</div>
+                <small class="text-muted">
+                  {{ rule.max_per_day > 0 ? `Max ${rule.max_per_day}/day per rider` : 'Unlimited/day' }}
+                </small>
+              </td>
+              <td>
+                <span class="badge text-bg-light border me-1">
+                  {{ verticalLabel(rule.service_vertical) }}
+                </span>
+                <span v-if="rule.zone" class="small text-muted">{{ rule.zone }}</span>
+                <span v-else class="small text-muted">All zones</span>
+              </td>
+              <td>
+                <div class="fw-semibold text-success">{{ formatBoostBonus(rule) }}</div>
+              </td>
+              <td>
+                <span class="small">{{ formatBoostSchedule(rule.schedule_rules) }}</span>
+              </td>
+              <td class="small text-muted">
+                <div>{{ formatShortDate(rule.start_at) }}</div>
+                <div>→ {{ formatShortDate(rule.end_at) }}</div>
+              </td>
+              <td>
+                <b-form-checkbox
+                  :model-value="rule.is_active"
+                  switch
+                  :disabled="boostBusyId === rule.id"
+                  @update:model-value="toggleBoostRuleActive(rule, Boolean($event))"
+                />
+              </td>
+              <td class="text-end text-nowrap">
+                <b-button
+                  size="sm"
+                  variant="outline-primary"
+                  class="me-1"
+                  @click="openBoostEdit(rule)"
+                >
+                  Edit
+                </b-button>
+                <b-button
+                  size="sm"
+                  variant="outline-danger"
+                  :disabled="boostBusyId === rule.id"
+                  @click="deleteBoostRule(rule)"
+                >
+                  Delete
+                </b-button>
+              </td>
+            </tr>
+            <tr v-if="!boostRules.length">
+              <td colspan="7" class="text-muted text-center py-4">
+                No rider boost rules yet. Click <strong>Create Boost Rule</strong> to schedule peak-hour bonuses.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </b-card>
+
     <!-- Achievements Table -->
     <b-card title="Achievements">
       <p class="text-muted mb-3">
@@ -430,6 +534,152 @@
         />
       </b-form-group>
     </b-modal>
+
+    <b-modal
+      v-model="boostFormOpen"
+      :title="boostEditingId ? 'Edit Rider Boost Rule' : 'Create Rider Boost Rule'"
+      size="lg"
+      :ok-title="boostSaving ? 'Saving…' : 'Save Rule'"
+      :ok-disabled="boostSaving"
+      @ok.prevent="saveBoostRule"
+    >
+      <b-alert v-if="boostModalError" variant="danger" show class="py-2 small">
+        {{ boostModalError }}
+      </b-alert>
+
+      <b-row class="g-3">
+        <b-col md="6">
+          <b-form-group label="Rule name *" class="mb-0">
+            <b-form-input
+              v-model="boostForm.name"
+              placeholder="e.g. Friday Dinner Peak Boost"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col md="3">
+          <b-form-group label="Service vertical" class="mb-0">
+            <b-form-select
+              v-model="boostForm.service_vertical"
+              :options="boostVerticalOptions"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col md="3">
+          <b-form-group label="Zone (optional)" class="mb-0">
+            <b-form-input
+              v-model="boostForm.zone"
+              placeholder="e.g. Kinondoni"
+            />
+          </b-form-group>
+        </b-col>
+
+        <b-col sm="4">
+          <b-form-group label="Fixed boost (TZS)" class="mb-0">
+            <b-form-input
+              v-model="boostForm.boost_fixed"
+              type="number"
+              min="0"
+              step="100"
+              placeholder="e.g. 1000"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col sm="4">
+          <b-form-group label="Percent boost (%)" class="mb-0">
+            <b-form-input
+              v-model="boostForm.boost_percent"
+              type="number"
+              min="0"
+              max="200"
+              step="1"
+              placeholder="e.g. 15"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col sm="4">
+          <b-form-group label="Max per day (0 = unlimited)" class="mb-0">
+            <b-form-input
+              v-model.number="boostForm.max_per_day"
+              type="number"
+              min="0"
+            />
+          </b-form-group>
+        </b-col>
+
+        <b-col sm="6">
+          <b-form-group label="Start date &amp; time *" class="mb-0">
+            <b-form-input v-model="boostForm.start_local" type="datetime-local" />
+          </b-form-group>
+        </b-col>
+        <b-col sm="6">
+          <b-form-group label="End date &amp; time *" class="mb-0">
+            <b-form-input v-model="boostForm.end_local" type="datetime-local" />
+          </b-form-group>
+        </b-col>
+
+        <b-col cols="12">
+          <div class="gamif-tier-box">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <span class="fw-semibold small">Weekly Recurring Schedule (EAT · optional)</span>
+              <b-button
+                v-if="hasBoostSchedule"
+                size="sm"
+                variant="link"
+                class="p-0 small"
+                @click="clearBoostSchedule"
+              >
+                Clear schedule
+              </b-button>
+            </div>
+            <div class="boost-pill-row mb-3">
+              <button
+                v-for="day in weekdayOptions"
+                :key="day.value"
+                type="button"
+                class="boost-pill"
+                :class="{ 'boost-pill--on': boostSchedule.recurrence_days.includes(day.value) }"
+                @click="toggleBoostScheduleDay(day.value)"
+              >
+                {{ day.label }}
+              </button>
+            </div>
+            <b-row class="g-2">
+              <b-col sm="6">
+                <b-form-group label="Start hour (0–23 EAT)" class="mb-0">
+                  <b-form-input
+                    v-model="boostSchedule.start_hour"
+                    type="number"
+                    min="0"
+                    max="23"
+                    placeholder="e.g. 18 (optional)"
+                  />
+                </b-form-group>
+              </b-col>
+              <b-col sm="6">
+                <b-form-group label="End hour (0–24 EAT)" class="mb-0">
+                  <b-form-input
+                    v-model="boostSchedule.end_hour"
+                    type="number"
+                    min="0"
+                    max="24"
+                    placeholder="e.g. 22 (optional)"
+                  />
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <small class="text-muted d-block mt-2">
+              Timezone: <code>Africa/Dar_es_Salaam</code> (EAT). Leave blank to apply continuously within the Start → End window.
+            </small>
+          </div>
+        </b-col>
+
+        <b-col cols="12">
+          <b-form-checkbox v-model="boostForm.is_active" switch>
+            <strong>Rule is active</strong>
+          </b-form-checkbox>
+        </b-col>
+      </b-row>
+    </b-modal>
   </VerticalLayout>
 </template>
 
@@ -438,14 +688,24 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import {
   adminCreateAchievement,
+  adminCreateRiderBoostRule,
+  adminDeleteRiderBoostRule,
   adminGetGamificationConfig,
   adminGrantAchievement,
   adminListAchievements,
+  adminListRiderBoostRules,
   adminPatchAchievement,
+  adminPatchRiderBoostRule,
   adminTriggerWeeklyPassRollover,
   adminUpdateGamificationConfig,
 } from '@/api/gamification'
-import type { Achievement, GamificationConfig } from '@/types/gamification'
+import type {
+  Achievement,
+  GamificationConfig,
+  RiderBoostRule,
+  RiderBoostRulePayload,
+  RiderBoostScheduleRules,
+} from '@/types/gamification'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastError, toastSuccess } from '@/utils/toast'
 
@@ -525,6 +785,329 @@ const achievementCodeOptions = computed(() => [
   { value: '', text: 'Select…' },
   ...achievements.value.map((a) => ({ value: a.code, text: `${a.title} (${a.code})` })),
 ])
+
+// Rider Peak-Hour Boost Rules state
+const weekdayOptions = [
+  { value: 1, label: 'Mon' },
+  { value: 2, label: 'Tue' },
+  { value: 3, label: 'Wed' },
+  { value: 4, label: 'Thu' },
+  { value: 5, label: 'Fri' },
+  { value: 6, label: 'Sat' },
+  { value: 0, label: 'Sun' },
+] as const
+
+const boostVerticalOptions = [
+  { value: '', text: 'Any vertical' },
+  { value: 'ride', text: 'Ride' },
+  { value: 'food', text: 'Food' },
+  { value: 'grocery', text: 'Grocery' },
+  { value: 'marketplace', text: 'Marketplace' },
+]
+
+const boostRules = ref<RiderBoostRule[]>([])
+const boostLoading = ref(false)
+const boostSaving = ref(false)
+const boostBusyId = ref<number | null>(null)
+const boostError = ref('')
+const boostOk = ref('')
+const boostFormOpen = ref(false)
+const boostEditingId = ref<number | null>(null)
+const boostModalError = ref('')
+
+const boostForm = reactive({
+  name: '',
+  is_active: true,
+  service_vertical: '',
+  zone: '',
+  start_local: '',
+  end_local: '',
+  boost_fixed: '',
+  boost_percent: '',
+  max_per_day: 0,
+})
+
+const boostSchedule = reactive({
+  recurrence_days: [] as number[],
+  start_hour: '',
+  end_hour: '',
+  timezone: 'Africa/Dar_es_Salaam',
+})
+
+const hasBoostSchedule = computed(
+  () =>
+    boostSchedule.recurrence_days.length > 0 ||
+    String(boostSchedule.start_hour).trim() !== '' ||
+    String(boostSchedule.end_hour).trim() !== ''
+)
+
+function toLocalDateTimeInput(iso?: string): string {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+function parseScheduleRules(raw?: string | RiderBoostScheduleRules | null): RiderBoostScheduleRules | null {
+  if (!raw) return null
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim()
+    if (!trimmed || trimmed === 'null' || trimmed === '{}') return null
+    try {
+      return JSON.parse(trimmed) as RiderBoostScheduleRules
+    } catch {
+      return null
+    }
+  }
+  return raw
+}
+
+function clearBoostSchedule() {
+  boostSchedule.recurrence_days = []
+  boostSchedule.start_hour = ''
+  boostSchedule.end_hour = ''
+  boostSchedule.timezone = 'Africa/Dar_es_Salaam'
+}
+
+function toggleBoostScheduleDay(dayValue: number) {
+  const idx = boostSchedule.recurrence_days.indexOf(dayValue)
+  if (idx >= 0) {
+    boostSchedule.recurrence_days.splice(idx, 1)
+  } else {
+    boostSchedule.recurrence_days.push(dayValue)
+  }
+}
+
+function buildBoostSchedulePayload(): RiderBoostScheduleRules | null {
+  if (!hasBoostSchedule.value) return null
+  const out: RiderBoostScheduleRules = {
+    timezone: boostSchedule.timezone || 'Africa/Dar_es_Salaam',
+  }
+  if (boostSchedule.recurrence_days.length > 0) {
+    out.recurrence_days = [...boostSchedule.recurrence_days]
+  }
+  const shRaw = String(boostSchedule.start_hour).trim()
+  if (shRaw !== '') {
+    const sh = Number(shRaw)
+    if (Number.isFinite(sh)) out.start_hour = Math.max(0, Math.min(23, Math.trunc(sh)))
+  }
+  const ehRaw = String(boostSchedule.end_hour).trim()
+  if (ehRaw !== '') {
+    const eh = Number(ehRaw)
+    if (Number.isFinite(eh)) out.end_hour = Math.max(0, Math.min(24, Math.trunc(eh)))
+  }
+  return out
+}
+
+function verticalLabel(v?: string): string {
+  const s = (v || '').trim().toLowerCase()
+  if (!s) return 'Any'
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+function formatBoostBonus(rule: RiderBoostRule): string {
+  const parts: string[] = []
+  if (rule.boost_fixed != null && rule.boost_fixed > 0) {
+    parts.push(`+TZS ${Math.round(rule.boost_fixed).toLocaleString('en-US')}`)
+  }
+  if (rule.boost_percent != null && rule.boost_percent > 0) {
+    parts.push(`+${rule.boost_percent}%`)
+  }
+  return parts.length ? parts.join(' & ') : '—'
+}
+
+function formatBoostSchedule(raw?: string | RiderBoostScheduleRules | null): string {
+  const parsed = parseScheduleRules(raw)
+  if (!parsed) return 'Always active'
+  const dayNames: Record<number, string> = {
+    0: 'Sun',
+    1: 'Mon',
+    2: 'Tue',
+    3: 'Wed',
+    4: 'Thu',
+    5: 'Fri',
+    6: 'Sat',
+  }
+  const parts: string[] = []
+  if (parsed.recurrence_days?.length) {
+    const ordered = [1, 2, 3, 4, 5, 6, 0].filter((d) => parsed.recurrence_days?.includes(d))
+    parts.push(ordered.map((d) => dayNames[d]).join(', '))
+  }
+  if (parsed.start_hour != null || parsed.end_hour != null) {
+    const fmt = (h: number | null | undefined) =>
+      h == null ? '?' : `${String(h).padStart(2, '0')}:00`
+    parts.push(`${fmt(parsed.start_hour)}–${fmt(parsed.end_hour)} EAT`)
+  }
+  return parts.length ? parts.join(' · ') : 'Always active'
+}
+
+function formatShortDate(iso?: string): string {
+  if (!iso) return '—'
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+async function loadBoostRules() {
+  boostLoading.value = true
+  boostError.value = ''
+  try {
+    boostRules.value = await adminListRiderBoostRules()
+  } catch (e) {
+    boostError.value = formatApiError(e, 'Could not load rider boost rules')
+  } finally {
+    boostLoading.value = false
+  }
+}
+
+function openBoostCreate() {
+  boostEditingId.value = null
+  boostModalError.value = ''
+  const now = new Date()
+  const monthLater = new Date(now.getTime() + 30 * 24 * 3600 * 1000)
+  Object.assign(boostForm, {
+    name: '',
+    is_active: true,
+    service_vertical: '',
+    zone: '',
+    start_local: toLocalDateTimeInput(now.toISOString()),
+    end_local: toLocalDateTimeInput(monthLater.toISOString()),
+    boost_fixed: '1000',
+    boost_percent: '',
+    max_per_day: 0,
+  })
+  clearBoostSchedule()
+  boostFormOpen.value = true
+}
+
+function openBoostEdit(rule: RiderBoostRule) {
+  boostEditingId.value = rule.id
+  boostModalError.value = ''
+  Object.assign(boostForm, {
+    name: rule.name || '',
+    is_active: rule.is_active !== false,
+    service_vertical: rule.service_vertical || '',
+    zone: rule.zone || '',
+    start_local: toLocalDateTimeInput(rule.start_at),
+    end_local: toLocalDateTimeInput(rule.end_at),
+    boost_fixed: rule.boost_fixed != null && rule.boost_fixed > 0 ? String(rule.boost_fixed) : '',
+    boost_percent:
+      rule.boost_percent != null && rule.boost_percent > 0 ? String(rule.boost_percent) : '',
+    max_per_day: rule.max_per_day ?? 0,
+  })
+  clearBoostSchedule()
+  const parsed = parseScheduleRules(rule.schedule_rules)
+  if (parsed) {
+    boostSchedule.recurrence_days = Array.isArray(parsed.recurrence_days)
+      ? [...parsed.recurrence_days]
+      : []
+    boostSchedule.start_hour = parsed.start_hour != null ? String(parsed.start_hour) : ''
+    boostSchedule.end_hour = parsed.end_hour != null ? String(parsed.end_hour) : ''
+    boostSchedule.timezone = parsed.timezone || 'Africa/Dar_es_Salaam'
+  }
+  boostFormOpen.value = true
+}
+
+async function saveBoostRule() {
+  boostModalError.value = ''
+  boostError.value = ''
+  boostOk.value = ''
+
+  const name = boostForm.name.trim()
+  if (!name) {
+    boostModalError.value = 'Rule name is required.'
+    return
+  }
+  const startDate = boostForm.start_local ? new Date(boostForm.start_local) : null
+  const endDate = boostForm.end_local ? new Date(boostForm.end_local) : null
+  if (!startDate || !endDate || Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime()) || endDate <= startDate) {
+    boostModalError.value = 'Valid start and end times are required (end must be after start).'
+    return
+  }
+  const fixedVal = String(boostForm.boost_fixed).trim() !== '' ? Number(boostForm.boost_fixed) : null
+  const pctVal = String(boostForm.boost_percent).trim() !== '' ? Number(boostForm.boost_percent) : null
+  const hasFixed = fixedVal != null && Number.isFinite(fixedVal) && fixedVal > 0
+  const hasPct = pctVal != null && Number.isFinite(pctVal) && pctVal > 0
+  if (!hasFixed && !hasPct) {
+    boostModalError.value = 'Provide a Fixed boost (TZS) or Percent boost (%) greater than 0.'
+    return
+  }
+
+  const sched = buildBoostSchedulePayload()
+  const payload: RiderBoostRulePayload = {
+    name,
+    is_active: boostForm.is_active,
+    service_vertical: boostForm.service_vertical,
+    zone: boostForm.zone.trim(),
+    start_at: startDate.toISOString(),
+    end_at: endDate.toISOString(),
+    boost_fixed: hasFixed ? fixedVal : 0,
+    boost_percent: hasPct ? pctVal : 0,
+    max_per_day: Math.max(0, Number(boostForm.max_per_day) || 0),
+    schedule_rules: sched ?? {},
+  }
+
+  boostSaving.value = true
+  try {
+    if (boostEditingId.value) {
+      await adminPatchRiderBoostRule(boostEditingId.value, payload)
+      boostOk.value = `Updated boost rule "${name}".`
+    } else {
+      await adminCreateRiderBoostRule(payload)
+      boostOk.value = `Created boost rule "${name}".`
+    }
+    toastSuccess(boostOk.value)
+    boostFormOpen.value = false
+    await loadBoostRules()
+  } catch (e) {
+    boostModalError.value = formatApiError(e, 'Could not save rider boost rule')
+    toastError(boostModalError.value)
+  } finally {
+    boostSaving.value = false
+  }
+}
+
+async function toggleBoostRuleActive(rule: RiderBoostRule, active: boolean) {
+  boostBusyId.value = rule.id
+  boostError.value = ''
+  boostOk.value = ''
+  try {
+    await adminPatchRiderBoostRule(rule.id, { is_active: active })
+    rule.is_active = active
+    boostOk.value = `"${rule.name}" ${active ? 'enabled' : 'paused'}.`
+    toastSuccess(boostOk.value)
+  } catch (e) {
+    boostError.value = formatApiError(e, 'Could not toggle rule')
+    toastError(boostError.value)
+  } finally {
+    boostBusyId.value = null
+  }
+}
+
+async function deleteBoostRule(rule: RiderBoostRule) {
+  if (!window.confirm(`Delete rider boost rule "${rule.name}"?`)) return
+  boostBusyId.value = rule.id
+  boostError.value = ''
+  boostOk.value = ''
+  try {
+    await adminDeleteRiderBoostRule(rule.id)
+    boostRules.value = boostRules.value.filter((r) => r.id !== rule.id)
+    boostOk.value = `Deleted boost rule "${rule.name}".`
+    toastSuccess(boostOk.value)
+  } catch (e) {
+    boostError.value = formatApiError(e, 'Could not delete rule')
+    toastError(boostError.value)
+  } finally {
+    boostBusyId.value = null
+  }
+}
 
 function applyConfig(data: Partial<GamificationConfig>) {
   Object.assign(config, {
@@ -681,7 +1264,7 @@ async function grant() {
 }
 
 onMounted(async () => {
-  await Promise.all([loadConfig(), load()])
+  await Promise.all([loadConfig(), loadBoostRules(), load()])
 })
 </script>
 
@@ -716,5 +1299,26 @@ onMounted(async () => {
   background: #fbeaea;
   border-color: #f1aeb5;
   color: #b02a37;
+}
+.boost-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.boost-pill {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color, #d0d5dd);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.boost-pill--on {
+  background: #5c308f;
+  border-color: #5c308f;
+  color: #fff;
 }
 </style>

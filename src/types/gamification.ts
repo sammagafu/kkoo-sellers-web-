@@ -57,8 +57,17 @@ export interface ScratchCard {
   id: number
   user_id: number
   order_id?: number
-  reward_type: 'discount_percent' | 'free_delivery' | 'wallet_credit' | 'xp' | 'nothing'
+  reward_type:
+    | 'discount_percent'
+    | 'fixed_discount'
+    | 'free_delivery'
+    | 'wallet_credit'
+    | 'xp'
+    | 'nothing'
   reward_value: number
+  max_discount_amount?: number
+  min_order_amount?: number
+  source?: string
   code?: string
   is_scratched: boolean
   scratched_at?: string
@@ -111,4 +120,43 @@ export interface WeeklyPassRolloverResult {
     start_at: string
     end_at: string
   }
+}
+
+export interface RiderBoostScheduleRules {
+  /** 0 = Sunday .. 6 = Saturday */
+  recurrence_days?: number[]
+  start_hour?: number | null
+  end_hour?: number | null
+  timezone?: string
+}
+
+export type RiderBoostVertical = '' | 'ride' | 'food' | 'grocery' | 'marketplace'
+
+export interface RiderBoostRule {
+  id: number
+  name: string
+  is_active: boolean
+  service_vertical: RiderBoostVertical | string
+  zone: string
+  start_at: string
+  end_at: string
+  boost_percent?: number | null
+  boost_fixed?: number | null
+  max_per_day: number
+  schedule_rules?: string | RiderBoostScheduleRules | null
+  created_at?: string
+  updated_at?: string
+}
+
+export interface RiderBoostRulePayload {
+  name: string
+  is_active?: boolean
+  service_vertical?: string
+  zone?: string
+  start_at: string
+  end_at: string
+  boost_percent?: number | null
+  boost_fixed?: number | null
+  max_per_day?: number
+  schedule_rules?: RiderBoostScheduleRules | string | null
 }

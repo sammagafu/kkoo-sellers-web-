@@ -151,8 +151,15 @@ export {
   adminGetGamificationConfig,
   adminUpdateGamificationConfig,
   adminTriggerWeeklyPassRollover,
+  adminListRiderBoostRules,
+  adminCreateRiderBoostRule,
+  adminPatchRiderBoostRule,
+  adminDeleteRiderBoostRule,
   type GamificationConfig,
   type WeeklyPassRolloverResult,
+  type RiderBoostRule,
+  type RiderBoostRulePayload,
+  type RiderBoostScheduleRules,
 } from './gamification'
 export {
   adminListChallenges,

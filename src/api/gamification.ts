@@ -12,9 +12,18 @@ import type {
   GameLeaderboardEntry,
   GamificationConfig,
   WeeklyPassRolloverResult,
+  RiderBoostRule,
+  RiderBoostRulePayload,
+  RiderBoostScheduleRules,
 } from '../types/gamification'
 
-export type { GamificationConfig, WeeklyPassRolloverResult }
+export type {
+  GamificationConfig,
+  WeeklyPassRolloverResult,
+  RiderBoostRule,
+  RiderBoostRulePayload,
+  RiderBoostScheduleRules,
+}
 
 // Public endpoints (no auth required)
 export async function listAchievements(params?: {
@@ -114,4 +123,32 @@ export async function adminUpdateGamificationConfig(
 
 export async function adminTriggerWeeklyPassRollover(): Promise<WeeklyPassRolloverResult> {
   return client.post('/admin/gamification/weekly-rollover/', {}).then((r) => r.data)
+}
+
+// Admin Rider Peak-Hour Boost Rules (/admin/incentives/rider-boost-rules/)
+export async function adminListRiderBoostRules(params?: {
+  active?: boolean
+}): Promise<RiderBoostRule[]> {
+  return client.get('/admin/incentives/rider-boost-rules/', { params }).then((r) => {
+    const data = r.data
+    if (Array.isArray(data)) return data as RiderBoostRule[]
+    return (data?.results ?? []) as RiderBoostRule[]
+  })
+}
+
+export async function adminCreateRiderBoostRule(
+  data: RiderBoostRulePayload
+): Promise<RiderBoostRule> {
+  return client.post('/admin/incentives/rider-boost-rules/', data).then((r) => r.data)
+}
+
+export async function adminPatchRiderBoostRule(
+  id: number,
+  data: Partial<RiderBoostRulePayload>
+): Promise<RiderBoostRule> {
+  return client.patch(`/admin/incentives/rider-boost-rules/${id}/`, data).then((r) => r.data)
+}
+
+export async function adminDeleteRiderBoostRule(id: number): Promise<{ ok?: boolean }> {
+  return client.delete(`/admin/incentives/rider-boost-rules/${id}/`).then((r) => r.data)
 }
