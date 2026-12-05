@@ -36,7 +36,10 @@
           <span class="small">{{ channelSummary(row.item.delivery_channels) }}</span>
         </template>
         <template #cell(window)="row">
-          <span class="small">{{ formatWindow(row.item.start_at, row.item.end_at) }}</span>
+          <span class="small d-block">{{ formatWindow(row.item.start_at, row.item.end_at) }}</span>
+          <span v-if="formatScheduleBadge(row.item.schedule_rules)" class="small text-primary d-block">
+            {{ formatScheduleBadge(row.item.schedule_rules) }}
+          </span>
         </template>
         <template #cell(active)="row">
           <b-badge :variant="row.item.is_active ? 'success' : 'secondary'">
@@ -146,6 +149,69 @@
         <b-form-group label="Button text" class="mb-2">
           <b-form-input v-model="form.cta_label" placeholder="View offer" />
         </b-form-group>
+
+        <!-- Weekly recurring schedule (East Africa Time) -->
+        <details class="camp-collapsible mb-2" :open="scheduleSectionOpen">
+          <summary class="camp-collapsible__summary">
+            <span>Weekly recurring schedule (East Africa Time)</span>
+            <span v-if="scheduleSummaryLabel" class="badge text-bg-primary ms-2">{{ scheduleSummaryLabel }}</span>
+            <span v-else class="text-muted small ms-2">Optional · every day</span>
+          </summary>
+          <div class="pt-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <span class="small fw-semibold">Active days (Mon–Sun)</span>
+              <b-button
+                v-if="hasScheduleRules"
+                size="sm"
+                variant="link"
+                class="p-0 small"
+                @click="clearSchedule"
+              >
+                Clear schedule
+              </b-button>
+            </div>
+            <div class="camp-pill-row mb-3">
+              <button
+                v-for="day in weekdayOptions"
+                :key="day.value"
+                type="button"
+                class="camp-pill"
+                :class="{ 'camp-pill--on': scheduleForm.recurrence_days.includes(day.value) }"
+                @click="toggleScheduleDay(day.value)"
+              >
+                {{ day.label }}
+              </button>
+            </div>
+            <b-row class="g-2">
+              <b-col sm="6">
+                <b-form-group label="Start hour (0–23, EAT)" class="mb-1">
+                  <b-form-input
+                    v-model="scheduleForm.start_hour"
+                    type="number"
+                    min="0"
+                    max="23"
+                    placeholder="e.g. 18 (optional)"
+                  />
+                </b-form-group>
+              </b-col>
+              <b-col sm="6">
+                <b-form-group label="End hour (0–23, EAT)" class="mb-1">
+                  <b-form-input
+                    v-model="scheduleForm.end_hour"
+                    type="number"
+                    min="0"
+                    max="23"
+                    placeholder="e.g. 22 (optional)"
+                  />
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <p class="text-muted small mb-0">
+              Timezone: <code>Africa/Dar_es_Salaam</code> (EAT). Leave hours blank to run all day on selected days.
+            </p>
+          </div>
+        </details>
+
         <details class="mb-2">
           <summary class="text-muted small">More options</summary>
           <b-form-group label="Promo chip" class="mb-2 mt-2">
@@ -256,7 +322,194 @@
           <b-form-checkbox v-model="deviceAndroid">Android</b-form-checkbox>
           <b-form-checkbox v-model="deviceIos">iPhone / iOS</b-form-checkbox>
         </div>
-        <p class="text-muted small mb-0">Leave both unchecked to include every device.</p>
+        <p class="text-muted small mb-3">Leave both unchecked to include every device.</p>
+
+        <!-- Smart Audience Targeting (in-app & push) -->
+        <div class="camp-targeting">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div>
+              <h3 class="h6 mb-0">Smart Audience Targeting (in-app &amp; push)</h3>
+              <p class="text-muted small mb-0">
+                Filter buyers by ML segment, cross-vertical usage, order history, inactivity, or location.
+              </p>
+            </div>
+            <b-button
+              v-if="hasTargetingRules"
+              size="sm"
+              variant="link"
+              class="p-0 small"
+              @click="clearTargeting"
+            >
+              Clear filters
+            </b-button>
+          </div>
+
+          <div class="mb-3">
+            <div class="small fw-semibold mb-1">Include ML Segments</div>
+            <div class="camp-pill-row">
+              <button
+                v-for="seg in mlSegmentOptions"
+                :key="'inc-' + seg"
+                type="button"
+                class="camp-pill"
+                :class="{ 'camp-pill--on': targetingForm.ml_segments.includes(seg) }"
+                @click="toggleIncludeSegment(seg)"
+              >
+                {{ seg }}
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="small fw-semibold mb-1">Exclude ML Segments</div>
+            <div class="camp-pill-row">
+              <button
+                v-for="seg in mlSegmentOptions"
+                :key="'exc-' + seg"
+                type="button"
+                class="camp-pill"
+                :class="{ 'camp-pill--danger': targetingForm.exclude_ml_segments.includes(seg) }"
+                @click="toggleExcludeSegment(seg)"
+              >
+                {{ seg }}
+              </button>
+            </div>
+          </div>
+
+          <b-row class="g-3 mb-3">
+            <b-col md="6">
+              <div class="small fw-semibold mb-1">Has used (verticals)</div>
+              <div class="d-flex flex-wrap gap-3">
+                <b-form-checkbox
+                  v-for="v in verticalOptions"
+                  :key="'has-' + v.value"
+                  :model-value="targetingForm.vertical_has.includes(v.value)"
+                  @update:model-value="toggleVertical('has', v.value, Boolean($event))"
+                >
+                  {{ v.label }}
+                </b-form-checkbox>
+              </div>
+            </b-col>
+            <b-col md="6">
+              <div class="small fw-semibold mb-1">Has NOT used (verticals)</div>
+              <div class="d-flex flex-wrap gap-3">
+                <b-form-checkbox
+                  v-for="v in verticalOptions"
+                  :key="'miss-' + v.value"
+                  :model-value="targetingForm.vertical_missing.includes(v.value)"
+                  @update:model-value="toggleVertical('missing', v.value, Boolean($event))"
+                >
+                  {{ v.label }}
+                </b-form-checkbox>
+              </div>
+            </b-col>
+          </b-row>
+
+          <b-row class="g-2 mb-3">
+            <b-col cols="6" md="3">
+              <b-form-group label="Min Orders" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.min_orders"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="6" md="3">
+              <b-form-group label="Max Orders" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.max_orders"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="6" md="3">
+              <b-form-group label="Days Inactive (Min)" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.days_inactive_min"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="6" md="3">
+              <b-form-group label="Days Inactive (Max)" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.days_inactive_max"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="6" md="3">
+              <b-form-group label="Min Level" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.min_level"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="6" md="3">
+              <b-form-group label="Max Level" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.max_level"
+                  type="number"
+                  min="0"
+                  placeholder="Any"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="12" md="3">
+              <b-form-group label="Cities" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.citiesText"
+                  placeholder="Dar es Salaam, Arusha"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col cols="12" md="3">
+              <b-form-group label="Zones" class="mb-0">
+                <b-form-input
+                  v-model="targetingForm.zonesText"
+                  placeholder="Kinondoni, Mikocheni"
+                />
+              </b-form-group>
+            </b-col>
+          </b-row>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <b-button
+              size="sm"
+              variant="outline-primary"
+              :disabled="targetingPreviewLoading"
+              @click="previewSmartTargeting"
+            >
+              {{ targetingPreviewLoading ? 'Previewing…' : 'Preview Matching Buyers' }}
+            </b-button>
+            <span
+              v-if="targetingPreviewResult"
+              class="badge text-bg-success fs-6 fw-semibold py-2 px-3"
+            >
+              Matches {{ targetingPreviewResult.matched_users }} buyers
+            </span>
+            <span
+              v-if="targetingPreviewResult?.sample_user_ids?.length"
+              class="small text-muted"
+            >
+              Sample IDs: {{ targetingPreviewResult.sample_user_ids.slice(0, 8).join(', ') }}
+            </span>
+          </div>
+          <p v-if="targetingPreviewError" class="text-danger small mt-2 mb-0">
+            {{ targetingPreviewError }}
+          </p>
+        </div>
       </div>
 
       <!-- Step 3: Send -->
@@ -272,6 +525,12 @@
           <p class="small text-muted mb-1">{{ form.subtitle || 'No message' }}</p>
           <p class="small mb-0">
             {{ audiencePresetLabel }} · {{ deviceLabel }} · {{ placementLabel(form.placement) }}
+          </p>
+          <p v-if="scheduleSummaryLabel" class="small text-primary mb-0 mt-1">
+            Schedule (EAT): {{ scheduleSummaryLabel }}
+          </p>
+          <p v-if="targetingSummaryLabel" class="small text-muted mb-0 mt-1">
+            Smart targeting: {{ targetingSummaryLabel }}
           </p>
         </div>
         <p v-if="estimateText" class="fw-semibold mb-3">{{ estimateText }}</p>
@@ -370,12 +629,16 @@ import GrowthGuide from '@/components/kkoo/GrowthGuide.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import {
   campaignsAdminApi,
+  adminPreviewCampaignTargeting,
   promotionsAdminApi,
   adminListFlashSales,
   catalogAdminApi,
   sellersAdminApi,
   type AppCampaignPayload,
   type CampaignPushPayload,
+  type CampaignScheduleRules,
+  type CampaignTargetingPreviewResult,
+  type CampaignTargetingRules,
 } from '@/api'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { formatApiError } from '@/utils/formatApiError'
@@ -425,6 +688,55 @@ const sendShow = ref(false)
 const sendTarget = ref<CampaignRow | null>(null)
 const sendError = ref('')
 const sendInfo = ref('')
+
+const weekdayOptions = [
+  { value: 1, label: 'Mon' },
+  { value: 2, label: 'Tue' },
+  { value: 3, label: 'Wed' },
+  { value: 4, label: 'Thu' },
+  { value: 5, label: 'Fri' },
+  { value: 6, label: 'Sat' },
+  { value: 0, label: 'Sun' },
+] as const
+
+const mlSegmentOptions = ['Champions', 'Loyal', 'Potential', 'At Risk', 'Hibernating'] as const
+
+const verticalOptions = [
+  { value: 'ride', label: 'Ride' },
+  { value: 'food', label: 'Food' },
+  { value: 'grocery', label: 'Grocery' },
+  { value: 'marketplace', label: 'Marketplace' },
+  { value: 'parcel', label: 'Parcel' },
+  { value: 'hotel', label: 'Hotel' },
+] as const
+
+const scheduleSectionOpen = ref(false)
+const hadInitialScheduleRules = ref(false)
+const scheduleForm = reactive({
+  recurrence_days: [] as number[],
+  start_hour: '',
+  end_hour: '',
+  timezone: 'Africa/Dar_es_Salaam',
+})
+
+const hadInitialTargetingRules = ref(false)
+const targetingForm = reactive({
+  ml_segments: [] as string[],
+  exclude_ml_segments: [] as string[],
+  vertical_has: [] as string[],
+  vertical_missing: [] as string[],
+  min_level: '',
+  max_level: '',
+  min_orders: '',
+  max_orders: '',
+  days_inactive_min: '',
+  days_inactive_max: '',
+  citiesText: '',
+  zonesText: '',
+})
+const targetingPreviewLoading = ref(false)
+const targetingPreviewError = ref('')
+const targetingPreviewResult = ref<CampaignTargetingPreviewResult | null>(null)
 
 const stepMeta = [
   { n: 1, label: 'Offer' },
@@ -519,6 +831,277 @@ const deviceLabel = computed(() => {
   if (deviceIos.value) return 'iPhone only'
   return 'All devices'
 })
+
+function parseOptionalInt(raw: string | number | null | undefined): number | null {
+  const s = String(raw ?? '').trim()
+  if (!s) return null
+  const n = Number(s)
+  if (!Number.isFinite(n)) return null
+  return Math.trunc(n)
+}
+
+function parseCsvList(raw: string): string[] {
+  return String(raw ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
+
+function parseRuleObject<T>(raw: unknown): T | null {
+  if (!raw) return null
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim()
+    if (!trimmed) return null
+    try {
+      const parsed = JSON.parse(trimmed)
+      return parsed && typeof parsed === 'object' ? (parsed as T) : null
+    } catch {
+      return null
+    }
+  }
+  return typeof raw === 'object' ? (raw as T) : null
+}
+
+const hasScheduleRules = computed(() => {
+  return (
+    scheduleForm.recurrence_days.length > 0 ||
+    parseOptionalInt(scheduleForm.start_hour) !== null ||
+    parseOptionalInt(scheduleForm.end_hour) !== null
+  )
+})
+
+function formatScheduleBadge(raw?: CampaignScheduleRules | string | null): string {
+  const rules = parseRuleObject<CampaignScheduleRules>(raw)
+  if (!rules) return ''
+  const days = Array.isArray(rules.recurrence_days)
+    ? weekdayOptions.filter((d) => rules.recurrence_days.includes(d.value)).map((d) => d.label)
+    : []
+  const sh = rules.start_hour != null ? Number(rules.start_hour) : null
+  const eh = rules.end_hour != null ? Number(rules.end_hour) : null
+  const parts: string[] = []
+  if (days.length) parts.push(days.join(', '))
+  if (sh !== null || eh !== null) {
+    const pad = (n: number) => String(n).padStart(2, '0')
+    parts.push(`${sh !== null ? `${pad(sh)}:00` : '00:00'}–${eh !== null ? `${pad(eh)}:00` : '23:59'}`)
+  }
+  return parts.join(' · ')
+}
+
+const scheduleSummaryLabel = computed(() => {
+  if (!hasScheduleRules.value) return ''
+  return formatScheduleBadge(buildScheduleRules())
+})
+
+const hasTargetingRules = computed(() => {
+  return (
+    targetingForm.ml_segments.length > 0 ||
+    targetingForm.exclude_ml_segments.length > 0 ||
+    targetingForm.vertical_has.length > 0 ||
+    targetingForm.vertical_missing.length > 0 ||
+    parseOptionalInt(targetingForm.min_level) !== null ||
+    parseOptionalInt(targetingForm.max_level) !== null ||
+    parseOptionalInt(targetingForm.min_orders) !== null ||
+    parseOptionalInt(targetingForm.max_orders) !== null ||
+    parseOptionalInt(targetingForm.days_inactive_min) !== null ||
+    parseOptionalInt(targetingForm.days_inactive_max) !== null ||
+    parseCsvList(targetingForm.citiesText).length > 0 ||
+    parseCsvList(targetingForm.zonesText).length > 0
+  )
+})
+
+const targetingSummaryLabel = computed(() => {
+  if (!hasTargetingRules.value) return ''
+  const parts: string[] = []
+  if (targetingForm.ml_segments.length) parts.push(`Include: ${targetingForm.ml_segments.join(', ')}`)
+  if (targetingForm.exclude_ml_segments.length) parts.push(`Exclude: ${targetingForm.exclude_ml_segments.join(', ')}`)
+  if (targetingForm.vertical_has.length) parts.push(`Used: ${targetingForm.vertical_has.join(', ')}`)
+  if (targetingForm.vertical_missing.length) parts.push(`Not used: ${targetingForm.vertical_missing.join(', ')}`)
+  const minOrd = parseOptionalInt(targetingForm.min_orders)
+  const maxOrd = parseOptionalInt(targetingForm.max_orders)
+  if (minOrd !== null || maxOrd !== null) parts.push(`Orders: ${minOrd ?? '0'}–${maxOrd ?? '∞'}`)
+  const inMin = parseOptionalInt(targetingForm.days_inactive_min)
+  const inMax = parseOptionalInt(targetingForm.days_inactive_max)
+  if (inMin !== null || inMax !== null) parts.push(`Inactive: ${inMin ?? '0'}–${inMax ?? '∞'}d`)
+  const cities = parseCsvList(targetingForm.citiesText)
+  if (cities.length) parts.push(`Cities: ${cities.join(', ')}`)
+  const zones = parseCsvList(targetingForm.zonesText)
+  if (zones.length) parts.push(`Zones: ${zones.join(', ')}`)
+  return parts.join(' · ')
+})
+
+function toggleScheduleDay(day: number) {
+  if (scheduleForm.recurrence_days.includes(day)) {
+    scheduleForm.recurrence_days = scheduleForm.recurrence_days.filter((d) => d !== day)
+  } else {
+    scheduleForm.recurrence_days = [...scheduleForm.recurrence_days, day]
+  }
+}
+
+function clearSchedule() {
+  scheduleForm.recurrence_days = []
+  scheduleForm.start_hour = ''
+  scheduleForm.end_hour = ''
+  scheduleForm.timezone = 'Africa/Dar_es_Salaam'
+}
+
+function toggleIncludeSegment(seg: string) {
+  if (targetingForm.ml_segments.includes(seg)) {
+    targetingForm.ml_segments = targetingForm.ml_segments.filter((s) => s !== seg)
+  } else {
+    targetingForm.ml_segments = [...targetingForm.ml_segments, seg]
+    targetingForm.exclude_ml_segments = targetingForm.exclude_ml_segments.filter((s) => s !== seg)
+  }
+  targetingPreviewResult.value = null
+}
+
+function toggleExcludeSegment(seg: string) {
+  if (targetingForm.exclude_ml_segments.includes(seg)) {
+    targetingForm.exclude_ml_segments = targetingForm.exclude_ml_segments.filter((s) => s !== seg)
+  } else {
+    targetingForm.exclude_ml_segments = [...targetingForm.exclude_ml_segments, seg]
+    targetingForm.ml_segments = targetingForm.ml_segments.filter((s) => s !== seg)
+  }
+  targetingPreviewResult.value = null
+}
+
+function toggleVertical(kind: 'has' | 'missing', vertical: string, checked: boolean) {
+  const listKey = kind === 'has' ? 'vertical_has' : 'vertical_missing'
+  const otherKey = kind === 'has' ? 'vertical_missing' : 'vertical_has'
+  if (checked) {
+    if (!targetingForm[listKey].includes(vertical)) {
+      targetingForm[listKey] = [...targetingForm[listKey], vertical]
+    }
+    targetingForm[otherKey] = targetingForm[otherKey].filter((v) => v !== vertical)
+  } else {
+    targetingForm[listKey] = targetingForm[listKey].filter((v) => v !== vertical)
+  }
+  targetingPreviewResult.value = null
+}
+
+function clearTargeting() {
+  targetingForm.ml_segments = []
+  targetingForm.exclude_ml_segments = []
+  targetingForm.vertical_has = []
+  targetingForm.vertical_missing = []
+  targetingForm.min_level = ''
+  targetingForm.max_level = ''
+  targetingForm.min_orders = ''
+  targetingForm.max_orders = ''
+  targetingForm.days_inactive_min = ''
+  targetingForm.days_inactive_max = ''
+  targetingForm.citiesText = ''
+  targetingForm.zonesText = ''
+  targetingPreviewResult.value = null
+  targetingPreviewError.value = ''
+}
+
+function buildScheduleRules(): CampaignScheduleRules | null {
+  const startHour = parseOptionalInt(scheduleForm.start_hour)
+  const endHour = parseOptionalInt(scheduleForm.end_hour)
+  const days = [...new Set(scheduleForm.recurrence_days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort(
+    (a, b) => a - b,
+  )
+  if (!days.length && startHour === null && endHour === null) {
+    return null
+  }
+  return {
+    recurrence_days: days,
+    start_hour: startHour,
+    end_hour: endHour,
+    timezone: scheduleForm.timezone || 'Africa/Dar_es_Salaam',
+  }
+}
+
+function validateScheduleHours(): string | null {
+  const sh = parseOptionalInt(scheduleForm.start_hour)
+  const eh = parseOptionalInt(scheduleForm.end_hour)
+  if (sh !== null && (sh < 0 || sh > 23)) return 'Start hour must be between 0 and 23.'
+  if (eh !== null && (eh < 0 || eh > 23)) return 'End hour must be between 0 and 23.'
+  return null
+}
+
+function buildTargetingRules(): CampaignTargetingRules {
+  const rules: CampaignTargetingRules = {
+    ml_segments: [...targetingForm.ml_segments],
+    exclude_ml_segments: [...targetingForm.exclude_ml_segments],
+    vertical_has: [...targetingForm.vertical_has],
+    vertical_missing: [...targetingForm.vertical_missing],
+    zones: parseCsvList(targetingForm.zonesText),
+    cities: parseCsvList(targetingForm.citiesText),
+  }
+  const minLevel = parseOptionalInt(targetingForm.min_level)
+  const maxLevel = parseOptionalInt(targetingForm.max_level)
+  const minOrders = parseOptionalInt(targetingForm.min_orders)
+  const maxOrders = parseOptionalInt(targetingForm.max_orders)
+  const inMin = parseOptionalInt(targetingForm.days_inactive_min)
+  const inMax = parseOptionalInt(targetingForm.days_inactive_max)
+  if (minLevel !== null) rules.min_level = minLevel
+  if (maxLevel !== null) rules.max_level = maxLevel
+  if (minOrders !== null) rules.min_orders = minOrders
+  if (maxOrders !== null) rules.max_orders = maxOrders
+  if (inMin !== null) rules.days_inactive_min = inMin
+  if (inMax !== null) rules.days_inactive_max = inMax
+  return rules
+}
+
+function hydrateScheduleRules(raw?: CampaignScheduleRules | string | null) {
+  clearSchedule()
+  const parsed = parseRuleObject<CampaignScheduleRules>(raw)
+  if (!parsed) {
+    hadInitialScheduleRules.value = false
+    scheduleSectionOpen.value = false
+    return
+  }
+  const days = Array.isArray(parsed.recurrence_days)
+    ? parsed.recurrence_days.map((d) => Number(d)).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
+    : []
+  scheduleForm.recurrence_days = [...new Set(days)]
+  scheduleForm.start_hour = parsed.start_hour != null ? String(parsed.start_hour) : ''
+  scheduleForm.end_hour = parsed.end_hour != null ? String(parsed.end_hour) : ''
+  scheduleForm.timezone = parsed.timezone || 'Africa/Dar_es_Salaam'
+  const active = hasScheduleRules.value
+  hadInitialScheduleRules.value = active
+  scheduleSectionOpen.value = active
+}
+
+function hydrateTargetingRules(raw?: CampaignTargetingRules | string | null) {
+  clearTargeting()
+  const parsed = parseRuleObject<CampaignTargetingRules>(raw)
+  if (!parsed) {
+    hadInitialTargetingRules.value = false
+    return
+  }
+  targetingForm.ml_segments = Array.isArray(parsed.ml_segments) ? parsed.ml_segments.map(String) : []
+  targetingForm.exclude_ml_segments = Array.isArray(parsed.exclude_ml_segments)
+    ? parsed.exclude_ml_segments.map(String)
+    : []
+  targetingForm.vertical_has = Array.isArray(parsed.vertical_has) ? parsed.vertical_has.map(String) : []
+  targetingForm.vertical_missing = Array.isArray(parsed.vertical_missing)
+    ? parsed.vertical_missing.map(String)
+    : []
+  targetingForm.min_level = parsed.min_level != null ? String(parsed.min_level) : ''
+  targetingForm.max_level = parsed.max_level != null ? String(parsed.max_level) : ''
+  targetingForm.min_orders = parsed.min_orders != null ? String(parsed.min_orders) : ''
+  targetingForm.max_orders = parsed.max_orders != null ? String(parsed.max_orders) : ''
+  targetingForm.days_inactive_min = parsed.days_inactive_min != null ? String(parsed.days_inactive_min) : ''
+  targetingForm.days_inactive_max = parsed.days_inactive_max != null ? String(parsed.days_inactive_max) : ''
+  targetingForm.citiesText = Array.isArray(parsed.cities) ? parsed.cities.join(', ') : ''
+  targetingForm.zonesText = Array.isArray(parsed.zones) ? parsed.zones.join(', ') : ''
+  hadInitialTargetingRules.value = hasTargetingRules.value
+}
+
+async function previewSmartTargeting() {
+  targetingPreviewLoading.value = true
+  targetingPreviewError.value = ''
+  try {
+    targetingPreviewResult.value = await adminPreviewCampaignTargeting(buildTargetingRules())
+  } catch (e: unknown) {
+    targetingPreviewError.value = formatApiError(e, 'Could not preview matching buyers')
+    targetingPreviewResult.value = null
+  } finally {
+    targetingPreviewLoading.value = false
+  }
+}
 
 const fields = [
   { key: 'title', label: 'Title' },
@@ -671,6 +1254,11 @@ function nextStep() {
       modalError.value = 'Add a title, start time, and end time.'
       return
     }
+    const schedErr = validateScheduleHours()
+    if (schedErr) {
+      modalError.value = schedErr
+      return
+    }
   }
   if (wizardStep.value === 2) {
     if (audiencePreset.value === 'shops' && !selectedShopIds.value.length) {
@@ -734,6 +1322,11 @@ function resetForm() {
   manualProductId.value = null
   productSearchQuery.value = ''
   productSearchResults.value = []
+  clearSchedule()
+  hadInitialScheduleRules.value = false
+  scheduleSectionOpen.value = false
+  clearTargeting()
+  hadInitialTargetingRules.value = false
   resetAudience()
   modalError.value = ''
 }
@@ -778,6 +1371,8 @@ function openEdit(row: CampaignRow) {
   manualProductId.value = row.product_id ?? null
   imagePreview.value = resolveAssetUrl(row.image_url ?? '') ?? ''
   imageFile.value = null
+  hydrateScheduleRules(row.schedule_rules)
+  hydrateTargetingRules(row.targeting_rules)
   resetAudience()
   showModal.value = true
 }
@@ -908,6 +1503,35 @@ function appendFormToFormData(fd: FormData) {
   fd.append('max_impressions_per_user', String(form.max_impressions_per_user ?? 5))
   fd.append('cooldown_hours', String(form.cooldown_hours ?? 24))
   fd.append('is_active', String(form.is_active !== false))
+  const scheduleRules = buildScheduleRules()
+  if (scheduleRules) {
+    fd.append('schedule_rules', JSON.stringify(scheduleRules))
+  } else if (editingId.value != null && hadInitialScheduleRules.value) {
+    fd.append(
+      'schedule_rules',
+      JSON.stringify({
+        recurrence_days: [],
+        start_hour: null,
+        end_hour: null,
+        timezone: 'Africa/Dar_es_Salaam',
+      }),
+    )
+  }
+  if (hasTargetingRules.value) {
+    fd.append('targeting_rules', JSON.stringify(buildTargetingRules()))
+  } else if (editingId.value != null && hadInitialTargetingRules.value) {
+    fd.append(
+      'targeting_rules',
+      JSON.stringify({
+        ml_segments: [],
+        exclude_ml_segments: [],
+        vertical_has: [],
+        vertical_missing: [],
+        zones: [],
+        cities: [],
+      }),
+    )
+  }
 }
 
 async function persistCampaign(): Promise<number | null> {
@@ -915,6 +1539,11 @@ async function persistCampaign(): Promise<number | null> {
   modalError.value = ''
   if (!form.title?.trim() || !form.start_at || !form.end_at) {
     modalError.value = 'Add a title, start time, and end time.'
+    return null
+  }
+  const schedErr = validateScheduleHours()
+  if (schedErr) {
+    modalError.value = schedErr
     return null
   }
   if (form.action_type === 'preorder') {
@@ -951,6 +1580,33 @@ async function persistCampaign(): Promise<number | null> {
       product_id:
         form.action_type === 'preorder' && form.product_id && form.product_id > 0 ? form.product_id : null,
       badge: form.badge || '',
+    }
+    const scheduleRules = buildScheduleRules()
+    if (scheduleRules) {
+      payload.schedule_rules = scheduleRules
+    } else if (editingId.value != null && hadInitialScheduleRules.value) {
+      payload.schedule_rules = {
+        recurrence_days: [],
+        start_hour: null,
+        end_hour: null,
+        timezone: 'Africa/Dar_es_Salaam',
+      }
+    } else {
+      delete payload.schedule_rules
+    }
+    if (hasTargetingRules.value) {
+      payload.targeting_rules = buildTargetingRules()
+    } else if (editingId.value != null && hadInitialTargetingRules.value) {
+      payload.targeting_rules = {
+        ml_segments: [],
+        exclude_ml_segments: [],
+        vertical_has: [],
+        vertical_missing: [],
+        zones: [],
+        cities: [],
+      }
+    } else {
+      delete payload.targeting_rules
     }
     delete (payload as { remaining_stock?: number | null }).remaining_stock
     delete (payload as { product_slug?: string }).product_slug
@@ -1221,5 +1877,54 @@ onMounted(async () => {
 .campaign-product-results__slug {
   font-size: 0.75rem;
   color: #5c6570;
+}
+.camp-collapsible {
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  background: #fafbfc;
+}
+.camp-collapsible__summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  user-select: none;
+}
+.camp-targeting {
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: #fafbfc;
+}
+.camp-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.camp-pill {
+  border: 1px solid #d7dce2;
+  background: #fff;
+  color: #2c3440;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.camp-pill:hover {
+  border-color: #9ab3e8;
+}
+.camp-pill--on {
+  border-color: #2f6fed;
+  background: #eaf1ff;
+  color: #1c4db8;
+  font-weight: 600;
+}
+.camp-pill--danger {
+  border-color: #dc3545;
+  background: #fdecee;
+  color: #a71d2a;
+  font-weight: 600;
 }
 </style>

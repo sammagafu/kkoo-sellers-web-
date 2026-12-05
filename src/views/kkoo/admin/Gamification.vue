@@ -1,6 +1,341 @@
 <template>
   <VerticalLayout>
-    <b-card title="Gamification">
+    <!-- Profit-Safe Scratch Cards & Weekly Automation -->
+    <b-card class="mb-3" title="Profit-Safe Scratch Cards & Weekly Automation">
+      <p class="text-muted mb-3">
+        Configure profit-capped scratch card reward tiers, daily XP limits, and automatic Monday Weekly Pass rollover.
+      </p>
+
+      <b-alert v-if="configError" variant="danger" show dismissible @dismissed="configError = ''">
+        {{ configError }}
+      </b-alert>
+      <b-alert v-if="configOk" variant="success" show dismissible @dismissed="configOk = ''">
+        {{ configOk }}
+      </b-alert>
+
+      <div v-if="configLoading" class="text-muted py-3">Loading gamification settings…</div>
+      <template v-else>
+        <!-- Automation Toggles & Core XP Limits -->
+        <div class="gamif-section mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h6 class="mb-0">Automation &amp; Daily XP Guardrails</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <b-form-checkbox v-model="config.post_ride_scratch_enabled" switch>
+                <strong>Post-Ride Scratch Cards</strong>
+              </b-form-checkbox>
+              <b-form-checkbox v-model="config.weekly_pass_auto_rollover" switch>
+                <strong>Auto-Rollover Weekly Pass Every Monday</strong>
+              </b-form-checkbox>
+            </div>
+          </div>
+
+          <b-row class="g-3">
+            <b-col sm="6" md="3">
+              <b-form-group label="Daily XP cap" label-for="cfg-daily-xp-cap" class="mb-0">
+                <b-form-input
+                  id="cfg-daily-xp-cap"
+                  v-model.number="config.daily_xp_cap"
+                  type="number"
+                  min="0"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col sm="6" md="3">
+              <b-form-group label="Daily Check-In XP" label-for="cfg-checkin-xp" class="mb-0">
+                <b-form-input
+                  id="cfg-checkin-xp"
+                  v-model.number="config.daily_checkin_xp"
+                  type="number"
+                  min="0"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col sm="6" md="3">
+              <b-form-group label="Streak Milestone Days" label-for="cfg-streak-days" class="mb-0">
+                <b-form-input
+                  id="cfg-streak-days"
+                  v-model.number="config.streak_milestone_days"
+                  type="number"
+                  min="1"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col sm="6" md="3">
+              <b-form-group label="Weekly Pass Reward XP" label-for="cfg-weekly-xp" class="mb-0">
+                <b-form-input
+                  id="cfg-weekly-xp"
+                  v-model.number="config.weekly_pass_reward_xp"
+                  type="number"
+                  min="0"
+                />
+              </b-form-group>
+            </b-col>
+          </b-row>
+        </div>
+
+        <!-- Scratch Card Reward Tiers -->
+        <div class="gamif-section mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h6 class="mb-0">Scratch-Card Reward Tiers (TZS Caps &amp; Minimum Baskets)</h6>
+              <small class="text-muted">
+                Weights are percentages out of 100%. Any remaining weight awards the Consolation prize.
+              </small>
+            </div>
+            <div
+              class="gamif-weight-pill"
+              :class="weightsInvalid ? 'gamif-weight-pill--danger' : 'gamif-weight-pill--ok'"
+            >
+              <span>Total reward weight: <strong>{{ totalRewardWeight }}%</strong></span>
+              <span class="mx-1">·</span>
+              <span v-if="!weightsInvalid">
+                Consolation: <strong>{{ consolationWeight }}%</strong> (should be ≤ 100%)
+              </span>
+              <span v-else>
+                Exceeds 100% by {{ totalRewardWeight - 100 }}% — reduce weights to save
+              </span>
+            </div>
+          </div>
+
+          <b-row class="g-3">
+            <!-- Tier 1: Top % Off -->
+            <b-col lg="6">
+              <div class="gamif-tier-box h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">1. Top % Off Voucher</span>
+                  <span class="badge text-bg-light border">{{ config.scratch_top_percent_weight || 0 }}% weight</span>
+                </div>
+                <b-row class="g-2">
+                  <b-col cols="6">
+                    <b-form-group label="Weight (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_top_percent_weight"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Discount (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_top_percent"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Max Discount Cap (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_top_max_discount_tzs"
+                        type="number"
+                        min="0"
+                        step="500"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Min Order Basket (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_top_min_order_tzs"
+                        type="number"
+                        min="0"
+                        step="1000"
+                      />
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+            </b-col>
+
+            <!-- Tier 2: Fixed TZS Voucher -->
+            <b-col lg="6">
+              <div class="gamif-tier-box h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">2. Fixed TZS Voucher</span>
+                  <span class="badge text-bg-light border">{{ config.scratch_fixed_weight || 0 }}% weight</span>
+                </div>
+                <b-row class="g-2">
+                  <b-col cols="12" sm="4">
+                    <b-form-group label="Weight (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_fixed_weight"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6" sm="4">
+                    <b-form-group label="Voucher Amount (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_fixed_amount_tzs"
+                        type="number"
+                        min="0"
+                        step="500"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6" sm="4">
+                    <b-form-group label="Min Order Basket (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_fixed_min_order_tzs"
+                        type="number"
+                        min="0"
+                        step="1000"
+                      />
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+            </b-col>
+
+            <!-- Tier 3: Free Delivery -->
+            <b-col lg="6">
+              <div class="gamif-tier-box h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">3. Free Delivery</span>
+                  <span class="badge text-bg-light border">{{ config.scratch_free_delivery_weight || 0 }}% weight</span>
+                </div>
+                <b-row class="g-2">
+                  <b-col cols="6">
+                    <b-form-group label="Weight (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_free_delivery_weight"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Free Delivery Max Cap (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_free_delivery_max_tzs"
+                        type="number"
+                        min="0"
+                        step="500"
+                      />
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+            </b-col>
+
+            <!-- Tier 4: Small % Off -->
+            <b-col lg="6">
+              <div class="gamif-tier-box h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">4. Small % Off Voucher</span>
+                  <span class="badge text-bg-light border">{{ config.scratch_small_percent_weight || 0 }}% weight</span>
+                </div>
+                <b-row class="g-2">
+                  <b-col cols="6">
+                    <b-form-group label="Weight (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_small_percent_weight"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Discount (%)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_small_percent"
+                        type="number"
+                        min="0"
+                        max="100"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Max Discount Cap (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_small_max_discount_tzs"
+                        type="number"
+                        min="0"
+                        step="500"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Min Order Basket (TZS)" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_small_min_order_tzs"
+                        type="number"
+                        min="0"
+                        step="1000"
+                      />
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+            </b-col>
+
+            <!-- Consolation Reward -->
+            <b-col cols="12">
+              <div class="gamif-tier-box gamif-tier-box--consolation">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Consolation Prize (Remainder Weight)</span>
+                  <span class="badge text-bg-secondary">{{ consolationWeight }}% automatic remainder</span>
+                </div>
+                <b-row class="g-2">
+                  <b-col sm="6" md="4">
+                    <b-form-group label="Consolation XP" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_consolation_xp"
+                        type="number"
+                        min="0"
+                      />
+                    </b-form-group>
+                  </b-col>
+                  <b-col sm="6" md="4">
+                    <b-form-group label="Consolation Points" class="mb-0">
+                      <b-form-input
+                        v-model.number="config.scratch_consolation_points"
+                        type="number"
+                        min="0"
+                      />
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+            </b-col>
+          </b-row>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <b-button
+            variant="primary"
+            :disabled="configSaving || weightsInvalid"
+            @click="saveConfig"
+          >
+            {{ configSaving ? 'Saving…' : 'Save Settings' }}
+          </b-button>
+          <b-button
+            variant="outline-success"
+            :disabled="rolloverLoading"
+            @click="triggerWeeklyRollover"
+          >
+            {{ rolloverLoading ? 'Rolling over…' : 'Rollover Weekly Pass Now' }}
+          </b-button>
+          <b-button
+            variant="outline-secondary"
+            :disabled="configLoading"
+            @click="loadConfig"
+          >
+            Reload Settings
+          </b-button>
+        </div>
+      </template>
+    </b-card>
+
+    <!-- Achievements Table -->
+    <b-card title="Achievements">
       <p class="text-muted mb-3">
         Manage achievements and grant them manually for support or campaigns.
       </p>
@@ -99,16 +434,61 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import {
   adminCreateAchievement,
+  adminGetGamificationConfig,
   adminGrantAchievement,
   adminListAchievements,
   adminPatchAchievement,
+  adminTriggerWeeklyPassRollover,
+  adminUpdateGamificationConfig,
 } from '@/api/gamification'
-import type { Achievement } from '@/types/gamification'
+import type { Achievement, GamificationConfig } from '@/types/gamification'
 import { formatApiError } from '@/utils/formatApiError'
+import { toastError, toastSuccess } from '@/utils/toast'
+
+const defaultConfig: GamificationConfig = {
+  daily_xp_cap: 500,
+  daily_checkin_xp: 20,
+  streak_milestone_days: 7,
+  post_ride_scratch_enabled: true,
+  weekly_pass_auto_rollover: true,
+  weekly_pass_reward_xp: 250,
+  scratch_top_percent_weight: 5,
+  scratch_top_percent: 15,
+  scratch_top_max_discount_tzs: 10000,
+  scratch_top_min_order_tzs: 40000,
+  scratch_fixed_weight: 15,
+  scratch_fixed_amount_tzs: 2000,
+  scratch_fixed_min_order_tzs: 15000,
+  scratch_free_delivery_weight: 20,
+  scratch_free_delivery_max_tzs: 3500,
+  scratch_small_percent_weight: 25,
+  scratch_small_percent: 5,
+  scratch_small_max_discount_tzs: 3000,
+  scratch_small_min_order_tzs: 15000,
+  scratch_consolation_xp: 25,
+  scratch_consolation_points: 10,
+}
+
+const config = reactive<GamificationConfig>({ ...defaultConfig })
+const configLoading = ref(false)
+const configSaving = ref(false)
+const rolloverLoading = ref(false)
+const configError = ref('')
+const configOk = ref('')
+
+const totalRewardWeight = computed(() => {
+  const w1 = Number(config.scratch_top_percent_weight) || 0
+  const w2 = Number(config.scratch_fixed_weight) || 0
+  const w3 = Number(config.scratch_free_delivery_weight) || 0
+  const w4 = Number(config.scratch_small_percent_weight) || 0
+  return w1 + w2 + w3 + w4
+})
+const consolationWeight = computed(() => Math.max(0, 100 - totalRewardWeight.value))
+const weightsInvalid = computed(() => totalRewardWeight.value > 100)
 
 const achievements = ref<Achievement[]>([])
 const loading = ref(false)
@@ -145,6 +525,69 @@ const achievementCodeOptions = computed(() => [
   { value: '', text: 'Select…' },
   ...achievements.value.map((a) => ({ value: a.code, text: `${a.title} (${a.code})` })),
 ])
+
+function applyConfig(data: Partial<GamificationConfig>) {
+  Object.assign(config, {
+    ...defaultConfig,
+    ...data,
+  })
+}
+
+async function loadConfig() {
+  configLoading.value = true
+  configError.value = ''
+  try {
+    const data = await adminGetGamificationConfig()
+    applyConfig(data)
+  } catch (e) {
+    configError.value = formatApiError(e, 'Could not load gamification settings')
+  } finally {
+    configLoading.value = false
+  }
+}
+
+async function saveConfig() {
+  configError.value = ''
+  configOk.value = ''
+  if (weightsInvalid.value) {
+    configError.value = `Total scratch-card reward weight is ${totalRewardWeight.value}% — it must be 100% or less.`
+    toastError(configError.value)
+    return
+  }
+  configSaving.value = true
+  try {
+    const updated = await adminUpdateGamificationConfig({ ...config })
+    applyConfig(updated)
+    configOk.value = 'Gamification & scratch-card settings saved.'
+    toastSuccess(configOk.value)
+  } catch (e) {
+    configError.value = formatApiError(e, 'Could not save gamification settings')
+    toastError(configError.value)
+  } finally {
+    configSaving.value = false
+  }
+}
+
+async function triggerWeeklyRollover() {
+  configError.value = ''
+  configOk.value = ''
+  rolloverLoading.value = true
+  try {
+    const res = await adminTriggerWeeklyPassRollover()
+    const passTitle = res.pass?.title || `Pass #${res.pass?.id ?? ''}`
+    if (res.created) {
+      configOk.value = `Weekly Pass rolled over and created: "${passTitle}" (${res.pass?.start_at ?? ''} → ${res.pass?.end_at ?? ''}).`
+    } else {
+      configOk.value = `Weekly Pass already active for this week: "${passTitle}" (${res.pass?.start_at ?? ''} → ${res.pass?.end_at ?? ''}).`
+    }
+    toastSuccess(configOk.value)
+  } catch (e) {
+    configError.value = formatApiError(e, 'Weekly pass rollover failed')
+    toastError(configError.value)
+  } finally {
+    rolloverLoading.value = false
+  }
+}
 
 async function load() {
   loading.value = true
@@ -237,5 +680,41 @@ async function grant() {
   }
 }
 
-onMounted(load)
+onMounted(async () => {
+  await Promise.all([loadConfig(), load()])
+})
 </script>
+
+<style scoped>
+.gamif-section {
+  border: 1px solid var(--bs-border-color, #e6e8ec);
+  border-radius: 0.6rem;
+  padding: 1rem;
+  background: var(--bs-body-bg, #fff);
+}
+.gamif-tier-box {
+  border: 1px solid var(--bs-border-color, #e6e8ec);
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+  background: var(--bs-tertiary-bg, #f8f9fa);
+}
+.gamif-tier-box--consolation {
+  background: rgba(13, 110, 253, 0.03);
+}
+.gamif-weight-pill {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.gamif-weight-pill--ok {
+  background: #e8f5ee;
+  border-color: #b7e0c2;
+  color: #146c43;
+}
+.gamif-weight-pill--danger {
+  background: #fbeaea;
+  border-color: #f1aeb5;
+  color: #b02a37;
+}
+</style>

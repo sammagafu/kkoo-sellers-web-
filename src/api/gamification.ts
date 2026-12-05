@@ -10,7 +10,11 @@ import type {
   ScratchCard,
   XPEvent,
   GameLeaderboardEntry,
+  GamificationConfig,
+  WeeklyPassRolloverResult,
 } from '../types/gamification'
+
+export type { GamificationConfig, WeeklyPassRolloverResult }
 
 // Public endpoints (no auth required)
 export async function listAchievements(params?: {
@@ -96,4 +100,18 @@ export async function adminGrantAchievement(data: {
   return client
     .post('/admin/gamification/achievements/grant/', data)
     .then((r) => r.data)
+}
+
+export async function adminGetGamificationConfig(): Promise<GamificationConfig> {
+  return client.get('/admin/gamification/config/').then((r) => r.data)
+}
+
+export async function adminUpdateGamificationConfig(
+  data: Partial<GamificationConfig>
+): Promise<GamificationConfig> {
+  return client.put('/admin/gamification/config/', data).then((r) => r.data)
+}
+
+export async function adminTriggerWeeklyPassRollover(): Promise<WeeklyPassRolloverResult> {
+  return client.post('/admin/gamification/weekly-rollover/', {}).then((r) => r.data)
 }

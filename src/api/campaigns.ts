@@ -9,6 +9,34 @@ export type CampaignChannel = 'web_advert' | 'app_advert' | 'web_banner' | 'app_
 
 export type CampaignActionType = '' | 'preorder' | string
 
+export interface CampaignScheduleRules {
+  /** 0 = Sunday .. 6 = Saturday */
+  recurrence_days: number[]
+  start_hour: number | null
+  end_hour: number | null
+  timezone: string
+}
+
+export interface CampaignTargetingRules {
+  ml_segments?: string[]
+  exclude_ml_segments?: string[]
+  vertical_has?: string[]
+  vertical_missing?: string[]
+  min_level?: number | null
+  max_level?: number | null
+  min_orders?: number | null
+  max_orders?: number | null
+  zones?: string[]
+  cities?: string[]
+  days_inactive_min?: number | null
+  days_inactive_max?: number | null
+}
+
+export interface CampaignTargetingPreviewResult {
+  matched_users: number
+  sample_user_ids: number[]
+}
+
 export type AppCampaignPayload = {
   id?: number
   title: string
@@ -40,6 +68,8 @@ export type AppCampaignPayload = {
   target_app_key?: string
   max_impressions_per_user?: number
   cooldown_hours?: number
+  schedule_rules?: CampaignScheduleRules | null
+  targeting_rules?: CampaignTargetingRules | null
   is_active?: boolean
   created_at?: string
   updated_at?: string
@@ -84,4 +114,19 @@ export const campaignsAdminApi = {
   push(id: number, data?: CampaignPushPayload) {
     return client.post(`/admin/campaigns/${id}/push/`, data ?? {})
   },
+  previewTargeting(targeting_rules: CampaignTargetingRules) {
+    return client.post<CampaignTargetingPreviewResult>('/admin/campaigns/targeting/preview/', {
+      targeting_rules,
+    })
+  },
+}
+
+export async function adminPreviewCampaignTargeting(
+  targeting_rules: CampaignTargetingRules
+): Promise<CampaignTargetingPreviewResult> {
+  return client
+    .post<CampaignTargetingPreviewResult>('/admin/campaigns/targeting/preview/', {
+      targeting_rules,
+    })
+    .then((r) => r.data)
 }

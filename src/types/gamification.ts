@@ -78,3 +78,37 @@ export interface GameLeaderboardEntry {
 
 // Response wrappers
 export interface Streak extends UserStreak {}
+
+export interface GamificationConfig {
+  daily_xp_cap: number
+  daily_checkin_xp: number
+  streak_milestone_days: number
+  post_ride_scratch_enabled: boolean
+  weekly_pass_auto_rollover: boolean
+  weekly_pass_reward_xp: number
+  scratch_top_percent_weight: number
+  scratch_top_percent: number
+  scratch_top_max_discount_tzs: number
+  scratch_top_min_order_tzs: number
+  scratch_fixed_weight: number
+  scratch_fixed_amount_tzs: number
+  scratch_fixed_min_order_tzs: number
+  scratch_free_delivery_weight: number
+  scratch_free_delivery_max_tzs: number
+  scratch_small_percent_weight: number
+  scratch_small_percent: number
+  scratch_small_max_discount_tzs: number
+  scratch_small_min_order_tzs: number
+  scratch_consolation_xp: number
+  scratch_consolation_points: number
+}
+
+export interface WeeklyPassRolloverResult {
+  created: boolean
+  pass: {
+    id: number
+    title: string
+    start_at: string
+    end_at: string
+  }
+}

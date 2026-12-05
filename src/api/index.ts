@@ -90,7 +90,17 @@ export { premiumAdminApi } from './premium'
 export { ridesApi, type RideRequestPayload } from './rides'
 export { documentTypesAdminApi, documentRequirementsAdminApi, documentRequirementsPublicApi } from './documents'
 export { weeklyPassApi } from './weeklyPass'
-export { campaignsAdminApi, type AppCampaignPayload, type CampaignPlacement, type CampaignChannel } from './campaigns'
+export {
+  campaignsAdminApi,
+  adminPreviewCampaignTargeting,
+  type AppCampaignPayload,
+  type CampaignPushPayload,
+  type CampaignPlacement,
+  type CampaignChannel,
+  type CampaignScheduleRules,
+  type CampaignTargetingRules,
+  type CampaignTargetingPreviewResult,
+} from './campaigns'
 export { whatsappBroadcastsAdminApi, type OfferBroadcastRow, type OfferBroadcastPayload } from './whatsappBroadcasts'
 export { pushAnnouncementsApi, type AnnounceSalePayload } from './pushAnnouncements'
 export { partnersAdminApi } from './partners'
@@ -138,6 +148,11 @@ export {
   adminCreateAchievement,
   adminPatchAchievement,
   adminGrantAchievement,
+  adminGetGamificationConfig,
+  adminUpdateGamificationConfig,
+  adminTriggerWeeklyPassRollover,
+  type GamificationConfig,
+  type WeeklyPassRolloverResult,
 } from './gamification'
 export {
   adminListChallenges,
