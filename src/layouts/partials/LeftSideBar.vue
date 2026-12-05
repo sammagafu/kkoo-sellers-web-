@@ -1,6 +1,6 @@
 <template>
   <div class="main-nav">
-    <LogoBox />
+    <LogoBox :variant="useLayout.layout.leftSideBarColor === 'light' ? 'light' : 'dark'" />
 
     <!-- Menu Toggle Button (sm-hover) -->
     <button type="button" class="button-sm-hover" aria-label="Show Full Sidebar" @click="toggleMenuSize">

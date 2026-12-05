@@ -23,12 +23,19 @@ type PropsType = {
   customClass?: string
   logoClass?: string
   logoHeight?: number
+  /** Surface tone the logo sits on: 'light' (Purple+Gold), 'dark' (Gold+Off-white), or 'auto' (follows theme). */
+  variant?: 'auto' | 'light' | 'dark'
 }
 
-withDefaults(defineProps<PropsType>(), {
+const props = withDefaults(defineProps<PropsType>(), {
   logoHeight: 40,
+  variant: 'auto',
 })
 
 const layout = useLayoutStore()
-const logoSrc = computed(() => (layout.layout.theme === 'dark' ? logoDark : logoLight))
+const resolvedVariant = computed<'light' | 'dark'>(() => {
+  if (props.variant === 'light' || props.variant === 'dark') return props.variant
+  return layout.layout.theme === 'dark' ? 'dark' : 'light'
+})
+const logoSrc = computed(() => (resolvedVariant.value === 'dark' ? logoDark : logoLight))
 </script>

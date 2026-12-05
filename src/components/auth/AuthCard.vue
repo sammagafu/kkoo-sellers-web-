@@ -1,7 +1,7 @@
 <template>
   <article class="auth-center-card" :class="cardClass">
     <div v-if="showLogo" class="auth-center-card__logo-wrap">
-      <LogoBox customClass="auth-center-card__logo" :logo-height="logoHeight" />
+      <LogoBox customClass="auth-center-card__logo" :logo-height="logoHeight" variant="light" />
       <span v-if="portalEyebrow" class="auth-center-card__portal">{{ portalEyebrow }}</span>
     </div>
     <div v-else class="auth-center-card__icon" aria-hidden="true">
