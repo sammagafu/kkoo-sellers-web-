@@ -63,7 +63,28 @@ export {
   type PayoutMethodsSettings,
   type PayoutMethodOption,
 } from './payouts'
-export { logisticsPublicApi, logisticsBuyerApi, logisticsAdminApi, logisticsAreasApi, type DispatchRulesPayload } from './logistics'
+export {
+  logisticsPublicApi,
+  logisticsBuyerApi,
+  logisticsAdminApi,
+  logisticsAreasApi,
+  adminPlanMlRoutes,
+  adminDispatchMlRoutes,
+  adminListMlRoutes,
+  type DispatchRulesPayload,
+  type FleetRole,
+  type EnergyType,
+  type LogisticsSettingsPayload,
+  type DriverUpdatePayload,
+  type MlRouteStop,
+  type MlPlannedCluster,
+  type MlPlanRoutesRequest,
+  type MlPlanRoutesResponse,
+  type MlDispatchRoutesRequest,
+  type MlDispatchedRoute,
+  type MlDispatchRoutesResponse,
+  type MlListRoutesResponse,
+} from './logistics'
 export { usersAdminApi, sellersAdminApi, kycAdminApi, sellerDocumentsApi } from './users'
 export {
   analyticsAdminApi,

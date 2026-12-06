@@ -3,7 +3,12 @@
     <b-row>
       <b-col>
         <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.logistics.zones' }">Back to Delivery Zones</b-button>
+          <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.logistics' }">
+            Logistics &amp; ML Wave Planner
+          </b-button>
+          <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.logistics.zones' }">
+            Back to Delivery Zones
+          </b-button>
         </div>
         <b-card title="Logistics Settings" class="mb-4">
           <p class="text-muted">Commission, payout rules, and minimum payout. Changes apply to rider earnings calculation.</p>
@@ -153,6 +158,104 @@
             </b-row>
             <b-button type="submit" variant="primary" :disabled="passengerSaving">Save passenger pricing</b-button>
             <b-alert v-if="passengerSaveError" variant="danger" show class="mt-2">{{ passengerSaveError }}</b-alert>
+          </b-form>
+        </b-card>
+
+        <b-card v-if="!endpointUnavailable && settings" title="Online-Payment Ride Discount" class="mb-4">
+          <p class="text-muted mb-3">
+            Automatic discount applied to passenger rides paid online (mobile money / card / wallet) to encourage cashless rides.
+          </p>
+          <b-form @submit.prevent="saveRideDiscount">
+            <b-row>
+              <b-col md="6">
+                <b-form-group label="Online-Payment Ride Discount (%)" label-for="online-ride-discount-pct">
+                  <b-form-input
+                    id="online-ride-discount-pct"
+                    v-model.number="rideDiscountForm.online_ride_discount_percent"
+                    type="number"
+                    min="0"
+                    max="50"
+                    step="0.5"
+                  />
+                  <small class="text-muted">Percentage off the fare for online-paid rides (0–50%).</small>
+                </b-form-group>
+              </b-col>
+              <b-col md="6">
+                <b-form-group label="Max Discount Cap (TZS)" label-for="online-ride-discount-max">
+                  <b-form-input
+                    id="online-ride-discount-max"
+                    v-model.number="rideDiscountForm.online_ride_discount_max_tzs"
+                    type="number"
+                    min="0"
+                    step="100"
+                  />
+                  <small class="text-muted">Maximum TZS discount per ride (0 = no cap).</small>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-button type="submit" variant="primary" :disabled="rideDiscountSaving">Save ride discount</b-button>
+            <b-alert v-if="rideDiscountSaveError" variant="danger" show class="mt-2">{{ rideDiscountSaveError }}</b-alert>
+          </b-form>
+        </b-card>
+
+        <b-card v-if="!endpointUnavailable && settings" title="Non-Express Electric Tricycle Wave Dispatch (ML)" class="mb-4">
+          <p class="text-muted mb-3">
+            Schedule and clustering thresholds for batched non-express deliveries dispatched to owned EV tricycles.
+          </p>
+          <b-form @submit.prevent="saveNonExpressWaveSettings">
+            <b-row>
+              <b-col md="6">
+                <b-form-group label="Daily Non-Express Wave Hours (EAT)" label-for="wave-hours">
+                  <b-form-input
+                    id="wave-hours"
+                    v-model="waveForm.non_express_wave_hours"
+                    type="text"
+                    placeholder="10:00,14:00,17:30"
+                  />
+                  <small class="text-muted">Comma-separated 24h East Africa Time (EAT) dispatch times, e.g. 10:00,14:00,17:30.</small>
+                </b-form-group>
+              </b-col>
+              <b-col md="3">
+                <b-form-group label="Max Stops Per Tricycle Route" label-for="wave-max-stops">
+                  <b-form-input
+                    id="wave-max-stops"
+                    v-model.number="waveForm.non_express_max_stops_per_route"
+                    type="number"
+                    min="2"
+                    max="50"
+                    step="1"
+                  />
+                </b-form-group>
+              </b-col>
+              <b-col md="3">
+                <b-form-group label="Cluster Radius (km)" label-for="wave-cluster-radius">
+                  <b-form-input
+                    id="wave-cluster-radius"
+                    v-model.number="waveForm.non_express_cluster_radius_km"
+                    type="number"
+                    min="0.5"
+                    max="25"
+                    step="0.5"
+                  />
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col md="12">
+                <b-form-group label="Auto-Dispatch Daily Waves" label-for="wave-auto-dispatch">
+                  <b-form-checkbox id="wave-auto-dispatch" v-model="waveForm.non_express_auto_dispatch" switch>
+                    Automatically cluster and dispatch pending non-express orders to EV tricycles at each scheduled wave time
+                  </b-form-checkbox>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <b-button type="submit" variant="primary" :disabled="waveSaving">Save wave settings</b-button>
+              <b-button variant="outline-primary" :to="{ name: 'admin.logistics' }">
+                Open ML Wave Planner
+              </b-button>
+            </div>
+            <b-alert v-if="waveSaveError" variant="danger" show class="mt-2">{{ waveSaveError }}</b-alert>
           </b-form>
         </b-card>
 
@@ -310,8 +413,13 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import { ref, reactive, onMounted } from 'vue'
-import { logisticsAdminApi, type DispatchRulesPayload } from '@/api'
+import {
+  logisticsAdminApi,
+  type DispatchRulesPayload,
+  type LogisticsSettingsPayload,
+} from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { toastSuccess } from '@/utils/toast'
 
 const loading = ref(false)
 const saving = ref(false)
@@ -322,21 +430,7 @@ const dispatchSaving = ref(false)
 const dispatchError = ref('')
 /** True when backend returns 404/405 for GET settings (endpoint not implemented). */
 const endpointUnavailable = ref(false)
-const settings = ref<{
-  delivery_commission_percent?: number
-  payout_every_n_rides?: number
-  free_rides_before_payout?: number
-  min_payout_amount?: number
-  passenger_per_km_fuel?: number
-  passenger_per_km_gas?: number
-  passenger_per_km_ev?: number
-  passenger_vehicle_mult_boda?: number
-  passenger_vehicle_mult_bajaj?: number
-  passenger_vehicle_mult_car?: number
-  buy_for_me_free_radius_meters?: number
-  buy_for_me_per_km_surcharge_tzs?: number
-  updated_at?: string
-} | null>(null)
+const settings = ref<LogisticsSettingsPayload | null>(null)
 
 const form = reactive({
   delivery_commission_percent: 0,
@@ -362,6 +456,22 @@ const buyForMeForm = reactive({
 })
 const buyForMeSaving = ref(false)
 const buyForMeSaveError = ref('')
+
+const rideDiscountForm = reactive({
+  online_ride_discount_percent: 10,
+  online_ride_discount_max_tzs: 1500,
+})
+const rideDiscountSaving = ref(false)
+const rideDiscountSaveError = ref('')
+
+const waveForm = reactive({
+  non_express_wave_hours: '10:00,14:00,17:30',
+  non_express_max_stops_per_route: 12,
+  non_express_cluster_radius_km: 3.5,
+  non_express_auto_dispatch: true,
+})
+const waveSaving = ref(false)
+const waveSaveError = ref('')
 
 const dispatchForm = reactive<DispatchRulesPayload>({
   dispatch_directed_offers_enabled: true,
@@ -395,6 +505,12 @@ async function load() {
     passengerForm.passenger_vehicle_mult_car = settings.value?.passenger_vehicle_mult_car ?? 0
     buyForMeForm.buy_for_me_free_radius_meters = settings.value?.buy_for_me_free_radius_meters ?? 2000
     buyForMeForm.buy_for_me_per_km_surcharge_tzs = settings.value?.buy_for_me_per_km_surcharge_tzs ?? 500
+    rideDiscountForm.online_ride_discount_percent = settings.value?.online_ride_discount_percent ?? 10
+    rideDiscountForm.online_ride_discount_max_tzs = settings.value?.online_ride_discount_max_tzs ?? 1500
+    waveForm.non_express_wave_hours = settings.value?.non_express_wave_hours ?? '10:00,14:00,17:30'
+    waveForm.non_express_max_stops_per_route = settings.value?.non_express_max_stops_per_route ?? 12
+    waveForm.non_express_cluster_radius_km = settings.value?.non_express_cluster_radius_km ?? 3.5
+    waveForm.non_express_auto_dispatch = settings.value?.non_express_auto_dispatch ?? true
   } catch (e: unknown) {
     const status = (e as { response?: { status?: number } })?.response?.status
     if (status === 404 || status === 405) {
@@ -480,10 +596,47 @@ async function savePassengerPricing() {
       passenger_vehicle_mult_car: passengerForm.passenger_vehicle_mult_car || undefined,
     })
     await load()
+    toastSuccess('Passenger pricing saved')
   } catch (e: unknown) {
     passengerSaveError.value = formatApiError(e, 'Failed to save passenger pricing')
   } finally {
     passengerSaving.value = false
+  }
+}
+
+async function saveRideDiscount() {
+  rideDiscountSaveError.value = ''
+  rideDiscountSaving.value = true
+  try {
+    await logisticsAdminApi.updateSettings({
+      online_ride_discount_percent: Number(rideDiscountForm.online_ride_discount_percent) || 0,
+      online_ride_discount_max_tzs: Number(rideDiscountForm.online_ride_discount_max_tzs) || 0,
+    })
+    await load()
+    toastSuccess('Online-payment ride discount saved')
+  } catch (e: unknown) {
+    rideDiscountSaveError.value = formatApiError(e, 'Failed to save online-payment ride discount')
+  } finally {
+    rideDiscountSaving.value = false
+  }
+}
+
+async function saveNonExpressWaveSettings() {
+  waveSaveError.value = ''
+  waveSaving.value = true
+  try {
+    await logisticsAdminApi.updateSettings({
+      non_express_wave_hours: waveForm.non_express_wave_hours.trim() || '10:00,14:00,17:30',
+      non_express_max_stops_per_route: Math.max(2, Number(waveForm.non_express_max_stops_per_route) || 12),
+      non_express_cluster_radius_km: Math.max(0.5, Number(waveForm.non_express_cluster_radius_km) || 3.5),
+      non_express_auto_dispatch: Boolean(waveForm.non_express_auto_dispatch),
+    })
+    await load()
+    toastSuccess('Non-express EV tricycle wave settings saved')
+  } catch (e: unknown) {
+    waveSaveError.value = formatApiError(e, 'Failed to save non-express wave settings')
+  } finally {
+    waveSaving.value = false
   }
 }
 

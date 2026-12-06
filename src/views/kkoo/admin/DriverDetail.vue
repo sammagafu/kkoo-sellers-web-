@@ -18,7 +18,18 @@
           <b-list-group-item><strong>Status</strong> {{ driver.status ?? '—' }}</b-list-group-item>
           <b-list-group-item>
             <strong>Verification</strong>
-            <b-badge :variant="verificationVariant">{{ driver.verification_status ?? 'pending' }}</b-badge>
+            <b-badge :variant="verificationVariant" class="ms-2">{{ driver.verification_status ?? 'pending' }}</b-badge>
+          </b-list-group-item>
+          <b-list-group-item>
+            <strong>Vehicle &amp; Fleet</strong>
+            <span class="ms-2 text-capitalize">{{ driver.vehicle_type ?? '—' }}</span>
+            <b-badge :variant="fleetRoleVariant(driver.fleet_role)" class="ms-2">
+              {{ fleetRoleLabel(driver.fleet_role) }}
+            </b-badge>
+            <b-badge v-if="driver.is_company_fleet" variant="dark" class="ms-1">Company Fleet</b-badge>
+            <b-badge :variant="energyVariant(driver.energy_type)" class="ms-1">
+              {{ energyLabel(driver.energy_type) }}
+            </b-badge>
           </b-list-group-item>
           <b-list-group-item v-if="driver.rejection_reason"><strong>Rejection reason</strong> {{ driver.rejection_reason }}</b-list-group-item>
         </b-list-group>
@@ -35,6 +46,49 @@
             <b-form-textarea v-model="rejectReason" rows="3" placeholder="Why is this driver application declined?" />
           </b-form-group>
         </b-modal>
+      </b-card>
+
+      <b-card title="Owned EV Fleet &amp; Energy" class="mb-4">
+        <p class="text-muted small mb-3">
+          Configure whether this rider operates a KKOO-owned EV vehicle and which dispatch pool they belong to:
+          <strong>EV Bike Express</strong> (instant express deliveries), <strong>EV Tricycle Batch</strong> (ML non-express waves), or <strong>Organic</strong> (marketplace).
+        </p>
+        <b-form @submit.prevent="saveFleetSettings">
+          <b-row class="align-items-end">
+            <b-col md="4">
+              <b-form-group label="Fleet Role" label-for="driver-fleet-role">
+                <b-form-select
+                  id="driver-fleet-role"
+                  v-model="fleetForm.fleet_role"
+                  :options="fleetRoleOptions"
+                  @update:model-value="onFleetRoleChange"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col md="4">
+              <b-form-group label="Energy Type" label-for="driver-energy-type">
+                <b-form-select
+                  id="driver-energy-type"
+                  v-model="fleetForm.energy_type"
+                  :options="energyTypeOptions"
+                />
+              </b-form-group>
+            </b-col>
+            <b-col md="4">
+              <b-form-group label="Ownership" label-for="driver-company-fleet">
+                <b-form-checkbox id="driver-company-fleet" v-model="fleetForm.is_company_fleet" switch>
+                  Company-owned EV fleet
+                </b-form-checkbox>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+            <b-button type="submit" variant="primary" size="sm" :disabled="fleetSaving">
+              {{ fleetSaving ? 'Saving…' : 'Save fleet role' }}
+            </b-button>
+          </div>
+          <b-alert v-if="fleetSaveError" variant="danger" show class="mt-2 mb-0">{{ fleetSaveError }}</b-alert>
+        </b-form>
       </b-card>
 
       <b-card no-body>
@@ -87,10 +141,11 @@
 
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { logisticsAdminApi } from '@/api'
+import { logisticsAdminApi, type EnergyType, type FleetRole } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { toastError, toastSuccess } from '@/utils/toast'
 
 const route = useRoute()
 const loading = ref(false)
@@ -101,6 +156,78 @@ const verifyError = ref('')
 const driver = ref<Record<string, unknown> | null>(null)
 const showRejectModal = ref(false)
 const rejectReason = ref('')
+
+const fleetSaving = ref(false)
+const fleetSaveError = ref('')
+const fleetForm = reactive<{
+  is_company_fleet: boolean
+  fleet_role: FleetRole
+  energy_type: EnergyType
+}>({
+  is_company_fleet: false,
+  fleet_role: 'organic',
+  energy_type: 'fuel',
+})
+
+const fleetRoleOptions: Array<{ value: FleetRole; text: string }> = [
+  { value: 'organic', text: 'Organic (Marketplace)' },
+  { value: 'ev_bike_express', text: 'EV Bike Express' },
+  { value: 'ev_tricycle_batch', text: 'EV Tricycle Batch' },
+]
+
+const energyTypeOptions: Array<{ value: EnergyType; text: string }> = [
+  { value: 'fuel', text: 'Fuel (Petrol / Diesel)' },
+  { value: 'gas', text: 'Gas / LPG' },
+  { value: 'ev', text: 'Electric (EV)' },
+]
+
+function normalizeFleetRole(val: unknown): FleetRole {
+  const s = String(val ?? '').trim().toLowerCase()
+  if (s === 'ev_bike_express' || s === 'ev_tricycle_batch') return s
+  return 'organic'
+}
+
+function normalizeEnergyType(val: unknown): EnergyType {
+  const s = String(val ?? '').trim().toLowerCase()
+  if (s === 'ev' || s === 'gas') return s
+  return 'fuel'
+}
+
+function fleetRoleLabel(val: unknown): string {
+  const r = normalizeFleetRole(val)
+  if (r === 'ev_bike_express') return 'EV Bike Express'
+  if (r === 'ev_tricycle_batch') return 'EV Tricycle Batch'
+  return 'Organic'
+}
+
+function fleetRoleVariant(val: unknown): 'info' | 'success' | 'secondary' {
+  const r = normalizeFleetRole(val)
+  if (r === 'ev_bike_express') return 'info'
+  if (r === 'ev_tricycle_batch') return 'success'
+  return 'secondary'
+}
+
+function energyLabel(val: unknown): string {
+  const e = normalizeEnergyType(val)
+  if (e === 'ev') return 'EV'
+  if (e === 'gas') return 'Gas'
+  return 'Fuel'
+}
+
+function energyVariant(val: unknown): 'success' | 'warning' | 'light' {
+  const e = normalizeEnergyType(val)
+  if (e === 'ev') return 'success'
+  if (e === 'gas') return 'warning'
+  return 'light'
+}
+
+function onFleetRoleChange(nextRole: unknown) {
+  const role = normalizeFleetRole(nextRole)
+  if (role === 'ev_bike_express' || role === 'ev_tricycle_batch') {
+    fleetForm.is_company_fleet = true
+    fleetForm.energy_type = 'ev'
+  }
+}
 
 const docsLoading = ref(false)
 const docsError = ref('')
@@ -162,6 +289,9 @@ async function load() {
     const id = Number(route.params.id)
     const { data } = await logisticsAdminApi.getDriver(id)
     driver.value = (data ?? {}) as Record<string, unknown>
+    fleetForm.is_company_fleet = Boolean(driver.value.is_company_fleet)
+    fleetForm.fleet_role = normalizeFleetRole(driver.value.fleet_role)
+    fleetForm.energy_type = normalizeEnergyType(driver.value.energy_type)
   } catch (e: unknown) {
     error.value = formatApiError(e, 'Failed to load driver')
     driver.value = null
@@ -223,6 +353,26 @@ function onRejectOk() {
     return
   }
   void verify('reject', reason)
+}
+
+async function saveFleetSettings() {
+  fleetSaveError.value = ''
+  fleetSaving.value = true
+  try {
+    const id = Number(route.params.id)
+    await logisticsAdminApi.updateDriver(id, {
+      is_company_fleet: fleetForm.is_company_fleet,
+      fleet_role: fleetForm.fleet_role,
+      energy_type: fleetForm.energy_type,
+    })
+    await load()
+    toastSuccess('Driver EV fleet role updated')
+  } catch (e: unknown) {
+    fleetSaveError.value = formatApiError(e, 'Failed to update driver fleet role')
+    toastError(fleetSaveError.value)
+  } finally {
+    fleetSaving.value = false
+  }
 }
 
 onMounted(async () => {
