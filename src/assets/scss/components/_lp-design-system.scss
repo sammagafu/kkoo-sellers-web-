@@ -116,27 +116,27 @@
 .lp-display-1 {
   font-size: clamp(2rem, 6vw, 3rem);
   font-weight: $kkoo-font-extrabold;
-  line-height: $kkoo-line-height-tight;
+  line-height: 1.2;
   letter-spacing: $kkoo-letter-spacing-tight;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   text-wrap: balance;
 }
 
 .lp-display-2 {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   font-weight: $kkoo-font-bold;
-  line-height: 1.15;
+  line-height: 1.22;
   letter-spacing: -0.01em;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   text-wrap: balance;
 }
 
 .lp-h1 {
   font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
   font-weight: $kkoo-font-bold;
-  line-height: 1.2;
+  line-height: 1.24;
   letter-spacing: -0.02em;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   text-wrap: balance;
   margin-bottom: $kkoo-spacing-lg;
 }
@@ -144,35 +144,35 @@
 .lp-h2 {
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: $kkoo-font-bold;
-  line-height: 1.3;
+  line-height: 1.26;
   letter-spacing: -0.01em;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   text-wrap: balance;
   margin-bottom: $kkoo-spacing-md;
 }
 
 .lp-h3 {
   font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-  font-weight: $kkoo-font-semibold;
-  line-height: 1.4;
+  font-weight: $kkoo-font-bold;
+  line-height: 1.32;
   letter-spacing: 0;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   margin-bottom: $kkoo-spacing-md;
 }
 
 .lp-h4 {
   font-size: $kkoo-font-size-lg;
-  font-weight: $kkoo-font-semibold;
-  line-height: 1.4;
-  color: $kkoo-text-dark;
+  font-weight: $kkoo-font-bold;
+  line-height: 1.36;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   margin-bottom: $kkoo-spacing-sm;
 }
 
 .lp-subtitle {
   font-size: clamp(1rem, 0.55vw + 0.9rem, 1.125rem);
-  font-weight: $kkoo-font-regular;
+  font-weight: $kkoo-font-medium;
   line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
   max-width: 65ch;
   margin-bottom: 0;
 }
@@ -181,14 +181,14 @@
   font-size: $kkoo-font-size-base;
   font-weight: $kkoo-font-regular;
   line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
 }
 
 .lp-body-sm {
   font-size: $kkoo-font-size-sm;
   font-weight: $kkoo-font-regular;
   line-height: 1.6;
-  color: #888;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
 }
 
 .lp-kicker {
@@ -196,7 +196,7 @@
   font-weight: $kkoo-font-bold;
   text-transform: uppercase;
   letter-spacing: $kkoo-letter-spacing-wider;
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #{$kkoo-primary-text});
   margin-bottom: $kkoo-spacing-sm;
 }
 
@@ -236,6 +236,7 @@
   background: $kkoo-gradient-primary;
   color: white;
   font-size: $kkoo-font-size-base;
+  font-weight: $kkoo-font-bold;
   padding: $kkoo-spacing-md $kkoo-spacing-2xl;
   min-height: 44px;
 
@@ -291,11 +292,12 @@
   }
 }
 
-// Accent Button - Alternative primary (gold)
+// Accent Button - Alternative primary (gold + high-contrast dark ink)
 .lp-btn--accent {
   background: $kkoo-gradient-accent;
-  color: white;
+  color: #1A1423;
   font-size: $kkoo-font-size-base;
+  font-weight: $kkoo-font-bold;
   padding: $kkoo-spacing-md $kkoo-spacing-2xl;
   min-height: 44px;
 
@@ -351,10 +353,10 @@
 // ============================================================================
 
 .lp-card {
-  background: white;
-  border-radius: $kkoo-radius-lg;
+  background: var(--kkoo-surface, #{$kkoo-surface});
+  border-radius: $kkoo-card-border-radius;
   padding: $kkoo-spacing-2xl;
-  border: 1px solid rgba($kkoo-primary, 0.08);
+  border: 1px solid var(--kkoo-panel-border, rgba($kkoo-primary, 0.1));
 
   // Subtle shadow - premium, not overdone
   box-shadow: $kkoo-shadow-xs;
@@ -382,10 +384,10 @@
 
 // Service Card Premium Styling
 .lp-service-card {
-  background: white;
-  border-radius: $kkoo-radius-lg;
+  background: var(--kkoo-surface, #{$kkoo-surface});
+  border-radius: $kkoo-card-border-radius;
   padding: $kkoo-spacing-2xl;
-  border: 1px solid rgba($kkoo-primary, 0.08);
+  border: 1px solid var(--kkoo-panel-border, rgba($kkoo-primary, 0.1));
   box-shadow: $kkoo-shadow-xs;
   transition: all $kkoo-transition-slow;
   text-decoration: none;
@@ -416,21 +418,21 @@
 .lp-service-card__title {
   font-size: $kkoo-font-size-lg;
   font-weight: $kkoo-font-bold;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   margin-bottom: $kkoo-spacing-sm;
-  line-height: $kkoo-line-height-tight;
+  line-height: 1.3;
 }
 
 .lp-service-card__desc {
   font-size: $kkoo-font-size-sm;
-  color: #666;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
   line-height: $kkoo-line-height-relaxed;
   margin-bottom: $kkoo-spacing-lg;
   flex-grow: 1;
 }
 
 .lp-service-card__cta {
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #{$kkoo-primary-text});
   font-weight: $kkoo-font-semibold;
   display: inline-flex;
   align-items: center;
@@ -445,8 +447,8 @@
 // Feature/Summary Card styling
 .summary-card {
   padding: $kkoo-spacing-2xl;
-  border-radius: $kkoo-radius-lg;
-  border: 1px solid rgba($kkoo-primary, 0.12);
+  border-radius: $kkoo-card-border-radius;
+  border: 1px solid var(--kkoo-panel-border, rgba($kkoo-primary, 0.12));
   background: linear-gradient(180deg, rgba($kkoo-primary, 0.04), rgba($kkoo-primary, 0.02));
   transition: all $kkoo-transition-slow;
 
@@ -468,7 +470,7 @@
   height: 2.25rem;
   border-radius: 9999px;
   background: rgba($kkoo-primary, 0.12);
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #{$kkoo-primary-text});
   font-weight: $kkoo-font-bold;
   font-size: $kkoo-font-size-sm;
   margin-bottom: $kkoo-spacing-md;
@@ -478,12 +480,12 @@
   font-size: $kkoo-font-size-lg;
   font-weight: $kkoo-font-bold;
   margin-bottom: $kkoo-spacing-sm;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
 }
 
 .summary-card p {
   margin: 0;
-  color: #666;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
   line-height: $kkoo-line-height-relaxed;
   font-size: $kkoo-font-size-sm;
 }
@@ -575,7 +577,7 @@
 .section-copy {
   font-size: $kkoo-font-size-base;
   line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  color: var(--kkoo-text-muted, #{$kkoo-text-muted});
   max-width: 64ch;
   margin-bottom: 0;
 }
@@ -585,16 +587,16 @@
   letter-spacing: $kkoo-letter-spacing-wider;
   font-size: $kkoo-font-size-xs;
   font-weight: $kkoo-font-bold;
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #{$kkoo-primary-text});
   margin-bottom: $kkoo-spacing-sm;
 }
 
 .section-title {
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: $kkoo-font-bold;
-  line-height: 1.1;
+  line-height: 1.22;
   margin-bottom: $kkoo-spacing-md;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-text-dark, #{$kkoo-text-dark});
   text-wrap: balance;
 }
 
@@ -603,7 +605,7 @@
 // ============================================================================
 
 .lp-accent {
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #{$kkoo-primary-text});
   display: block;
 
   @media (min-width: $kkoo-breakpoint-lg) {
@@ -612,7 +614,7 @@
 }
 
 .lp-accent--gold {
-  color: $kkoo-accent;
+  color: var(--kkoo-accent-text, #{$kkoo-accent-text});
 }
 
 // ============================================================================
@@ -645,45 +647,67 @@
 // DARK MODE SUPPORT
 // ============================================================================
 
-html[data-bs-theme='dark'] {
+html[data-bs-theme='dark'],
+html.theme-dark {
   .lp-card,
   .lp-service-card,
   .summary-card {
-    background: #1e293b;
-    border-color: rgba(255, 255, 255, 0.1);
+    background: var(--kkoo-dark-surface-raised, #201A2C);
+    border-color: var(--kkoo-dark-border-purple, rgba(183, 148, 240, 0.24));
   }
 
+  .lp-display-1, .lp-display-2,
   .lp-h1, .lp-h2, .lp-h3, .lp-h4,
   .section-title,
+  .lp-service-card__title,
   .summary-card h3 {
-    color: #f1f5f9;
+    color: var(--kkoo-text-dark, #EDE9F5);
   }
 
   .lp-subtitle, .lp-body, .lp-body-sm,
   .section-copy,
   .summary-card p {
-    color: #cbd5e1;
+    color: var(--kkoo-text-muted, #C2B8D1);
   }
 
   .lp-kicker,
   .section-kicker {
-    color: $kkoo-accent-light;
+    color: var(--kkoo-primary-text, #D4B4F7);
   }
 
   .lp-service-card__desc {
-    color: #cbd5e1;
+    color: var(--kkoo-text-muted, #C2B8D1);
   }
 
   .lp-service-card__cta {
-    color: $kkoo-accent-light;
+    color: var(--kkoo-primary-text, #D4B4F7);
+  }
+
+  .lp-btn--secondary {
+    color: var(--kkoo-primary-text, #D4B4F7);
+    border-color: var(--kkoo-primary-text, #D4B4F7);
+
+    &:hover:not(:disabled) {
+      background: rgba(212, 180, 247, 0.12);
+      border-color: var(--kkoo-accent-text, #F9B84A);
+      color: var(--kkoo-accent-text, #F9B84A);
+    }
+  }
+
+  .lp-btn--tertiary {
+    color: var(--kkoo-primary-text, #D4B4F7);
+
+    &:hover:not(:disabled) {
+      color: var(--kkoo-accent-text, #F9B84A);
+    }
   }
 
   .lp-section--primary-gradient {
-    background: linear-gradient(135deg, rgba($kkoo-primary, 0.15), rgba($kkoo-primary, 0.08));
+    background: linear-gradient(135deg, rgba($kkoo-primary, 0.16), rgba($kkoo-primary, 0.08));
   }
 
   .summary-index {
-    background: rgba($kkoo-primary, 0.2);
-    color: $kkoo-accent-light;
+    background: rgba($kkoo-primary, 0.25);
+    color: var(--kkoo-primary-text, #D4B4F7);
   }
 }

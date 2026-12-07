@@ -39,24 +39,24 @@ $light-border-subtle-dark:          $gray-700;
 $dark-border-subtle-dark:           $gray-500;
 // scss-docs-end theme-border-subtle-dark-variables
 
-// Kkoo dark theme (from lib/theme/theme.dart – deep purple-black)
-$body-color-dark:                   #EDE9F5;  // darkOnSurface
-$body-bg-dark:                      #0F0817;  // darkSurface
+// Kkoo dark theme (unified deep plum elevation ramp)
+$body-color-dark:                   #EDE9F5;  // primary ink on dark
+$body-bg-dark:                      #0E0A14;  // canvas
 
-$body-secondary-color-dark:         #CAC4D6;  // darkOnSurfaceVariant
-$body-secondary-bg-dark:            #1A1230;  // darkSurfaceVariant
+$body-secondary-color-dark:         #C2B8D1;  // muted ink (9.2:1 contrast)
+$body-secondary-bg-dark:            #171220;  // surface
 
-$body-tertiary-color-dark:          #f1f1f1;
-$body-tertiary-bg-dark:             #1A1230;
+$body-tertiary-color-dark:          #EDE9F5;
+$body-tertiary-bg-dark:             #201A2C;  // raised surface
 
-$body-emphasis-color-dark:          #EDE9F5;
+$body-emphasis-color-dark:          #F7F4FC;
 
-$border-color-dark:                 #2D2440;
-$border-color-translucent-dark:     #CAC4D6;
+$border-color-dark:                 #322A44;
+$border-color-translucent-dark:     rgba(237, 233, 245, 0.16);
 
 $headings-color-dark:               $body-color-dark;
-$link-color-dark:                   #7A52A8;
-$link-hover-color-dark:             shift-color($link-color-dark, -$link-shade-percentage);
+$link-color-dark:                   #D4B4F7;
+$link-hover-color-dark:             #F9B84A;
 $code-color-dark:                   tint-color($code-color, 40%);
 $mark-color-dark:                   $body-color-dark;
 $mark-bg-dark:                      $yellow-800;

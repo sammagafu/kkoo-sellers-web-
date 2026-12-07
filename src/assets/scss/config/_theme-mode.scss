@@ -43,7 +43,7 @@
 html[data-bs-theme="dark"],
 [data-bs-theme="dark"] {
 
-    --#{$prefix}border-color:                   #2f3944;
+    --#{$prefix}border-color:                   #322A44;
 
     --#{$prefix}light:                           #{$body-tertiary-bg-dark};
     --#{$prefix}dark:                            #{$body-tertiary-color-dark};
@@ -54,8 +54,8 @@ html[data-bs-theme="dark"],
     // Heading Variable
     --#{$prefix}headings-color:                  #{$body-color-dark};
 
-    --#{$prefix}input-border-color:             #3a4551;
-    --#{$prefix}input-focus-border-color:       #4a5663;
+    --#{$prefix}input-border-color:             #3B3150;
+    --#{$prefix}input-focus-border-color:       #{$kkoo-secondary};
 
     /* Icons orange in dark mode (sidebar, topbar, and general) */
     --#{$prefix}icon-color-dark:                 #{$kkoo-secondary};
@@ -101,19 +101,19 @@ html[data-bs-theme="dark"] {
     .dashboard-stat-card .stat-card-icon-wrap svg {
         fill: currentColor;
     }
-    /* Cards – dark brand (Skillset-style with our colors) */
+    /* Cards – unified dark elevation (#171220 surface / #201A2C raised) */
     .card {
-        background-color: #1c1822;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba($kkoo-primary, 0.25);
+        background-color: var(--kkoo-dark-surface, #171220);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(183, 148, 240, 0.16);
     }
     .card .card-header {
-        background-color: #252030;
-        border-bottom-color: rgba($kkoo-primary, 0.25);
+        background-color: var(--kkoo-dark-surface-raised, #201A2C);
+        border-bottom-color: rgba(183, 148, 240, 0.16);
     }
     .card .card-footer {
-        background-color: #252030;
-        border-top-color: rgba($kkoo-primary, 0.25);
+        background-color: var(--kkoo-dark-surface-raised, #201A2C);
+        border-top-color: rgba(183, 148, 240, 0.16);
     }
     .card .card-title,
     .card .card-body {
@@ -121,18 +121,18 @@ html[data-bs-theme="dark"] {
     }
     .card .list-group-item {
         background-color: transparent;
-        border-color: rgba($kkoo-primary, 0.2);
+        border-color: rgba(183, 148, 240, 0.16);
         color: var(--#{$prefix}body-color);
     }
 
-    /* Admin footer – match dark card styling and ensure readable text */
+    /* Admin footer – match dark surface and ensure readable text */
     .footer {
-        background-color: #1c1822;
-        border-top-color: rgba($kkoo-primary, 0.25);
+        background-color: var(--kkoo-dark-surface, #171220);
+        border-top-color: rgba(183, 148, 240, 0.16);
         color: var(--#{$prefix}body-color);
     }
     .footer .text-muted {
-        color: rgba(226, 232, 240, 0.7) !important;
+        color: var(--kkoo-text-muted, #C2B8D1) !important;
     }
 
     /* Seller profile edit: orange links in dark mode */
@@ -173,13 +173,13 @@ html[data-menu-color="dark"] {
 html[data-bs-theme="dark"],
 html[data-bs-theme="dark"][data-menu-color="dark"],
 html[data-bs-theme="dark"][data-menu-color="light"] {
-    --#{$prefix}main-nav-bg:                               #1A1230;
-    --#{$prefix}main-nav-item-color:                        rgba(237, 233, 245, 0.85);
-    --#{$prefix}main-nav-item-hover-bg:                    rgba(92, 48, 143, 0.35);
-    --#{$prefix}main-nav-item-hover-color:                  #{$kkoo-secondary};
-    --#{$prefix}main-nav-item-active-bg:                    #{rgba($kkoo-secondary, 0.18)};
+    --#{$prefix}main-nav-bg:                               #171220;
+    --#{$prefix}main-nav-item-color:                       rgba(237, 233, 245, 0.88);
+    --#{$prefix}main-nav-item-hover-bg:                    rgba(183, 148, 240, 0.16);
+    --#{$prefix}main-nav-item-hover-color:                 #{$kkoo-secondary};
+    --#{$prefix}main-nav-item-active-bg:                   #{rgba($kkoo-secondary, 0.18)};
     --#{$prefix}main-nav-item-active-color:                #{$kkoo-secondary};
-    --#{$prefix}main-nav-border-color:                     rgba(92, 48, 143, 0.35);
+    --#{$prefix}main-nav-border-color:                     rgba(183, 148, 240, 0.18);
 }
 
 
@@ -202,7 +202,7 @@ html[data-topbar-color="dark"] {
 /* Topbar Dark (Dark Mode Only) – orange accent for icons and words */
 html[data-bs-theme="dark"][data-topbar-color="dark"], 
 html[data-bs-theme="dark"][data-topbar-color="light"] {
-    --#{$prefix}topbar-bg:                                 #1A1230;
-    --#{$prefix}topbar-item-color:                         rgba(237, 233, 245, 0.9);
-    --#{$prefix}topbar-search-bg:                          rgba(92, 48, 143, 0.35);
+    --#{$prefix}topbar-bg:                                 #171220;
+    --#{$prefix}topbar-item-color:                         rgba(237, 233, 245, 0.92);
+    --#{$prefix}topbar-search-bg:                          #292238;
 }

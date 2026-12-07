@@ -2,18 +2,19 @@
 // KKOO brand alignment — maps Bootstrap UI tokens to the product palette
 //
 
-// Secondary (gold): readable text on filled buttons
+// Secondary (gold): bold dark ink on filled buttons (WCAG AA+)
 .btn-secondary {
-  --#{$prefix}btn-color: #{$kkoo-primary-dark};
-  --#{$prefix}btn-hover-color: #{$kkoo-primary-dark};
-  --#{$prefix}btn-active-color: #{$kkoo-primary-dark};
+  --#{$prefix}btn-color: #1A1423;
+  --#{$prefix}btn-hover-color: #1A1423;
+  --#{$prefix}btn-active-color: #1A1423;
   --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($kkoo-secondary)};
 }
 
 .btn-outline-secondary {
-  --#{$prefix}btn-color: #{$kkoo-primary-dark};
-  --#{$prefix}btn-hover-color: #{$kkoo-primary-dark};
-  --#{$prefix}btn-active-color: #{$kkoo-primary-dark};
+  --#{$prefix}btn-color: #945200;
+  --#{$prefix}btn-border-color: #{$kkoo-secondary};
+  --#{$prefix}btn-hover-color: #1A1423;
+  --#{$prefix}btn-active-color: #1A1423;
 }
 
 // Info uses brand purple instead of template cyan (alerts, badges, progress)
@@ -83,12 +84,22 @@
 .wrapper {
   .card {
     border-color: rgba($kkoo-primary, 0.1);
+    border-radius: $kkoo-card-border-radius;
     box-shadow: 0 2px 12px rgba($kkoo-primary, 0.06);
+  }
+
+  .card-body {
+    padding: $kkoo-card-padding;
   }
 
   .card-header {
     background-color: rgba($kkoo-light-surface-variant, 0.55);
     border-bottom-color: rgba($kkoo-primary, 0.1);
+    padding: 1rem $kkoo-card-padding;
+  }
+
+  .card-footer {
+    padding: 1rem $kkoo-card-padding;
   }
 
   .table-hover > tbody > tr:hover > * {
@@ -137,14 +148,80 @@ html:not([data-bs-theme='dark']) {
   }
 }
 
-// Dark mode: input focus ring uses brand purple
-html[data-bs-theme='dark'] {
-  --#{$prefix}input-focus-border-color: #{$kkoo-primary-light};
+// Dark mode: gold accents for readable focus / CTAs / active nav (matches biz-web & buyer-web)
+html[data-bs-theme='dark'],
+html.theme-dark {
+  --#{$prefix}input-focus-border-color: #{$kkoo-secondary};
 
   .alert-info {
     --#{$prefix}alert-color: #{tint-color($kkoo-primary-light, 20%)};
     --#{$prefix}alert-bg: #{rgba($kkoo-primary, 0.2)};
     --#{$prefix}alert-border-color: #{rgba($kkoo-primary-light, 0.35)};
+  }
+
+  .text-primary,
+  .link-primary {
+    color: $kkoo-secondary !important;
+  }
+
+  .text-info,
+  .text-info-emphasis {
+    color: $kkoo-secondary !important;
+  }
+
+  .btn-outline-primary {
+    --#{$prefix}btn-color: #{$kkoo-secondary};
+    --#{$prefix}btn-border-color: #{$kkoo-secondary};
+    --#{$prefix}btn-hover-color: #1A1423;
+    --#{$prefix}btn-hover-bg: #{$kkoo-secondary};
+    --#{$prefix}btn-hover-border-color: #{$kkoo-secondary};
+    --#{$prefix}btn-active-color: #1A1423;
+    --#{$prefix}btn-active-bg: #{$kkoo-secondary};
+    --#{$prefix}btn-active-border-color: #{$kkoo-secondary};
+    --#{$prefix}btn-disabled-color: #{rgba($kkoo-secondary, 0.45)};
+    --#{$prefix}btn-disabled-border-color: #{rgba($kkoo-secondary, 0.35)};
+  }
+
+  .btn-outline-secondary {
+    --#{$prefix}btn-color: #{$kkoo-secondary};
+    --#{$prefix}btn-border-color: #{rgba($kkoo-secondary, 0.55)};
+    --#{$prefix}btn-hover-color: #1A1423;
+    --#{$prefix}btn-hover-bg: #{$kkoo-secondary};
+    --#{$prefix}btn-hover-border-color: #{$kkoo-secondary};
+    --#{$prefix}btn-active-color: #1A1423;
+    --#{$prefix}btn-active-bg: #{$kkoo-secondary};
+    --#{$prefix}btn-active-border-color: #{$kkoo-secondary};
+    --#{$prefix}btn-disabled-color: #{rgba($kkoo-secondary, 0.45)};
+    --#{$prefix}btn-disabled-border-color: #{rgba($kkoo-secondary, 0.3)};
+  }
+
+  .btn-secondary {
+    --#{$prefix}btn-color: #1A1423;
+    --#{$prefix}btn-hover-color: #1A1423;
+    --#{$prefix}btn-active-color: #1A1423;
+  }
+
+  .btn:disabled,
+  .btn.disabled {
+    color: rgba(237, 233, 245, 0.45);
+    background-color: rgba(183, 148, 240, 0.12);
+  }
+
+  .form-control,
+  .form-select {
+    background-color: var(--kkoo-dark-surface-muted, #292238);
+    border-color: rgba(183, 148, 240, 0.24);
+    color: var(--kkoo-panel-ink, #EDE9F5);
+
+    &:focus {
+      border-color: #{$kkoo-secondary};
+      box-shadow: 0 0 0 0.2rem rgba($kkoo-secondary, 0.22);
+    }
+
+    &:disabled {
+      background-color: var(--kkoo-dark-surface, #171220);
+      color: rgba(237, 233, 245, 0.45);
+    }
   }
 }
 
@@ -177,6 +254,7 @@ html[data-bs-theme='dark'] {
 }
 
 .btn-primary {
+  font-weight: $kkoo-font-bold;
   box-shadow: $kkoo-shadow-primary;
 
   &:hover:not(:disabled):not(.disabled) {
@@ -189,27 +267,43 @@ html[data-bs-theme='dark'] {
 }
 
 .btn-secondary {
+  font-weight: $kkoo-font-bold;
   box-shadow: $kkoo-shadow-accent;
 }
 
 .btn-sm {
   min-height: 2.25rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: $kkoo-radius-sm;
+}
+
+.btn-xs {
+  min-height: 1.95rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.8125rem;
   border-radius: $kkoo-radius-sm;
 }
 
 .btn-lg {
   min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
   border-radius: $kkoo-radius-lg;
 }
 
 .form-control,
 .form-select {
   min-height: $kkoo-control-height;
+  padding: 0.5625rem 1rem;
   border-radius: $kkoo-radius-md;
   border-color: rgba($kkoo-primary, 0.16);
   background-color: var(--kkoo-surface, #fff);
-  color: var(--kkoo-panel-ink, #{$kkoo-primary-dark});
+  color: var(--kkoo-panel-ink, #{$kkoo-text-dark});
   transition: border-color $kkoo-transition-base, box-shadow $kkoo-transition-base;
+
+  &::placeholder {
+    color: var(--kkoo-text-placeholder, #{$kkoo-text-placeholder});
+    opacity: 1;
+  }
 
   &:focus {
     border-color: $kkoo-focus;
@@ -227,8 +321,8 @@ html[data-bs-theme='dark'] {
 }
 
 .form-label {
-  font-weight: $kkoo-font-medium;
-  color: var(--kkoo-panel-ink, #{$kkoo-primary-dark});
+  font-weight: $kkoo-font-semibold;
+  color: var(--kkoo-panel-ink, #{$kkoo-text-dark});
   margin-bottom: $kkoo-rhythm-label;
 }
 
@@ -241,6 +335,10 @@ html[data-bs-theme='dark'] {
   .card {
     border-radius: $kkoo-card-border-radius;
     box-shadow: $kkoo-card-shadow;
+  }
+
+  .card-body {
+    padding: $kkoo-card-padding;
   }
 
   // Use theme CSS vars so dark sidebar + dark mode stay gold (not buried purple)
@@ -290,9 +388,38 @@ html:not([data-bs-theme='dark']) body {
 }
 
 // ============================================================================
-// DISPLAY TYPOGRAPHY — Syne for h1–h3, brand, large numbers
-// Body, labels, and h4–h6 stay on Poppins (--kkoo-font-primary).
+// DISPLAY TYPOGRAPHY — Poppins for all titles (unified across Kkoo ecosystem)
 // ============================================================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6,
+.dashboard-heading,
+.stat-card-value,
+.kkoo-display,
+.topbar-brand-title,
+.auth-center-card__title,
+.page-title,
+.section-title,
+[class*='__title'],
+[class*='-title']:not([class*='subtitle']):not([class*='-title-row']):not([class*='-title-block']) {
+  font-family: 'Poppins', var(--kkoo-font-primary, #{$kkoo-font-primary}) !important;
+}
 
 h1,
 h2,
@@ -311,7 +438,6 @@ h3,
 .kkoo-display,
 .topbar-brand-title,
 .auth-center-card__title {
-  font-family: var(--kkoo-font-display, #{$kkoo-font-display});
   letter-spacing: -0.02em;
 }
 
@@ -326,6 +452,6 @@ h3,
 .menu-card-title,
 .menu-card-price-tag,
 .menu-card-price-inline {
-  font-family: var(--kkoo-font-primary, #{$kkoo-font-primary}) !important;
+  font-family: 'Poppins', var(--kkoo-font-primary, #{$kkoo-font-primary}) !important;
   letter-spacing: normal;
 }

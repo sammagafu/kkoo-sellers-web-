@@ -39,7 +39,7 @@ html[data-bs-theme='dark'] {
 
   .rollout-pill {
     background: var(--kkoo-accent-tint) !important;
-    color: #f7c948 !important;
+    color: var(--kkoo-accent-text, #F9B84A) !important;
   }
 
   .premium-metrics-card,

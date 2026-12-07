@@ -67,23 +67,25 @@ button:focus {
 
 // Button Extra Small Size
 .btn-xs {
-    padding: 0.2rem 0.6rem;
-    font-size: 0.75rem;
-    border-radius: $border-radius-sm;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.8125rem;
+    min-height: 1.95rem;
+    border-radius: $kkoo-radius-sm;
 }
 
 // Soft Variants
 @mixin button-variant-soft($bg) {
+    $contrast: color-contrast($bg);
     --#{$prefix}btn-color: #{$bg};
-    --#{$prefix}btn-bg: #{rgba($bg, 0.1)};
+    --#{$prefix}btn-bg: #{rgba($bg, 0.12)};
     --#{$prefix}btn-border-color: #{transparent};
-    --#{$prefix}btn-hover-color: #{$white};
+    --#{$prefix}btn-hover-color: #{$contrast};
     --#{$prefix}btn-hover-bg: #{$bg};
     --#{$prefix}btn-hover-border-color: #{$bg};
-    --#{$prefix}btn-active-color: #{$white};
+    --#{$prefix}btn-active-color: #{$contrast};
     --#{$prefix}btn-active-bg: #{$bg};
     --#{$prefix}btn-active-border-color: #{$bg};
-    --#{$prefix}btn-disabled-color: #{$white};
+    --#{$prefix}btn-disabled-color: #{$contrast};
     --#{$prefix}btn-disabled-bg: #{$bg};
     --#{$prefix}btn-disabled-border-color: #{$bg};
     --#{$prefix}btn-focus-shadow-rgb: 0 0 0 $btn-focus-width rgba($bg, 0.5);
@@ -96,6 +98,15 @@ $value in $theme-colors {
     .btn-soft-#{$color} {
         @include button-variant-soft($value);
     }
+}
+
+// High-contrast ink on gold/warning soft buttons (rest + hover/active)
+.btn-soft-secondary,
+.btn-soft-warning {
+    --#{$prefix}btn-color: var(--kkoo-accent-text, #945200);
+    --#{$prefix}btn-hover-color: #1A1423;
+    --#{$prefix}btn-active-color: #1A1423;
+    --#{$prefix}btn-disabled-color: #1A1423;
 }
 
 

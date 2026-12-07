@@ -7,11 +7,11 @@
 $prefix:                        'bs-';
 
 
-// Kkoo theme: Syne (display) + Poppins (body/UI)
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Syne:wght@400;500;600;700;800&display=swap');
+// Kkoo theme: Poppins only
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 // Font Family
-$font-family-display:                             "Syne", sans-serif;
+$font-family-display:                             "Poppins", sans-serif;
 $font-family-primary:                             "Poppins", sans-serif;
 $font-family-secondary:                           "Poppins", sans-serif;
 
@@ -42,10 +42,10 @@ $kkoo-primary-light: #7B46B3;
 $kkoo-secondary:  #F7A829;  // Vibrant energy orange
 $kkoo-success:   #10B981;
 $kkoo-error:      #EF4444;
-$kkoo-light-surface:        #F8F2EC;
-$kkoo-light-surface-variant:#F1E7DE;
-$kkoo-light-on-surface:     #1F1B24;
-$kkoo-light-on-surface-variant: #6B7280;
+$kkoo-light-surface:        #F7F3EE;
+$kkoo-light-surface-variant:#F3EEF7;
+$kkoo-light-on-surface:     #1A1423;
+$kkoo-light-on-surface-variant: #4E455C;
 
 // scss-docs-start color-variables
 $blue:    $kkoo-primary-light;
@@ -122,10 +122,10 @@ $colors: (
 
 // The contrast ratio to reach against white, to determine if color changes from "light" to "dark". Acceptable values for WCAG 2.0 are 3, 4.5 and 7.
 // See https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast
-$min-contrast-ratio:   1.5;
+$min-contrast-ratio:   4.5;
 
 // Customize the light and dark text colors for use in our color contrast function.
-$color-contrast-dark:      $gray-900;
+$color-contrast-dark:      #1A1423;
 $color-contrast-light:     $white;
 
 // fusv-disable
@@ -463,7 +463,7 @@ $body-color:                $kkoo-light-on-surface;
 $body-text-align:           null;
 
 // Dark Mode (Kkoo dark theme)
-$body-dark-bg:              #0F0817;
+$body-dark-bg:              #0E0A14;
 $body-dark-color:           #EDE9F5;
 
 $body-secondary-color:      $kkoo-light-on-surface-variant;
@@ -643,9 +643,9 @@ $font-family-code:            var(--#{$prefix}font-monospace);
 // $font-size-root effects the value of `rem`, which is used for as well font sizes, paddings and margins
 // $font-size-base effects the font size of the body text
 $font-size-root:              null;
-$font-size-base:              0.875rem; // .875rem; // Assumes the browser default, typically `16px`
-$font-size-sm:                $font-size-base * 0.9;
-$font-size-lg:                1rem;
+$font-size-base:              1rem; // 16px base body font (bold & readable)
+$font-size-sm:                0.875rem;
+$font-size-lg:                1.125rem;
 
 $font-weight-lighter:         lighter;
 $font-weight-light:           300;
@@ -657,16 +657,17 @@ $font-weight-bolder:          bolder;
 
 $font-weight-base:            $font-weight-normal;
 
-$line-height-base:            1.5;
-$line-height-sm:              1.25;
-$line-height-lg:              2;
+$line-height-base:            1.6;
+$line-height-sm:              1.35;
+$line-height-lg:              1.75;
 
-$h1-font-size:                2.25rem;
-$h2-font-size:                1.875rem;
-$h3-font-size:                1.5rem;
-$h4-font-size:                1.125rem;
-$h5-font-size:                0.9375rem;
-$h6-font-size:                0.75rem;
+// Bold, readable modular heading scale (Poppins)
+$h1-font-size:                2.125rem;  // 34px
+$h2-font-size:                1.75rem;   // 28px
+$h3-font-size:                1.375rem;  // 22px
+$h4-font-size:                1.125rem;  // 18px
+$h5-font-size:                1rem;      // 16px
+$h6-font-size:                0.875rem;  // 14px
 // scss-docs-end font-variables
 
 // scss-docs-start font-sizes
@@ -681,11 +682,11 @@ $font-sizes: (
 // scss-docs-end font-sizes
 
 // scss-docs-start headings-variables
-$headings-margin-bottom:      10px; // $spacer
+$headings-margin-bottom:      0.75rem;
 $headings-font-family:        $font-family-secondary;
 $headings-font-style:         null;
-$headings-font-weight:        500;
-$headings-line-height:        1.1;
+$headings-font-weight:        700;
+$headings-line-height:        1.24;
 $headings-color:              var(--#{$prefix}headings-color);
 // scss-docs-end headings-variables
 
@@ -701,15 +702,15 @@ $display-font-sizes: (
 
 $display-font-family: $font-family-display;
 $display-font-style:  null;
-$display-font-weight: 300;
+$display-font-weight: 800;
 $display-line-height: $headings-line-height;
 // scss-docs-end display-headings
 
 // scss-docs-start type-variables
 $lead-font-size:              $font-size-base * 1.25;
-$lead-font-weight:            300;
+$lead-font-weight:            500;
 
-$small-font-size:             0.75rem;
+$small-font-size:             0.875rem;
 
 $sub-sup-font-size:           .75em;
 
@@ -816,8 +817,8 @@ $table-variants: (
 // Shared variables that are reassigned to `$input-` and `$btn-` specific variables.
 
 // scss-docs-start input-btn-variables
-$input-btn-padding-y:         .5rem;
-$input-btn-padding-x:         1rem;
+$input-btn-padding-y:         .5625rem;
+$input-btn-padding-x:         1.125rem;
 $input-btn-font-family:       null;
 $input-btn-font-size:         $font-size-base;
 $input-btn-line-height:       $line-height-base;
@@ -828,12 +829,12 @@ $input-btn-focus-color:         $focus-ring-color;
 $input-btn-focus-blur:          $focus-ring-blur;
 $input-btn-focus-box-shadow:    $focus-ring-box-shadow;
 
-$input-btn-padding-y-sm:      .348rem;
-$input-btn-padding-x-sm:      $spacer * .5;
+$input-btn-padding-y-sm:      .4rem;
+$input-btn-padding-x-sm:      .875rem;
 $input-btn-font-size-sm:      $font-size-sm;
 
-$input-btn-padding-y-lg:      .625rem;
-$input-btn-padding-x-lg:      $spacer;
+$input-btn-padding-y-lg:      .75rem;
+$input-btn-padding-x-lg:      1.5rem;
 $input-btn-font-size-lg:      $font-size-lg;
 
 $input-btn-border-width:      var(--#{$prefix}border-width);
@@ -863,7 +864,7 @@ $btn-font-size-lg:            $input-btn-font-size-lg;
 
 $btn-border-width:            $input-btn-border-width;
 
-$btn-font-weight:             $font-weight-normal;
+$btn-font-weight:             $font-weight-semibold;
 $btn-box-shadow:              0px 2px 6px 0px;
 $btn-focus-width:             $input-btn-focus-width;
 $btn-focus-box-shadow:        $input-btn-focus-box-shadow;
@@ -904,10 +905,10 @@ $form-text-color:                       $text-muted;
 // scss-docs-end form-text-variables
 
 // scss-docs-start form-label-variables
-$form-label-margin-bottom:              .4rem;
+$form-label-margin-bottom:              .5rem;
 $form-label-font-size:                  $font-size-base;
 $form-label-font-style:                 null;
-$form-label-font-weight:                $font-weight-medium;
+$form-label-font-weight:                $font-weight-semibold;
 $form-label-color:                      var(--#{$prefix}body-color);
 // scss-docs-end form-label-variables
 
@@ -946,7 +947,7 @@ $input-focus-color:                     $input-color;
 $input-focus-width:                     $input-btn-focus-width;
 $input-focus-box-shadow:                none;
 
-$input-placeholder-color:               var(--#{$prefix}secondary-color);
+$input-placeholder-color:               var(--kkoo-text-placeholder, #6B617A);
 $input-plaintext-color:                 var(--#{$prefix}body-color);
 
 $input-height-border:                   calc($input-border-width * 2); // stylelint-disable-line function-disallowed-list
@@ -1369,18 +1370,17 @@ $placeholder-opacity-min:           .2;
 // Cards
 
 // scss-docs-start card-variables
-$card-spacer-y:                     $spacer;
-$card-spacer-x:                     $spacer;
-$card-title-spacer-y:               $spacer * .5;
+$card-spacer-y:                     1.35rem;
+$card-spacer-x:                     1.35rem;
+$card-title-spacer-y:               $kkoo-spacing-sm;
 $card-title-color:                  var(--#{$prefix}headings-color);
 $card-subtitle-color:               null;
 $card-border-width:                 var(--#{$prefix}border-width);
-$card-border-radius:                $border-radius;
+$card-border-radius:                1.25rem;
 $card-border-color:                 var(--#{$prefix}border-color);
-$card-border-radius:                var(--#{$prefix}border-radius);
 $card-box-shadow:                   var(--#{$prefix}box-shadow);
 $card-inner-border-radius:          subtract($card-border-radius, $card-border-width);
-$card-cap-padding-y:                $card-spacer-y * .75;
+$card-cap-padding-y:                1rem;
 $card-cap-padding-x:                $card-spacer-x;
 $card-cap-bg:                       transparent;
 $card-cap-color:                    null;
