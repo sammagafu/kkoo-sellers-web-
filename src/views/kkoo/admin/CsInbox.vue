@@ -1,161 +1,199 @@
 <template>
-  <VerticalLayout>
-    <b-card title="Support inbox">
-      <p class="text-muted mb-3">
-        Buyer support threads (<code>context_type=support</code>). Join a conversation, then reply in chat.
-      </p>
-
-      <div class="d-flex flex-wrap gap-2 mb-3 align-items-end">
-        <b-form-group label="Open by customer user ID" class="mb-0">
-          <b-form-input v-model.number="customerId" type="number" min="1" style="max-width: 10rem" />
-        </b-form-group>
-        <b-button variant="primary" size="sm" :disabled="!customerId || opening" @click="openChat">
-          {{ opening ? 'Opening…' : 'Open / create' }}
-        </b-button>
-        <b-form-checkbox v-model="mineOnly" switch class="ms-auto" @change="load">
-          Mine only
-        </b-form-checkbox>
-        <b-button variant="outline-secondary" size="sm" :disabled="loading" @click="load">Refresh</b-button>
-      </div>
-
-      <b-alert v-if="error" variant="danger" show dismissible @dismissed="error = ''">{{ error }}</b-alert>
-      <b-alert v-if="ok" variant="success" show dismissible @dismissed="ok = ''">{{ ok }}</b-alert>
-      <b-alert v-if="createdCase" variant="success" show dismissible @dismissed="createdCase = null">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <span>
-            Created case <strong>{{ createdCase.case_number || `#${createdCase.id}` }}</strong>
-            — {{ createdCase.subject }}
-          </span>
-          <router-link
-            :to="{ name: 'admin.cs.cases.detail', params: { id: String(createdCase.id) } }"
-            class="btn btn-sm btn-success"
-          >
-            Open case
-          </router-link>
-        </div>
-      </b-alert>
-
-      <div v-if="loading" class="text-muted py-4">Loading…</div>
-      <div v-else class="table-responsive">
-        <table class="table table-sm align-middle">
-          <thead>
-            <tr>
-              <th>Customer</th>
-              <th>Last message</th>
-              <th>Updated</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="row in rows"
-              :key="row.id"
-              :class="{ 'table-active': activeId === row.id }"
-            >
-              <td>
-                <div class="fw-semibold">{{ customerDisplayName(row) }}</div>
-                <div class="small text-muted">{{ customerSubline(row) }}</div>
-              </td>
-              <td class="small">
-                <template v-if="row.last_message?.body">
-                  <span class="text-muted fw-semibold me-1">{{ lastMessageSenderLabel(row) }}:</span>
-                  <span>{{ row.last_message.body }}</span>
-                </template>
-                <span v-else class="text-muted">—</span>
-              </td>
-              <td class="small text-muted">{{ formatWhen(row.updated_at || row.last_message?.created_at) }}</td>
-              <td class="text-end text-nowrap">
-                <b-button size="sm" variant="outline-primary" class="me-1" @click="join(row.id)">Join</b-button>
-                <b-button size="sm" variant="outline-secondary" @click="selectThread(row.id)">View</b-button>
-              </td>
-            </tr>
-            <tr v-if="!rows.length">
-              <td colspan="4" class="text-muted text-center py-4">No support conversations yet.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </b-card>
-
-    <b-card v-if="activeId" class="mt-3">
-      <template #header>
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div>
-            <div class="fw-semibold d-flex align-items-center gap-2 flex-wrap">
-              <span>{{ activeCustomerName }}</span>
-              <span class="text-muted small fw-normal">· Thread #{{ activeId }}</span>
-              <span
-                class="badge rounded-pill d-inline-flex align-items-center gap-1"
-                :class="streamStatus === 'live' ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-secondary-subtle text-secondary border border-secondary-subtle'"
-              >
-                <span
-                  class="rounded-circle d-inline-block"
-                  :class="streamStatus === 'live' ? 'bg-success' : 'bg-secondary'"
-                  style="width: 7px; height: 7px"
-                />
-                {{ streamStatus === 'live' ? 'Live' : 'Auto-refresh' }}
-              </span>
-            </div>
-            <div v-if="activeCustomerContact" class="small text-muted">
-              {{ activeCustomerContact }}
-            </div>
-          </div>
-          <div class="d-flex flex-wrap gap-2">
-            <b-button
-              size="sm"
-              variant="outline-success"
-              @click="openCreateCaseModal"
-            >
-              Create case from chat
-            </b-button>
-            <b-button
-              size="sm"
-              variant="outline-primary"
-              @click="join(activeId)"
-            >
-              Join thread
-            </b-button>
-          </div>
+  <VerticalLayout class="cs-inbox-page">
+    <Toolbar class="mb-3 cs-inbox-toolbar">
+      <template #start>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <h4 class="mb-0 fw-bold">Support Inbox</h4>
+          <Tag :value="`${rows.length} threads`" severity="secondary" rounded />
         </div>
       </template>
-
-      <div v-if="msgError" class="text-danger small mb-2">{{ msgError }}</div>
-
-      <div
-        ref="messagesContainer"
-        class="border rounded p-3 mb-3 d-flex flex-column gap-2 bg-body-tertiary"
-        style="max-height: 26rem; min-height: 12rem; overflow-y: auto"
-      >
-        <div
-          v-for="m in messages"
-          :key="m.id"
-          class="d-flex flex-column"
-          :class="isCustomerSender(m.sender_user_id) ? 'align-items-start' : 'align-items-end'"
-        >
-          <div
-            class="rounded-3 px-3 py-2 border"
-            :class="isCustomerSender(m.sender_user_id)
-              ? 'bg-body text-body'
-              : 'bg-primary-subtle text-body border-primary-subtle'"
-            style="max-width: 80%"
-          >
-            <div class="small fw-semibold mb-1" :class="isCustomerSender(m.sender_user_id) ? 'text-muted' : 'text-primary'">
-              {{ messageSenderLabel(m) }}
-              <span class="fw-normal text-muted ms-1">· {{ formatWhen(m.created_at) }}</span>
-            </div>
-            <div class="text-break" style="white-space: pre-wrap">{{ m.body }}</div>
-          </div>
+      <template #end>
+        <div class="d-flex flex-wrap align-items-center gap-2 cs-inbox-toolbar__controls">
+          <b-form-input
+            v-model.number="customerId"
+            type="number"
+            min="1"
+            size="sm"
+            placeholder="Customer ID"
+            class="cs-inbox-toolbar__id-input"
+            aria-label="Open by customer user ID"
+          />
+          <b-button variant="primary" size="sm" :disabled="!customerId || opening" @click="openChat">
+            {{ opening ? 'Opening…' : 'Open' }}
+          </b-button>
+          <b-form-checkbox v-model="mineOnly" switch class="mb-0" @change="load">
+            Mine
+          </b-form-checkbox>
+          <b-button variant="outline-secondary" size="sm" :disabled="loading" @click="load">
+            Refresh
+          </b-button>
         </div>
-        <div v-if="!messages.length" class="text-muted small text-center my-auto py-4">No messages yet.</div>
-      </div>
+      </template>
+    </Toolbar>
 
-      <div class="d-flex gap-2">
-        <b-form-input v-model="draft" placeholder="Reply as Customer Care…" @keyup.enter="send" />
-        <b-button variant="primary" :disabled="!draft.trim() || sending" @click="send">
-          {{ sending ? '…' : 'Send' }}
-        </b-button>
+    <Message v-if="error" severity="error" closable class="mb-3" @close="error = ''">{{ error }}</Message>
+    <Message v-if="ok" severity="success" closable class="mb-3" @close="ok = ''">{{ ok }}</Message>
+    <Message v-if="createdCase" severity="success" closable class="mb-3" @close="createdCase = null">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
+        <span>
+          Created case <strong>{{ createdCase.case_number || `#${createdCase.id}` }}</strong>
+          — {{ createdCase.subject }}
+        </span>
+        <router-link
+          :to="{ name: 'admin.cs.cases.detail', params: { id: String(createdCase.id) } }"
+          class="btn btn-sm btn-success"
+        >
+          Open case
+        </router-link>
       </div>
-    </b-card>
+    </Message>
+
+    <!-- Responsive Master-Detail (Mobile) / Split-Pane (Desktop) -->
+    <div class="cs-inbox-split" :class="{ 'cs-inbox-split--in-thread': Boolean(activeId) }">
+      <!-- Left: PrimeVue DataTable Thread List -->
+      <Card class="cs-inbox-list-card" :class="{ 'is-hidden-mobile': Boolean(activeId) }">
+        <template #content>
+          <DataTable
+            :value="rows"
+            :loading="loading"
+            data-key="id"
+            paginator
+            :rows="10"
+            striped-rows
+            size="small"
+            scrollable
+            :row-class="(row: SupportChatConversationRow) => (row.id === activeId ? 'cs-row-active' : '')"
+            class="cs-inbox-table"
+            @row-click="(e: { data: SupportChatConversationRow }) => selectThread(e.data.id)"
+          >
+            <template #empty>
+              <div class="text-muted text-center py-4">No support conversations yet.</div>
+            </template>
+
+            <Column header="Customer" style="min-width: 11rem">
+              <template #body="{ data }">
+                <div class="fw-bold">{{ customerDisplayName(data) }}</div>
+                <div class="small text-muted">{{ customerSubline(data) }}</div>
+              </template>
+            </Column>
+
+            <Column header="Last message" style="min-width: 12rem">
+              <template #body="{ data }">
+                <div v-if="data.last_message?.body" class="small text-truncate" style="max-width: 16rem">
+                  <span class="text-muted fw-semibold me-1">{{ lastMessageSenderLabel(data) }}:</span>
+                  <span>{{ data.last_message.body }}</span>
+                </div>
+                <span v-else class="small text-muted">—</span>
+              </template>
+            </Column>
+
+            <Column header="Updated" style="min-width: 7.5rem">
+              <template #body="{ data }">
+                <span class="small text-muted text-nowrap">{{ formatWhen(data.updated_at || data.last_message?.created_at) }}</span>
+              </template>
+            </Column>
+
+            <Column header="" style="min-width: 7rem">
+              <template #body="{ data }">
+                <div class="d-flex justify-content-end gap-1" @click.stop>
+                  <b-button size="sm" variant="outline-primary" @click="join(data.id)">Join</b-button>
+                  <b-button size="sm" variant="outline-secondary" @click="selectThread(data.id)">Chat</b-button>
+                </div>
+              </template>
+            </Column>
+          </DataTable>
+        </template>
+      </Card>
+
+      <!-- Right: Responsive Active Support Chat Pane -->
+      <Card class="cs-inbox-chat-card" :class="{ 'is-hidden-mobile': !activeId }">
+        <template #content>
+          <div v-if="activeId" class="cs-chat-pane">
+            <header class="cs-chat-pane__head">
+              <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+                <b-button
+                  size="sm"
+                  variant="outline-secondary"
+                  class="d-lg-none flex-shrink-0"
+                  aria-label="Back to thread list"
+                  @click="activeId = null"
+                >
+                  ← Inbox
+                </b-button>
+                <div class="min-w-0">
+                  <div class="fw-bold d-flex align-items-center gap-2 flex-wrap">
+                    <span class="text-truncate">{{ activeCustomerName }}</span>
+                    <span class="text-muted small fw-normal">#{{ activeId }}</span>
+                    <Tag
+                      :value="streamStatus === 'live' ? 'Live' : 'Auto-refresh'"
+                      :severity="streamStatus === 'live' ? 'success' : 'secondary'"
+                      rounded
+                    />
+                  </div>
+                  <div v-if="activeCustomerContact" class="small text-muted text-truncate">
+                    {{ activeCustomerContact }}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                <b-button size="sm" variant="outline-success" @click="openCreateCaseModal">
+                  Create case
+                </b-button>
+                <b-button size="sm" variant="outline-primary" @click="join(activeId)">
+                  Join
+                </b-button>
+              </div>
+            </header>
+
+            <Message v-if="msgError" severity="error" :closable="false" class="mx-3 mt-2 mb-0">{{ msgError }}</Message>
+
+            <div ref="messagesContainer" class="cs-chat-pane__messages">
+              <div
+                v-for="m in messages"
+                :key="m.id"
+                class="d-flex flex-column"
+                :class="isCustomerSender(m.sender_user_id) ? 'align-items-start' : 'align-items-end'"
+              >
+                <div
+                  class="cs-chat-bubble"
+                  :class="isCustomerSender(m.sender_user_id) ? 'cs-chat-bubble--customer' : 'cs-chat-bubble--agent'"
+                >
+                  <div class="cs-chat-bubble__meta">
+                    <strong>{{ messageSenderLabel(m) }}</strong>
+                    <span> · {{ formatWhen(m.created_at) }}</span>
+                  </div>
+                  <div class="cs-chat-bubble__body">{{ m.body }}</div>
+                </div>
+              </div>
+              <div v-if="!messages.length" class="text-muted small text-center my-auto py-4">
+                No messages yet.
+              </div>
+            </div>
+
+            <form class="cs-chat-pane__composer" @submit.prevent="send">
+              <input
+                v-model="draft"
+                type="text"
+                enterkeyhint="send"
+                autocomplete="off"
+                placeholder="Reply as Customer Care…"
+                class="cs-chat-pane__input"
+              />
+              <b-button type="submit" variant="primary" :disabled="!draft.trim() || sending" class="flex-shrink-0">
+                {{ sending ? '…' : 'Send' }}
+              </b-button>
+            </form>
+          </div>
+
+          <div v-else class="cs-chat-empty">
+            <p class="fw-bold mb-1">Select a customer thread</p>
+            <p class="text-muted small mb-0">
+              Click any row on the left to inspect messages, reply in real time, or log a tracked Support Case.
+            </p>
+          </div>
+        </template>
+      </Card>
+    </div>
 
     <b-modal v-model="showCreateCaseModal" title="Create case from chat" hide-footer>
       <div class="small text-muted mb-3">
@@ -209,6 +247,12 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
+import Card from 'primevue/card'
+import Column from 'primevue/column'
+import DataTable from 'primevue/datatable'
+import Message from 'primevue/message'
+import Tag from 'primevue/tag'
+import Toolbar from 'primevue/toolbar'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import {
   openSupportChatStream,
@@ -668,3 +712,191 @@ onUnmounted(() => {
   }
 })
 </script>
+
+<style scoped>
+.cs-inbox-toolbar :deep(.p-toolbar) {
+  gap: 0.75rem;
+}
+
+.cs-inbox-toolbar__controls {
+  justify-content: flex-end;
+}
+
+.cs-inbox-toolbar__id-input {
+  width: 8.5rem;
+  font-size: 1rem;
+}
+
+.cs-inbox-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .cs-inbox-split {
+    grid-template-columns: minmax(22rem, 1.15fr) minmax(24rem, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .is-hidden-mobile {
+    display: none !important;
+  }
+
+  .cs-inbox-toolbar__controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .cs-inbox-toolbar__id-input {
+    flex: 1 1 7.5rem;
+    min-width: 0;
+  }
+}
+
+.cs-inbox-list-card :deep(.p-card-body),
+.cs-inbox-chat-card :deep(.p-card-body) {
+  padding: 0;
+}
+
+.cs-inbox-list-card :deep(.p-card-content),
+.cs-inbox-chat-card :deep(.p-card-content) {
+  padding: 0;
+}
+
+.cs-inbox-table :deep(tbody tr) {
+  cursor: pointer;
+}
+
+.cs-inbox-table :deep(tr.cs-row-active > td) {
+  background: rgba(92, 48, 143, 0.1) !important;
+}
+
+:global(html[data-bs-theme='dark']) .cs-inbox-table :deep(tr.cs-row-active > td) {
+  background: rgba(212, 180, 247, 0.16) !important;
+}
+
+.cs-chat-pane {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 13.5rem);
+  min-height: 24rem;
+  max-height: 46rem;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+@media (max-width: 991.98px) {
+  .cs-chat-pane {
+    height: calc(100dvh - 11.5rem - env(safe-area-inset-bottom, 0px));
+    min-height: 20rem;
+    max-height: none;
+  }
+}
+
+.cs-chat-pane__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--bs-border-color, rgba(26, 20, 35, 0.12));
+  background: var(--bs-card-bg, #ffffff);
+}
+
+.cs-chat-pane__messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: var(--bs-tertiary-bg, #f7f5fa);
+}
+
+.cs-chat-bubble {
+  max-width: min(88%, 34rem);
+  padding: 0.65rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cs-chat-bubble--customer {
+  background: var(--bs-card-bg, #ffffff);
+  color: var(--bs-body-color, #1a1423);
+  border: 1px solid var(--bs-border-color, rgba(26, 20, 35, 0.12));
+  border-bottom-left-radius: 0.3rem;
+}
+
+.cs-chat-bubble--agent {
+  background: #5c308f;
+  color: #ffffff;
+  border-bottom-right-radius: 0.3rem;
+}
+
+:global(html[data-bs-theme='dark']) .cs-chat-bubble--agent {
+  background: #7c4db8;
+  color: #ffffff;
+}
+
+.cs-chat-bubble__meta {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  opacity: 0.8;
+  margin-bottom: 0.2rem;
+}
+
+.cs-chat-bubble__body {
+  white-space: pre-wrap;
+}
+
+.cs-chat-pane__composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--bs-border-color, rgba(26, 20, 35, 0.12));
+  background: var(--bs-card-bg, #ffffff);
+}
+
+.cs-chat-pane__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--bs-border-color, rgba(26, 20, 35, 0.2));
+  background: var(--bs-body-bg, #ffffff);
+  color: var(--bs-body-color, #1a1423);
+}
+
+.cs-chat-pane__input:focus {
+  outline: 2px solid rgba(92, 48, 143, 0.35);
+  border-color: #5c308f;
+}
+
+.cs-chat-empty {
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+</style>

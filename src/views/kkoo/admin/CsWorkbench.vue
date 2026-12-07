@@ -1,24 +1,28 @@
 <template>
   <VerticalLayout>
     <!-- Customer Care Live Workload Dashboard -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-      <div>
-        <h4 class="mb-0 fw-bold">Customer Care Dashboard</h4>
-        <p class="text-muted small mb-0">Live queue of customer cases, order lookups, disputes, returns, and support chats.</p>
-      </div>
-      <div class="d-flex flex-wrap gap-2">
-        <router-link :to="{ name: 'admin.cs.inbox' }" class="btn btn-sm btn-outline-primary">
-          Support Inbox <span v-if="csSummary" class="badge text-bg-primary ms-1">{{ csSummary.active_chats }}</span>
-        </router-link>
-        <router-link :to="{ name: 'admin.orders' }" class="btn btn-sm btn-outline-secondary">Orders</router-link>
-        <router-link :to="{ name: 'admin.returns' }" class="btn btn-sm btn-outline-secondary">
-          Returns <span v-if="csSummary?.pending_returns" class="badge text-bg-warning ms-1">{{ csSummary.pending_returns }}</span>
-        </router-link>
-        <router-link :to="{ name: 'admin.disputes' }" class="btn btn-sm btn-outline-secondary">
-          Disputes <span v-if="csSummary?.open_disputes" class="badge text-bg-danger ms-1">{{ csSummary.open_disputes }}</span>
-        </router-link>
-      </div>
-    </div>
+    <Toolbar class="mb-3 cs-workbench-toolbar">
+      <template #start>
+        <div>
+          <h4 class="mb-0 fw-bold">Customer Care Dashboard</h4>
+          <p class="text-muted small mb-0">Live queue of customer cases, order lookups, disputes, returns, and support chats.</p>
+        </div>
+      </template>
+      <template #end>
+        <div class="d-flex flex-wrap gap-2">
+          <router-link :to="{ name: 'admin.cs.inbox' }" class="btn btn-sm btn-outline-primary">
+            Support Inbox <span v-if="csSummary" class="badge text-bg-primary ms-1">{{ csSummary.active_chats }}</span>
+          </router-link>
+          <router-link :to="{ name: 'admin.orders' }" class="btn btn-sm btn-outline-secondary">Orders</router-link>
+          <router-link :to="{ name: 'admin.returns' }" class="btn btn-sm btn-outline-secondary">
+            Returns <span v-if="csSummary?.pending_returns" class="badge text-bg-warning ms-1">{{ csSummary.pending_returns }}</span>
+          </router-link>
+          <router-link :to="{ name: 'admin.disputes' }" class="btn btn-sm btn-outline-secondary">
+            Disputes <span v-if="csSummary?.open_disputes" class="badge text-bg-danger ms-1">{{ csSummary.open_disputes }}</span>
+          </router-link>
+        </div>
+      </template>
+    </Toolbar>
 
     <b-row v-if="csSummary" class="g-3 mb-4">
       <b-col cols="6" md="4" lg="2">
@@ -70,6 +74,21 @@
         </Card>
       </b-col>
     </b-row>
+
+    <!-- PrimeVue Workload Chart -->
+    <Card v-if="csSummary" class="mb-4">
+      <template #title>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span class="fs-6 fw-bold">Live Queue Breakdown</span>
+          <Tag :value="`${csSummary.active_chats ?? 0} active chats`" severity="info" rounded />
+        </div>
+      </template>
+      <template #content>
+        <div class="cs-chart-wrap">
+          <Chart type="bar" :data="workloadChartData" :options="workloadChartOptions" class="w-100 h-100" />
+        </div>
+      </template>
+    </Card>
 
     <b-row>
       <b-col cols="12" lg="5" class="mb-3">
@@ -253,56 +272,81 @@
             <b-form-select v-model="statusFilter" :options="statusOptions" class="w-auto" @change="loadCases" />
             <b-form-select v-model="priorityFilter" :options="priorityFilterOptions" class="w-auto" @change="loadCases" />
           </div>
-          <b-table v-if="cases.length" :items="cases" :fields="fields" striped responsive small>
-            <template #cell(case)="row">
-              <router-link :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }">
-                {{ row.item.case_number }}
-              </router-link>
-              <div class="text-muted small">{{ row.item.subject }}</div>
+          <Message v-if="casesError" severity="error" :closable="false" class="mb-3">{{ casesError }}</Message>
+          <DataTable
+            :value="cases"
+            :loading="casesLoading"
+            data-key="id"
+            paginator
+            :rows="10"
+            striped-rows
+            scrollable
+            size="small"
+          >
+            <template #empty>
+              <EmptyState />
             </template>
-            <template #cell(customer)="row">
-              <div>{{ row.item.customer_name || row.item.customer?.name || '—' }}</div>
-              <div class="text-muted small">{{ row.item.customer_phone || row.item.customer?.phone_number || '' }}</div>
-            </template>
-            <template #cell(status)="row">
-              <b-badge :variant="statusVariant(row.item.status)">{{ row.item.status }}</b-badge>
-            </template>
-            <template #cell(assignee)="row">
-              <span v-if="row.item.assignee?.name">{{ row.item.assignee.name }}</span>
-              <span v-else-if="row.item.assigned_to_user_id">#{{ row.item.assigned_to_user_id }}</span>
-              <span v-else class="text-muted">—</span>
-            </template>
-            <template #cell(actions)="row">
-              <div class="d-inline-flex flex-wrap gap-1">
-                <b-button
-                  v-if="row.item.status === 'open'"
-                  size="sm"
-                  variant="outline-info"
-                  @click="assignMe(row.item)"
-                >
-                  Take
-                </b-button>
-                <b-button
-                  v-if="row.item.status !== 'resolved' && row.item.status !== 'closed'"
-                  size="sm"
-                  variant="outline-success"
-                  @click="quickResolveCase(row.item)"
-                >
-                  Resolve
-                </b-button>
-                <b-button
-                  size="sm"
-                  variant="outline-primary"
-                  :to="{ name: 'admin.cs.cases.detail', params: { id: String(row.item.id) } }"
-                >
-                  Open
-                </b-button>
-              </div>
-            </template>
-          </b-table>
-          <p v-else-if="casesLoading" class="text-muted">Loading…</p>
-          <p v-else-if="casesError" class="text-danger">{{ casesError }}</p>
-          <EmptyState v-else />
+
+            <Column field="case_number" header="Case" sortable style="min-width: 13rem">
+              <template #body="{ data }">
+                <router-link :to="{ name: 'admin.cs.cases.detail', params: { id: String(data.id) } }" class="fw-bold">
+                  {{ data.case_number }}
+                </router-link>
+                <div class="text-muted small">{{ data.subject }}</div>
+              </template>
+            </Column>
+
+            <Column header="Customer" style="min-width: 10rem">
+              <template #body="{ data }">
+                <div>{{ data.customer_name || data.customer?.name || '—' }}</div>
+                <div class="text-muted small">{{ data.customer_phone || data.customer?.phone_number || '' }}</div>
+              </template>
+            </Column>
+
+            <Column field="status" header="Status" sortable style="min-width: 8rem">
+              <template #body="{ data }">
+                <Tag :value="data.status" :severity="statusSeverity(data.status)" rounded />
+              </template>
+            </Column>
+
+            <Column header="Assignee" style="min-width: 8rem">
+              <template #body="{ data }">
+                <span v-if="data.assignee?.name">{{ data.assignee.name }}</span>
+                <span v-else-if="data.assigned_to_user_id">#{{ data.assigned_to_user_id }}</span>
+                <span v-else class="text-muted">—</span>
+              </template>
+            </Column>
+
+            <Column header="Actions" style="min-width: 11rem">
+              <template #body="{ data }">
+                <div class="d-inline-flex flex-wrap gap-1">
+                  <b-button
+                    v-if="data.status === 'open'"
+                    size="sm"
+                    variant="outline-info"
+                    @click="assignMe(data)"
+                  >
+                    Take
+                  </b-button>
+                  <b-button
+                    v-if="data.status !== 'resolved' && data.status !== 'closed'"
+                    size="sm"
+                    variant="outline-success"
+                    @click="quickResolveCase(data)"
+                  >
+                    Resolve
+                  </b-button>
+                  <b-button
+                    size="sm"
+                    variant="outline-primary"
+                    :to="{ name: 'admin.cs.cases.detail', params: { id: String(data.id) } }"
+                  >
+                    Open
+                  </b-button>
+                </div>
+              </template>
+            </Column>
+          </DataTable>
         </b-card>
       </b-col>
     </b-row>
@@ -312,9 +356,15 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
+import Chart from 'primevue/chart'
+import Column from 'primevue/column'
+import DataTable from 'primevue/datatable'
+import Message from 'primevue/message'
+import Tag from 'primevue/tag'
+import Toolbar from 'primevue/toolbar'
 import AnimatedNumber from '@/components/dashboard/AnimatedNumber.vue'
 import { supportCsApi, type CsLookupResult, type CsSummary, type SupportCase } from '@/api/supportCs'
 import { useAuthStore } from '@/stores/auth'
@@ -323,6 +373,58 @@ import { formatApiError } from '@/utils/formatApiError'
 const router = useRouter()
 const auth = useAuthStore()
 const csSummary = ref<CsSummary | null>(null)
+
+const workloadChartData = computed(() => {
+  const s = csSummary.value
+  return {
+    labels: ['Open Cases', 'Urgent', 'Unassigned', 'Active Chats', 'Pending Returns', 'Open Disputes', 'Resolved Today'],
+    datasets: [
+      {
+        label: 'Queue Volume',
+        data: [
+          Number(s?.open_cases ?? 0),
+          Number(s?.urgent_cases ?? 0),
+          Number(s?.unassigned_cases ?? 0),
+          Number(s?.active_chats ?? 0),
+          Number(s?.pending_returns ?? 0),
+          Number(s?.open_disputes ?? 0),
+          Number(s?.resolved_today ?? 0),
+        ],
+        backgroundColor: ['#f7a829', '#dc3545', '#6c757d', '#5c308f', '#0dcaf0', '#b02a37', '#198754'],
+        borderRadius: 6,
+      },
+    ],
+  }
+})
+
+const workloadChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+  },
+  scales: {
+    y: {
+      beginAtZero: true,
+      ticks: { precision: 0 },
+    },
+  },
+}
+
+function statusSeverity(status?: string): 'warn' | 'info' | 'success' | 'secondary' | 'danger' {
+  switch (status) {
+    case 'open':
+      return 'warn'
+    case 'in_progress':
+      return 'info'
+    case 'waiting_customer':
+      return 'secondary'
+    case 'resolved':
+      return 'success'
+    default:
+      return 'secondary'
+  }
+}
 
 async function loadSummary() {
   try {
@@ -543,3 +645,18 @@ onMounted(() => {
   void loadSummary()
 })
 </script>
+
+<style scoped>
+.cs-kpi-card {
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cs-kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.cs-chart-wrap {
+  height: 15rem;
+}
+</style>

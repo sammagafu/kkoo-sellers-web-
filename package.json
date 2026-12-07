@@ -26,6 +26,7 @@
     "axios": "^1.7.5",
     "bootstrap": "^5.3.3",
     "bootstrap-vue-next": "^0.24.10",
+    "chart.js": "^4.6.3",
     "choices.js": "^10.2.0",
     "dayjs": "^1.11.13",
     "flatpickr": "^4.6.13",
