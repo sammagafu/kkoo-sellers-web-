@@ -1,4 +1,149 @@
 import client from './client'
+import { resolveApiBaseUrl } from '@/utils/apiBaseUrl'
+
+export type SupportChatCustomer = {
+  id: number
+  phone_number?: string
+  email?: string
+  first_name?: string
+  last_name?: string
+  name?: string
+}
+
+export type SupportChatMessage = {
+  id: number
+  conversation_id?: number
+  body?: string
+  sender_user_id?: number
+  sender_name?: string
+  message_type?: string
+  created_at?: string
+}
+
+export type SupportChatConversationRow = {
+  id: number
+  context_id: number
+  customer?: SupportChatCustomer
+  last_message?: SupportChatMessage
+  updated_at?: string
+}
+
+export interface SupportChatStreamController {
+  close: () => void
+}
+
+function normalizeSupportChatMessage(raw: unknown): SupportChatMessage | null {
+  if (!raw || typeof raw !== 'object') return null
+  const obj = raw as Record<string, unknown>
+  const inner =
+    obj.message && typeof obj.message === 'object'
+      ? (obj.message as Record<string, unknown>)
+      : obj
+  const id = Number(inner.id)
+  if (!Number.isFinite(id) || id <= 0) return null
+  const body = String(inner.body ?? inner.content ?? '')
+  const senderRaw = inner.sender_user_id ?? inner.senderId ?? inner.sender_id
+  const senderId = senderRaw != null && Number.isFinite(Number(senderRaw)) ? Number(senderRaw) : undefined
+  const convRaw = inner.conversation_id ?? inner.conversationId ?? obj.conversation_id ?? obj.conversationId
+  const convId = convRaw != null && Number.isFinite(Number(convRaw)) ? Number(convRaw) : undefined
+  const createdAt = (inner.created_at ?? inner.createdAt ?? obj.timestamp) as string | undefined
+  const senderName = (inner.sender_name ?? inner.senderName) as string | undefined
+  const messageType = (inner.message_type ?? inner.messageType) as string | undefined
+  return {
+    id,
+    conversation_id: convId,
+    body,
+    sender_user_id: senderId,
+    sender_name: senderName,
+    message_type: messageType,
+    created_at: createdAt,
+  }
+}
+
+/**
+ * Header-authenticated SSE stream for a support chat conversation.
+ * Connects to GET /api/v1/chat/conversations/:id/stream/ with Bearer token auth.
+ */
+export function openSupportChatStream(
+  conversationId: number,
+  accessToken: string,
+  handlers: {
+    onMessage: (message: SupportChatMessage) => void
+    onOpen?: () => void
+    onError?: (error: unknown) => void
+  },
+): SupportChatStreamController {
+  const baseURL = resolveApiBaseUrl()
+  const url = `${baseURL}/chat/conversations/${conversationId}/stream/`
+  const controller = new AbortController()
+  const decoder = new TextDecoder()
+  let closed = false
+
+  void (async () => {
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          Accept: 'text/event-stream',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: 'no-store',
+        signal: controller.signal,
+      })
+
+      if (!response.ok || !response.body) {
+        throw new Error(`Stream request failed (${response.status})`)
+      }
+
+      handlers.onOpen?.()
+
+      const reader = response.body.getReader()
+      let buffer = ''
+
+      while (!closed) {
+        const { done, value } = await reader.read()
+        if (done) break
+
+        buffer += decoder.decode(value, { stream: true })
+        const events = buffer.split('\n\n')
+        buffer = events.pop() ?? ''
+
+        for (const rawEvent of events) {
+          const payload = rawEvent
+            .split('\n')
+            .filter((line) => line.startsWith('data:'))
+            .map((line) => line.replace(/^data:\s?/, ''))
+            .join('\n')
+            .trim()
+
+          if (!payload) continue
+          try {
+            const parsed = JSON.parse(payload)
+            const msg = normalizeSupportChatMessage(parsed)
+            if (msg) handlers.onMessage(msg)
+          } catch {
+            // ignore non-JSON keepalive / malformed chunk
+          }
+        }
+      }
+
+      if (!closed) {
+        handlers.onError?.(new Error('Support chat stream closed'))
+      }
+    } catch (error) {
+      if (!closed) {
+        handlers.onError?.(error)
+      }
+    }
+  })()
+
+  return {
+    close() {
+      closed = true
+      controller.abort()
+    },
+  }
+}
 
 export type SupportCase = {
   id: number
@@ -164,13 +309,7 @@ export const supportCsApi = {
   },
   listSupportChats(params?: { mine?: boolean; page_size?: number }) {
     return client.get<{
-      results?: Array<{
-        id: number
-        context_id: number
-        customer?: { id: number; phone_number?: string; first_name?: string; last_name?: string }
-        last_message?: { body?: string; created_at?: string; sender_user_id?: number }
-        updated_at?: string
-      }>
+      results?: SupportChatConversationRow[]
       count?: number
     }>('/admin/cs/chat/conversations/', {
       params: {
