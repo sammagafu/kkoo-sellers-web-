@@ -4,7 +4,7 @@
       <div class="footer__inner">
         <div class="footer__brand-block">
           <p class="footer__copyright mb-0">
-            <span>{{ new Date().getFullYear() }} © KkooApp Admin</span>
+            <span>{{ new Date().getFullYear() }} © KkooApp Innovation Limited</span>
             <span class="footer__version" :title="`Build ${buildLabel}`">v{{ displayVersion }}</span>
           </p>
           <p class="footer__meta mb-0">
@@ -45,10 +45,6 @@
               class="footer-app-link"
             >Google Play</a>
           </nav>
-          <p class="footer__credit mb-0">
-            Built by
-            <a href="https://neotelabs.com" target="_blank" rel="noopener noreferrer" class="footer-agency">Neotelabs</a>
-          </p>
         </div>
       </div>
     </div>
@@ -159,21 +155,6 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-}
-
-.footer__credit {
-  font-size: 0.75rem;
-  color: var(--bs-secondary-color);
-}
-
-.footer-agency {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.footer-agency:hover {
-  color: var(--bs-primary);
 }
 
 @media (min-width: 768px) {

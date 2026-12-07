@@ -22,6 +22,32 @@ export type PartnerApplication = {
   partner_id?: number | null
 }
 
+export type PartnerApiCredentials = {
+  client_id: string
+  client_secret: string
+  environment: 'sandbox' | 'production' | string
+  scopes: string[]
+  warning?: string
+}
+
+export type PartnerReviewApplicationResponse = {
+  application?: PartnerApplication
+  partner?: {
+    uuid: string
+    company_name: string
+    status: string
+    scopes?: string[]
+  }
+  api_credentials?: PartnerApiCredentials
+}
+
+export type CreatePartnerApiKeyPayload = {
+  label?: string
+  environment?: 'sandbox' | 'production'
+  scopes?: string[]
+  rate_limit_per_min?: number
+}
+
 export type PartnerOAuthClientResponse = {
   client_id: string
   client_secret: string
@@ -44,7 +70,16 @@ export const partnersAdminApi = {
     ref: string,
     payload: { status: 'approved' | 'rejected'; review_notes?: string; scopes?: string[] },
   ) {
-    return client.patch(`/partners/admin/applications/${encodeURIComponent(ref)}/`, payload)
+    return client.patch<PartnerReviewApplicationResponse>(
+      `/partners/admin/applications/${encodeURIComponent(ref)}/`,
+      payload,
+    )
+  },
+  createApiKey(partnerRef: string | number, payload: CreatePartnerApiKeyPayload = {}) {
+    return client.post<PartnerApiCredentials>(
+      `/partners/admin/partners/${encodeURIComponent(String(partnerRef))}/keys/`,
+      payload,
+    )
   },
   createOAuthClient(payload: {
     partner_id: number

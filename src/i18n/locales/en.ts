@@ -1247,8 +1247,6 @@ export default {
     footerWhisper4: 'Marketplace · Eats · Rides — same trust layer.',
     footerWhisper5: 'Built for East African cities, not Silicon Valley demos.',
     footerEasterEgg: 'You found the secret cart. Thanks for scrolling this far.',
-    footerDevelopedBy: 'Developed by',
-    footerAgencyName: 'Neotelabs Digital Agency',
     footerTaglineMain: 'East Africa\'s commerce, finally guaranteed.',
     footerTaglineSub:
       'For buyers: your money is safe until your order arrives. For sellers: your revenue is protected, your customers are loyal, your operations are structured.',

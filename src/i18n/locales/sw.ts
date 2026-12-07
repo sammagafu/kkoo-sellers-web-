@@ -1131,8 +1131,6 @@ export default {
     footerWhisper4: 'Marketplace · Eats · Rides — uaminifu mmoja.',
     footerWhisper5: 'Imejengwa kwa miji ya Afrika Mashariki.',
     footerEasterEgg: 'Umepata kikapu cha siri. Asante kwa kusogeza hadi hapa.',
-    footerDevelopedBy: 'Imetengenezwa na',
-    footerAgencyName: 'Neotelabs Digital Agency',
     ifYouShopLabel: 'PROGRAMU YA WANUNUZI',
     ifYouShopHeadline: 'Nunua kwa ujasiri kutoka malipo hadi kufikishwa.',
     ifYouShopHeadline1: 'Nunua kwa ujasiri',
