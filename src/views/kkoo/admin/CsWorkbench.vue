@@ -20,42 +20,54 @@
       </div>
     </div>
 
-    <b-row v-if="csSummary" class="g-2 mb-4">
+    <b-row v-if="csSummary" class="g-3 mb-4">
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="statusFilter = 'open'; mineOnly = false; loadCases()">
-          <div class="small text-muted">Open Cases</div>
-          <div class="fs-4 fw-bold text-warning">{{ csSummary.open_cases }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card" @click="statusFilter = 'open'; mineOnly = false; loadCases()">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">Open Cases</div>
+            <div class="fs-3 fw-bold text-warning"><AnimatedNumber :value="csSummary.open_cases" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="priorityFilter = 'urgent'; statusFilter = 'all'; loadCases()">
-          <div class="small text-muted">Urgent</div>
-          <div class="fs-4 fw-bold text-danger">{{ csSummary.urgent_cases }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card" @click="priorityFilter = 'urgent'; statusFilter = 'all'; loadCases()">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">Urgent</div>
+            <div class="fs-3 fw-bold text-danger"><AnimatedNumber :value="csSummary.urgent_cases" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2">
-          <div class="small text-muted">Unassigned</div>
-          <div class="fs-4 fw-bold text-dark">{{ csSummary.unassigned_cases }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">Unassigned</div>
+            <div class="fs-3 fw-bold"><AnimatedNumber :value="csSummary.unassigned_cases" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2" style="cursor: pointer;" @click="mineOnly = true; statusFilter = 'all'; loadCases()">
-          <div class="small text-muted">My Active</div>
-          <div class="fs-4 fw-bold text-primary">{{ csSummary.my_cases }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card" @click="mineOnly = true; statusFilter = 'all'; loadCases()">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">My Active</div>
+            <div class="fs-3 fw-bold text-primary"><AnimatedNumber :value="csSummary.my_cases" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2">
-          <div class="small text-muted">Open Disputes</div>
-          <div class="fs-4 fw-bold text-danger">{{ csSummary.open_disputes }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">Open Disputes</div>
+            <div class="fs-3 fw-bold text-danger"><AnimatedNumber :value="csSummary.open_disputes" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
       <b-col cols="6" md="4" lg="2">
-        <b-card class="h-100 border-0 shadow-sm text-center py-2">
-          <div class="small text-muted">Resolved Today</div>
-          <div class="fs-4 fw-bold text-success">{{ csSummary.resolved_today }}</div>
-        </b-card>
+        <Card class="h-100 text-center cs-kpi-card">
+          <template #content>
+            <div class="small text-muted fw-semibold mb-1">Resolved Today</div>
+            <div class="fs-3 fw-bold text-success"><AnimatedNumber :value="csSummary.resolved_today" :duration="900" /></div>
+          </template>
+        </Card>
       </b-col>
     </b-row>
 
@@ -302,6 +314,8 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import Card from 'primevue/card'
+import AnimatedNumber from '@/components/dashboard/AnimatedNumber.vue'
 import { supportCsApi, type CsLookupResult, type CsSummary, type SupportCase } from '@/api/supportCs'
 import { useAuthStore } from '@/stores/auth'
 import { formatApiError } from '@/utils/formatApiError'

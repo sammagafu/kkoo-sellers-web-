@@ -27,8 +27,10 @@
           <StatisticsCard :item="item" />
         </b-col>
       </b-row>
-      <b-row v-else-if="loadingCounts" class="mb-4">
-        <b-col><p class="text-muted">Loading counts…</p></b-col>
+      <b-row v-else-if="loadingCounts" class="mb-4 g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5">
+        <b-col v-for="i in 5" :key="'sk-ac-' + i">
+          <Card class="h-100"><template #content><Skeleton width="60%" height="0.85rem" class="mb-2" /><Skeleton width="40%" height="1.65rem" /></template></Card>
+        </b-col>
       </b-row>
 
       <!-- Label: Insights -->
@@ -44,11 +46,13 @@
           </b-row>
         </template>
       </template>
-      <b-row v-else-if="loading" class="mb-4">
-        <b-col><p class="text-muted">Loading overview…</p></b-col>
+      <b-row v-else-if="loading" class="mb-4 g-3">
+        <b-col md="6" xl="3" v-for="i in 4" :key="'sk-ao-' + i">
+          <Card class="h-100"><template #content><Skeleton width="60%" height="0.85rem" class="mb-2" /><Skeleton width="45%" height="1.65rem" /></template></Card>
+        </b-col>
       </b-row>
       <b-row v-else-if="adminError" class="mb-4">
-        <b-col><b-alert variant="warning" show>{{ adminError }}</b-alert></b-col>
+        <b-col><Message severity="warn" :closable="false">{{ adminError }}</Message></b-col>
       </b-row>
       <b-row v-else class="dashboard-stat-row mb-4">
         <b-col md="6" xl="3" v-for="(item, idx) in adminStatsFallback" :key="idx">
@@ -59,16 +63,16 @@
       <!-- Overview charts -->
       <h6 class="dashboard-section-label mb-2 mt-4">Overview charts</h6>
       <p class="text-muted small mb-2">Key platform metrics at a glance.</p>
-      <b-row v-if="adminMetricsChart || adminSellersDonutChart" class="mb-4">
-        <b-col xl="8" class="mb-3 mb-xl-0" v-if="adminMetricsChart">
-          <b-card class="h-100">
-            <ApexChart :chart="adminMetricsChart" />
-          </b-card>
+      <b-row v-if="adminMetricsChart || adminSellersDonutChart" class="mb-4 g-3">
+        <b-col xl="8" v-if="adminMetricsChart">
+          <Card class="h-100">
+            <template #content><ApexChart :chart="adminMetricsChart" /></template>
+          </Card>
         </b-col>
         <b-col xl="4" v-if="adminSellersDonutChart">
-          <b-card class="h-100">
-            <ApexChart :chart="adminSellersDonutChart" />
-          </b-card>
+          <Card class="h-100">
+            <template #content><ApexChart :chart="adminSellersDonutChart" /></template>
+          </Card>
         </b-col>
       </b-row>
 
@@ -138,6 +142,9 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import Card from 'primevue/card'
+import Message from 'primevue/message'
+import Skeleton from 'primevue/skeleton'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import DashboardCommandHero from '@/components/dashboard/DashboardCommandHero.vue'
 import DashboardQuickActions, { type QuickActionItem } from '@/components/dashboard/DashboardQuickActions.vue'

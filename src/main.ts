@@ -8,6 +8,7 @@ import { wow } from './directives/wow'
 import { initOfflineDB } from './utils/offlineStorage'
 
 import {createBootstrap} from 'bootstrap-vue-next'
+import { installPrimeVue } from './plugins/primevue'
 
 import 'simplebar'
 // Plugin CSS loads with the components that need it (FlatPicker, Choices*, ProductDetail Swiper).
@@ -23,6 +24,7 @@ app.use(createPinia())
 app.use(router)
 app.use(i18n)
 app.use(createBootstrap())
+installPrimeVue(app)
 
 app.mount('#app')
 
