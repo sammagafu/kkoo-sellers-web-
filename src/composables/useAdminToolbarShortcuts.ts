@@ -21,7 +21,7 @@ const goMap: Record<string, string> = {
   u: 'admin.users',
   p: 'admin.catalog.products',
   s: 'admin.sellers',
-  c: 'admin.crm.dashboard',
+  c: 'admin.crm.businesses',
   k: 'admin.kyc-documents',
   m: 'admin.promotions',
   h: 'dashboards.index',

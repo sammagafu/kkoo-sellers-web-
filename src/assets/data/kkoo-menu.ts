@@ -34,8 +34,9 @@ const base: MenuItemType[] = [
 ]
 
 /**
- * Platform ops IA — nested groups so staff/superusers can scan ~7 hubs instead of ~47 leaves.
- * Seller Management stays superuser-only (filtered in adminMenuForUser).
+ * Focused System Admin IA — 6 flat 2-level hubs covering true platform governance,
+ * operations, catalog moderation, tenant oversight, growth, payouts/logistics, and platform config.
+ * Company CRM bookkeeping lives on biz.kkooapp.co.tz; Seller Management stays superuser-only.
  */
 const adminMenu: MenuItemType[] = [
   { key: 'admin-section', label: 'OPERATIONS', isTitle: true },
@@ -44,16 +45,13 @@ const adminMenu: MenuItemType[] = [
     icon: 'solar:clipboard-list-broken',
     label: 'Workbench',
     children: [
-      { key: 'admin-cs', label: 'Customer care', route: { name: 'admin.cs.workbench' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-cs-inbox', label: 'Support inbox', route: { name: 'admin.cs.inbox' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-cs-team', label: 'Customer Care team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-follow-ups', label: 'Follow-ups', route: { name: 'admin.follow-ups' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-automations', label: 'Automations', route: { name: 'admin.automations' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-returns', label: 'Returns', route: { name: 'admin.returns' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-disputes', label: 'Disputes', route: { name: 'admin.disputes' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-logistics', label: 'Drivers', route: { name: 'admin.logistics' }, parentKey: 'admin-hub-workbench' },
-      { key: 'admin-group-orders', label: 'Group orders', route: { name: 'admin.group-orders' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs', label: 'Customer care', route: { name: 'admin.cs.workbench' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs-inbox', label: 'Support inbox', route: { name: 'admin.cs.inbox' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-cs-team', label: 'Customer Care team', route: { name: 'admin.cs.team' }, parentKey: 'admin-hub-workbench' },
     ],
   },
   {
@@ -65,8 +63,6 @@ const adminMenu: MenuItemType[] = [
       { key: 'admin-categories', label: 'Categories', route: { name: 'admin.catalog.categories' }, parentKey: 'admin-hub-catalog' },
       { key: 'admin-brands', label: 'Brands', route: { name: 'admin.catalog.brands' }, parentKey: 'admin-hub-catalog' },
       { key: 'admin-catalog-import', label: 'Import & templates', route: { name: 'admin.catalog.import' }, parentKey: 'admin-hub-catalog' },
-      { key: 'admin-media', label: 'Media', route: { name: 'admin.catalog.media' }, parentKey: 'admin-hub-catalog' },
-      { key: 'admin-stock', label: 'Stock', route: { name: 'admin.stock' }, parentKey: 'admin-hub-catalog' },
       {
         key: 'admin-missing-product-reports',
         label: 'Missing product reports',
@@ -78,18 +74,14 @@ const adminMenu: MenuItemType[] = [
   {
     key: 'admin-hub-people',
     icon: 'solar:users-group-two-rounded-broken',
-    label: 'People & merchants',
+    label: 'People & tenants',
     children: [
       { key: 'admin-users', label: 'Users', route: { name: 'admin.users' }, parentKey: 'admin-hub-people' },
+      { key: 'admin-deletion-requests', label: 'Deletion requests', route: { name: 'admin.deletion-requests' }, parentKey: 'admin-hub-people' },
       { key: 'admin-sellers', label: 'Sellers', route: { name: 'admin.sellers' }, parentKey: 'admin-hub-people' },
+      { key: 'admin-crm-businesses', label: 'Businesses', route: { name: 'admin.crm.businesses' }, parentKey: 'admin-hub-people' },
+      { key: 'admin-crm-onboarding', label: 'Company onboarding', route: { name: 'admin.crm.onboarding' }, parentKey: 'admin-hub-people' },
       { key: 'admin-kyc', label: 'Verify documents', route: { name: 'admin.kyc-documents' }, parentKey: 'admin-hub-people' },
-      { key: 'admin-document-types', label: 'Document types', route: { name: 'admin.document-types' }, parentKey: 'admin-hub-people' },
-      {
-        key: 'admin-document-requirements',
-        label: 'Document requirements',
-        route: { name: 'admin.document-requirements' },
-        parentKey: 'admin-hub-people',
-      },
       { key: 'admin-referral-stats', label: 'Referral stats', route: { name: 'admin.referral-stats' }, parentKey: 'admin-hub-people' },
     ],
   },
@@ -98,43 +90,15 @@ const adminMenu: MenuItemType[] = [
     icon: 'solar:chart-2-broken',
     label: 'Growth',
     children: [
-      {
-        key: 'admin-growth-home',
-        label: 'Start here',
-        route: { name: 'admin.growth' },
-        parentKey: 'admin-hub-growth',
-      },
-      {
-        key: 'admin-hub-growth-marketing',
-        label: 'Marketing',
-        parentKey: 'admin-hub-growth',
-        children: [
-          { key: 'admin-promotions', label: 'Discount promos', route: { name: 'admin.promotions' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-whatsapp-broadcasts', label: 'WhatsApp offers', route: { name: 'admin.whatsapp-broadcasts' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-ml-insights', label: 'Machine Learning Insights', route: { name: 'admin.ml-insights' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-seller-help-tour', label: 'Seller help tour', route: { name: 'admin.seller-help-tour' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-ride-promotions', label: 'Delivery fee discounts', route: { name: 'admin.ride-promotions' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-promotion-bundles', label: 'Bundle deals', route: { name: 'admin.promotions.bundles' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-discover-events', label: 'Dar events', route: { name: 'admin.discover-events' }, parentKey: 'admin-hub-growth-marketing' },
-          { key: 'admin-careers', label: 'Temp jobs', route: { name: 'admin.careers' }, parentKey: 'admin-hub-growth-marketing' },
-        ],
-      },
-      {
-        key: 'admin-hub-growth-loyalty',
-        label: 'Loyalty & rewards',
-        parentKey: 'admin-hub-growth',
-        children: [
-          { key: 'admin-vouchers', label: 'Vouchers', route: { name: 'admin.vouchers' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-redemptions', label: 'Loyalty redemptions', route: { name: 'admin.redemptions' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-reward-settings', label: 'Reward settings', route: { name: 'admin.reward-settings' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-weekly-pass', label: 'Weekly pass', route: { name: 'admin.weekly-pass' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-premium', label: 'Premium programs', route: { name: 'admin.premium' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-invite-challenges', label: 'Invite challenges', route: { name: 'admin.invite-challenges' }, parentKey: 'admin-hub-growth-loyalty' },
-          { key: 'admin-gamification', label: 'Gamification', route: { name: 'admin.gamification' }, parentKey: 'admin-hub-growth-loyalty' },
-        ],
-      },
+      { key: 'admin-growth-home', label: 'Growth hub', route: { name: 'admin.growth' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-promotions', label: 'Discount promos', route: { name: 'admin.promotions' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-whatsapp-broadcasts', label: 'WhatsApp offers', route: { name: 'admin.whatsapp-broadcasts' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-ride-promotions', label: 'Delivery fee discounts', route: { name: 'admin.ride-promotions' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-vouchers', label: 'Vouchers', route: { name: 'admin.vouchers' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-redemptions', label: 'Loyalty redemptions', route: { name: 'admin.redemptions' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-reward-settings', label: 'Reward settings', route: { name: 'admin.reward-settings' }, parentKey: 'admin-hub-growth' },
     ],
   },
   {
@@ -142,58 +106,21 @@ const adminMenu: MenuItemType[] = [
     icon: 'solar:delivery-broken',
     label: 'Network & payouts',
     children: [
+      { key: 'admin-payouts', label: 'Payouts', route: { name: 'admin.payouts' }, parentKey: 'admin-hub-network' },
+      { key: 'admin-payout-methods', label: 'Payment methods', route: { name: 'admin.payout-methods' }, parentKey: 'admin-hub-network' },
       { key: 'admin-logistics-zones', label: 'Delivery zones', route: { name: 'admin.logistics.zones' }, parentKey: 'admin-hub-network' },
       { key: 'admin-logistics-map-places', label: 'Kkoo Maps', route: { name: 'admin.logistics.map-places' }, parentKey: 'admin-hub-network' },
       { key: 'admin-logistics-settings', label: 'Logistics settings', route: { name: 'admin.logistics.settings' }, parentKey: 'admin-hub-network' },
-      { key: 'admin-payouts', label: 'Payouts', route: { name: 'admin.payouts' }, parentKey: 'admin-hub-network' },
-      { key: 'admin-payout-methods', label: 'Payment methods', route: { name: 'admin.payout-methods' }, parentKey: 'admin-hub-network' },
       { key: 'admin-regional-settings', label: 'Currencies & phone', route: { name: 'admin.regional-settings' }, parentKey: 'admin-hub-network' },
-    ],
-  },
-  {
-    key: 'admin-hub-crm',
-    icon: 'solar:buildings-2-broken',
-    label: 'Platform CRM',
-    children: [
-      {
-        key: 'admin-hub-crm-ops',
-        label: 'CRM ops',
-        parentKey: 'admin-hub-crm',
-        children: [
-          { key: 'admin-crm-dashboard', label: 'CRM dashboard', route: { name: 'admin.crm.dashboard' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-onboarding', label: 'Company onboarding', route: { name: 'admin.crm.onboarding' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-businesses', label: 'Businesses', route: { name: 'admin.crm.businesses' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-customers', label: 'Customers', route: { name: 'admin.crm.customers' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-invoices', label: 'Invoices', route: { name: 'admin.crm.invoices' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-debts', label: 'Debts (Deni)', route: { name: 'admin.crm.debts' }, parentKey: 'admin-hub-crm-ops' },
-          { key: 'admin-crm-recurring', label: 'Repeat billing', route: { name: 'admin.crm.recurring' }, parentKey: 'admin-hub-crm-ops' },
-        ],
-      },
-      {
-        key: 'admin-hub-crm-config',
-        label: 'CRM config',
-        parentKey: 'admin-hub-crm',
-        children: [
-          { key: 'admin-crm-products', label: 'Inventory', route: { name: 'admin.crm.products' }, parentKey: 'admin-hub-crm-config' },
-          { key: 'admin-crm-expenses', label: 'Expenses', route: { name: 'admin.crm.expenses' }, parentKey: 'admin-hub-crm-config' },
-          { key: 'admin-crm-suppliers', label: 'Suppliers', route: { name: 'admin.crm.suppliers' }, parentKey: 'admin-hub-crm-config' },
-          { key: 'admin-crm-purchase-orders', label: 'Purchase orders', route: { name: 'admin.crm.purchase-orders' }, parentKey: 'admin-hub-crm-config' },
-          { key: 'admin-crm-employees', label: 'Employees', route: { name: 'admin.crm.employees' }, parentKey: 'admin-hub-crm-config' },
-        ],
-      },
     ],
   },
   {
     key: 'admin-hub-insights',
     icon: 'solar:chart-square-broken',
-    label: 'Insights & config',
+    label: 'Platform & insights',
     children: [
       { key: 'admin-analytics', label: 'Analytics', route: { name: 'admin.analytics' }, parentKey: 'admin-hub-insights' },
       { key: 'admin-search-log', label: 'Search log', route: { name: 'admin.search-log' }, parentKey: 'admin-hub-insights' },
-      { key: 'admin-verticals', label: 'Verticals overview', route: { name: 'admin.verticals.shop' }, parentKey: 'admin-hub-insights' },
-      { key: 'admin-v-restaurants', label: 'Restaurants & menu', route: { name: 'admin.restaurants-menu' }, parentKey: 'admin-hub-insights' },
-      { key: 'admin-v-hotels', label: 'Hotels', route: { name: 'admin.hotel' }, parentKey: 'admin-hub-insights' },
-      { key: 'admin-v-groceries', label: 'Groceries', route: { name: 'admin.verticals.groceries' }, parentKey: 'admin-hub-insights' },
       { key: 'admin-partner-applications', label: 'Partner applications', route: { name: 'admin.partner-applications' }, parentKey: 'admin-hub-insights' },
       { key: 'admin-partner-oauth', label: 'Partner OAuth', route: { name: 'admin.partner-oauth' }, parentKey: 'admin-hub-insights' },
       { key: 'admin-site-experience', label: 'Site experience', route: { name: 'admin.site-experience' }, parentKey: 'admin-hub-insights' },

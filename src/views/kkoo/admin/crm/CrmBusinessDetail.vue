@@ -4,7 +4,6 @@
     <b-card v-if="business" title="Business detail">
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <b-button variant="outline-primary" size="sm" @click="showEditModal = true">Edit business</b-button>
-        <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.crm.customers', query: { business_id: business.id } }">Customers</b-button>
       </div>
       <b-alert v-if="businessError" variant="danger" show>{{ businessError }}</b-alert>
       <b-row>

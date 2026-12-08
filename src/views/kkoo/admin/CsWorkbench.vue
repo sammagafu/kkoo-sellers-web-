@@ -17,6 +17,7 @@
         <router-link :to="{ name: 'admin.disputes' }" class="btn btn-sm btn-outline-secondary">
           Disputes <span v-if="csSummary?.open_disputes" class="badge text-bg-danger ms-1">{{ csSummary.open_disputes }}</span>
         </router-link>
+        <router-link :to="{ name: 'admin.follow-ups' }" class="btn btn-sm btn-outline-secondary">Follow-ups</router-link>
       </div>
     </div>
 

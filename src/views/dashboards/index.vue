@@ -378,7 +378,7 @@ const adminQuickActions = computed<QuickActionItem[]>(() => {
     { key: 'payouts', label: 'Payouts', icon: 'solar:wallet-money-bold-duotone', tone: 'orange', hint: 'Seller settlements', to: { name: 'admin.payouts' } },
     { key: 'logistics', label: 'Drivers', icon: 'solar:delivery-bold-duotone', tone: 'dark', hint: 'Dispatch & fleet', to: { name: 'admin.logistics' } },
     { key: 'promotions', label: 'Promotions', icon: 'solar:ticket-sale-bold-duotone', tone: 'pink', hint: 'Campaigns & codes', to: { name: 'admin.promotions' } },
-    { key: 'crm', label: 'CRM', icon: 'solar:chart-2-bold-duotone', tone: 'info', hint: 'Business oversight', to: { name: 'admin.crm.dashboard' } },
+    { key: 'businesses', label: 'Businesses', icon: 'solar:buildings-2-bold-duotone', tone: 'info', hint: 'Tenant oversight', to: { name: 'admin.crm.businesses' } },
     { key: 'analytics', label: 'Analytics', icon: 'solar:chart-square-bold-duotone', tone: 'primary', hint: 'Platform insights', to: { name: 'admin.analytics' } },
   ]
   return items

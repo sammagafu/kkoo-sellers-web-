@@ -8,6 +8,7 @@
       <div class="d-flex flex-wrap gap-2 mb-3">
         <b-button variant="primary" :disabled="saving" @click="save">{{ saving ? 'Saving…' : 'Save' }}</b-button>
         <b-button variant="outline-secondary" :disabled="loading" @click="load">Refresh</b-button>
+        <b-button variant="outline-primary" :to="{ name: 'admin.seller-help-tour' }">Seller help tour</b-button>
       </div>
 
       <b-alert v-if="error" variant="danger" show dismissible @dismissed="error = ''">{{ error }}</b-alert>

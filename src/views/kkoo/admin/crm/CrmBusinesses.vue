@@ -22,8 +22,7 @@
           {{ data.item.member_count ?? 0 }} / {{ data.item.max_users ?? '—' }}
         </template>
         <template #cell(actions)="data">
-          <b-button size="sm" variant="outline-primary" class="me-1" :to="{ name: 'admin.crm.businesses.detail', params: { id: String(data.item.id) } }">View</b-button>
-          <b-button size="sm" variant="outline-secondary" :to="{ name: 'admin.crm.customers', query: { business_id: data.item.id } }">Customers</b-button>
+          <b-button size="sm" variant="outline-primary" :to="{ name: 'admin.crm.businesses.detail', params: { id: String(data.item.id) } }">View</b-button>
         </template>
       </b-table>
       <p v-else-if="loading">Loading…</p>

@@ -9,6 +9,8 @@
           </p>
         </div>
         <b-form-select v-model="statusFilter" :options="statusOptions" class="w-auto" @change="load" />
+        <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.document-types' }">Document types</b-button>
+        <b-button variant="outline-secondary" size="sm" :to="{ name: 'admin.document-requirements' }">Requirements</b-button>
         <b-button variant="outline-primary" size="sm" @click="load">Refresh</b-button>
       </div>
 

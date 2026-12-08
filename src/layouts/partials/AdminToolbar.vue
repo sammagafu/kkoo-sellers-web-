@@ -61,7 +61,7 @@ const shortcutRows = computed(() => {
     rows.push({ keys: 'g then s', action: 'Go to Seller management' })
   }
   rows.push(
-    { keys: 'g then c', action: 'Go to CRM dashboard' },
+    { keys: 'g then c', action: 'Go to Businesses' },
     { keys: 'g then k', action: 'Go to verification documents' },
     { keys: 'g then m', action: 'Go to Promotions' },
     { keys: 'g then h', action: 'Go to Home dashboard' },
