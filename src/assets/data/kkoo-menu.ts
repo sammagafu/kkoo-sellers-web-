@@ -46,6 +46,7 @@ const adminMenu: MenuItemType[] = [
     label: 'Workbench',
     children: [
       { key: 'admin-orders', label: 'Orders', route: { name: 'admin.orders' }, parentKey: 'admin-hub-workbench' },
+      { key: 'admin-group-orders', label: 'Group orders', route: { name: 'admin.group-orders' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-returns', label: 'Returns', route: { name: 'admin.returns' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-disputes', label: 'Disputes', route: { name: 'admin.disputes' }, parentKey: 'admin-hub-workbench' },
       { key: 'admin-logistics', label: 'Drivers', route: { name: 'admin.logistics' }, parentKey: 'admin-hub-workbench' },

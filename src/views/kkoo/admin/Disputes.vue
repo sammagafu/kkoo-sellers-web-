@@ -1,147 +1,148 @@
 <template>
   <VerticalLayout>
-    <b-card>
-      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
-        <div>
-          <h4 class="mb-1 fw-bold">Disputes</h4>
-          <p class="text-muted small mb-0">
-            Review buyer order issues and rider payment claims with full complaint text, delivery proof, ratings, and evidence before recording a resolution.
-          </p>
+    <KkooAdminTable
+      title="Disputes"
+      subtitle="Review buyer order issues and rider payment claims with full complaint text, delivery proof, ratings, and evidence before recording a resolution."
+      :items="filteredByType"
+      :columns="columns"
+      :loading="loading"
+      :error="error"
+      :status-tabs="statusTabs"
+      v-model:status-value="statusFilter"
+      :search-keys="['id', 'order_id', 'assignment_id', 'reason', 'description', 'order.order_number', 'filed_by.name', 'filed_by.phone_number', 'assignment.rider_name']"
+      search-placeholder="Search dispute #, order #, reason, filer…"
+      default-sort-key="created_at"
+      default-sort-dir="desc"
+      export-filename="disputes.csv"
+      empty-title="No disputes found"
+      empty-message="No disputes match your current filter."
+      @refresh="load"
+      @clear-error="error = ''"
+    >
+      <template #filters>
+        <b-form-select v-model="subjectType" :options="subjectTypeOptions" size="sm" class="w-auto" />
+      </template>
+
+      <template #cell-id="{ item }">
+        <div class="fw-bold">#{{ item.id }}</div>
+        <div class="text-muted small" :title="formatExactDateTime(item.created_at)">
+          {{ formatRelativeTime(item.created_at) }}
         </div>
-        <div class="d-flex flex-wrap gap-2">
-          <b-badge variant="warning" class="px-2 py-2">{{ openCount }} Open</b-badge>
-          <b-badge variant="success" class="px-2 py-2">{{ resolvedCount }} Resolved</b-badge>
+      </template>
+
+      <template #cell-subject_type="{ item }">
+        <b-badge :variant="item.subject_type === 'rider_payment' ? 'info' : 'secondary'">
+          {{ item.subject_type === 'rider_payment' ? 'Rider payment' : 'Order dispute' }}
+        </b-badge>
+        <div v-if="(item.order as any)?.is_test_order" class="mt-1">
+          <b-badge variant="light" class="text-muted border">Test order</b-badge>
         </div>
-      </div>
+      </template>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <b-form-select v-model="subjectType" :options="subjectTypeOptions" class="w-auto" @change="load" />
-        <b-form-select v-model="statusFilter" :options="statusFilterOptions" class="w-auto" @change="load" />
-        <b-form-input
-          v-model="search"
-          placeholder="Search ID, order #, reason, filer..."
-          class="w-auto"
-          style="min-width: 240px;"
-          @keyup.enter="load"
-        />
-        <b-button variant="primary" size="sm" @click="load">Refresh</b-button>
-      </div>
-
-      <b-alert v-if="error" variant="danger" show dismissible @dismissed="error = ''">{{ error }}</b-alert>
-
-      <b-table v-if="displayItems.length" :items="displayItems" :fields="fields" striped hover responsive>
-        <template #cell(id)="row">
-          <div class="fw-semibold">#{{ row.item.id }}</div>
-          <div class="text-muted small">{{ formatDate(row.item.created_at) }}</div>
-        </template>
-
-        <template #cell(subject_type)="row">
-          <b-badge :variant="row.item.subject_type === 'rider_payment' ? 'info' : 'secondary'">
-            {{ row.item.subject_type === 'rider_payment' ? 'Rider payment' : 'Order dispute' }}
+      <template #cell-issue="{ item }">
+        <div class="fw-semibold text-break">{{ item.reason || 'No reason provided' }}</div>
+        <div class="text-muted small dispute-desc-preview">
+          {{ item.description || 'No description provided.' }}
+        </div>
+        <div class="d-flex flex-wrap gap-1 mt-1">
+          <b-badge v-if="(item.evidence as any)?.length" variant="light" class="text-dark border">
+            {{ (item.evidence as any).length }} evidence file(s)
           </b-badge>
-          <div v-if="row.item.order?.is_test_order" class="mt-1">
-            <b-badge variant="light" class="text-muted border">Test order</b-badge>
+          <b-badge v-if="(item.assignment as any)?.proof_photo_url" variant="light" class="text-dark border">
+            Delivery proof
+          </b-badge>
+        </div>
+      </template>
+
+      <template #cell-filed_by="{ item }">
+        <template v-if="(item.filed_by as any)">
+          <router-link
+            :to="{ name: 'admin.users.detail', params: { id: String((item.filed_by as any).id) } }"
+            class="fw-semibold text-decoration-none"
+          >
+            {{ (item.filed_by as any).name }}
+          </router-link>
+          <div class="text-muted small">{{ (item.filed_by as any).phone_number || (item.filed_by as any).email || '' }}</div>
+        </template>
+        <span v-else-if="item.user_id" class="text-muted">User #{{ item.user_id }}</span>
+        <span v-else class="text-muted">—</span>
+      </template>
+
+      <template #cell-reference="{ item }">
+        <template v-if="item.subject_type === 'rider_payment'">
+          <div class="fw-semibold">
+            <span v-if="item.assignment_id">Assignment #{{ item.assignment_id }}</span>
+            <span v-else>Rider claim</span>
+          </div>
+          <div v-if="(item.assignment as any)?.rider_name" class="text-muted small">
+            Rider: {{ (item.assignment as any).rider_name }}
+          </div>
+          <div v-if="(item.assignment as any)?.rider_earning" class="text-muted small">
+            Earning: {{ formatMoney((item.assignment as any).rider_earning) }}
           </div>
         </template>
-
-        <template #cell(issue)="row">
-          <div class="fw-semibold text-break">{{ row.item.reason || 'No reason provided' }}</div>
-          <div class="text-muted small dispute-desc-preview">
-            {{ row.item.description || 'No description provided.' }}
-          </div>
-          <div class="d-flex flex-wrap gap-1 mt-1">
-            <b-badge v-if="row.item.evidence?.length" variant="light" class="text-dark border">
-              {{ row.item.evidence.length }} evidence file(s)
-            </b-badge>
-            <b-badge v-if="row.item.assignment?.proof_photo_url" variant="light" class="text-dark border">
-              Delivery proof
-            </b-badge>
-          </div>
-        </template>
-
-        <template #cell(filed_by)="row">
-          <template v-if="row.item.filed_by">
+        <template v-else>
+          <div v-if="item.order_id">
             <router-link
-              :to="{ name: 'admin.users.detail', params: { id: String(row.item.filed_by.id) } }"
+              :to="{ name: 'admin.orders.detail', params: { id: String(item.order_id) } }"
               class="fw-semibold text-decoration-none"
             >
-              {{ row.item.filed_by.name }}
+              {{ (item.order as any)?.order_number || `Order #${item.order_id}` }}
             </router-link>
-            <div class="text-muted small">{{ row.item.filed_by.phone_number || row.item.filed_by.email || '' }}</div>
-          </template>
-          <span v-else-if="row.item.user_id" class="text-muted">User #{{ row.item.user_id }}</span>
-          <span v-else class="text-muted">—</span>
-        </template>
-
-        <template #cell(reference)="row">
-          <template v-if="row.item.subject_type === 'rider_payment'">
-            <div class="fw-semibold">
-              <span v-if="row.item.assignment_id">Assignment #{{ row.item.assignment_id }}</span>
-              <span v-else>Rider claim</span>
-            </div>
-            <div v-if="row.item.assignment?.rider_name" class="text-muted small">
-              Rider: {{ row.item.assignment.rider_name }}
-            </div>
-            <div v-if="row.item.assignment?.rider_earning" class="text-muted small">
-              Earning: {{ formatMoney(row.item.assignment.rider_earning) }}
-            </div>
-          </template>
-          <template v-else>
-            <div v-if="row.item.order_id">
-              <router-link
-                :to="{ name: 'admin.orders.detail', params: { id: String(row.item.order_id) } }"
-                class="fw-semibold text-decoration-none"
-              >
-                {{ row.item.order?.order_number || `Order #${row.item.order_id}` }}
-              </router-link>
-            </div>
-            <div v-if="row.item.order?.total_amount != null" class="text-muted small">
-              {{ formatMoney(row.item.order.total_amount) }}
-              <span v-if="row.item.order.payment_status"> · {{ row.item.order.payment_status }}</span>
-            </div>
-            <div v-if="row.item.assignment?.rider_name" class="text-muted small">
-              Rider: {{ row.item.assignment.rider_name }}
-            </div>
-          </template>
-          <div v-if="row.item.assignment?.buyer_rating || row.item.assignment?.rider_rating" class="small mt-1">
-            <span v-if="row.item.assignment?.buyer_rating" class="text-warning me-2" title="Buyer rated rider">
-              Buyer ★{{ row.item.assignment.buyer_rating }}
-            </span>
-            <span v-if="row.item.assignment?.rider_rating" class="text-info" title="Rider rated buyer">
-              Rider ★{{ row.item.assignment.rider_rating }}
-            </span>
+          </div>
+          <div v-if="(item.order as any)?.total_amount != null" class="text-muted small">
+            {{ formatMoney((item.order as any).total_amount) }}
+            <span v-if="(item.order as any).payment_status"> · {{ humanizeStatus((item.order as any).payment_status).label }}</span>
+          </div>
+          <div v-if="(item.assignment as any)?.rider_name" class="text-muted small">
+            Rider: {{ (item.assignment as any).rider_name }}
           </div>
         </template>
+        <div v-if="(item.assignment as any)?.buyer_rating || (item.assignment as any)?.rider_rating" class="small mt-1">
+          <span v-if="(item.assignment as any)?.buyer_rating" class="text-warning me-2" title="Buyer rated rider">
+            Buyer ★{{ (item.assignment as any).buyer_rating }}
+          </span>
+          <span v-if="(item.assignment as any)?.rider_rating" class="text-info" title="Rider rated buyer">
+            Rider ★{{ (item.assignment as any).rider_rating }}
+          </span>
+        </div>
+      </template>
 
-        <template #cell(status)="row">
-          <b-badge :variant="isResolved(row.item) ? 'success' : 'warning'">
-            {{ isResolved(row.item) ? 'Resolved' : 'Open' }}
-          </b-badge>
-          <div v-if="resolutionLabel(row.item)" class="small text-muted mt-1">
-            {{ resolutionLabel(row.item) }}
-          </div>
-        </template>
+      <template #cell-status="{ item }">
+        <b-badge :variant="isResolved(item as unknown as AdminDispute) ? 'success' : 'warning'">
+          {{ isResolved(item as unknown as AdminDispute) ? 'Resolved' : 'Open' }}
+        </b-badge>
+        <div v-if="resolutionLabel(item as unknown as AdminDispute)" class="small text-muted mt-1">
+          {{ resolutionLabel(item as unknown as AdminDispute) }}
+        </div>
+      </template>
 
-        <template #cell(actions)="row">
-          <div class="d-flex flex-wrap gap-1">
-            <b-button
-              size="sm"
-              :variant="isResolved(row.item) ? 'outline-secondary' : 'primary'"
-              @click="openInspect(row.item)"
-            >
-              {{ isResolved(row.item) ? 'View details' : 'Review & resolve' }}
-            </b-button>
-          </div>
-        </template>
-      </b-table>
+      <template #cell-actions="{ item }">
+        <KkooRowActions
+          :primary="{
+            label: isResolved(item as unknown as AdminDispute) ? 'View details' : 'Review & resolve',
+            variant: isResolved(item as unknown as AdminDispute) ? 'outline-secondary' : 'primary',
+            onClick: () => openInspect(item as unknown as AdminDispute),
+          }"
+          :items="[
+            {
+              label: 'Open linked order',
+              icon: 'solar:bag-check-linear',
+              to: item.order_id ? { name: 'admin.orders.detail', params: { id: String(item.order_id) } } : undefined,
+              hidden: !item.order_id,
+            },
+            {
+              label: 'Open filer profile',
+              icon: 'solar:user-linear',
+              to: (item.filed_by as any)?.id ? { name: 'admin.users.detail', params: { id: String((item.filed_by as any).id) } } : undefined,
+              hidden: !(item.filed_by as any)?.id,
+            },
+          ]"
+        />
+      </template>
+    </KkooAdminTable>
 
-      <p v-else-if="loading" class="text-muted">Loading disputes…</p>
-      <EmptyState v-else title="No disputes found" message="No disputes match your current filter." />
-      <p v-if="displayItems.length" class="text-muted small mt-2 mb-0">
-        Showing {{ displayItems.length }} dispute(s)
-      </p>
-
-      <!-- Full Inspection & Resolution Modal -->
+    <!-- Full Inspection & Resolution Modal -->
       <b-modal
         v-model="showModal"
         :title="modalTitle"
@@ -384,19 +385,19 @@
           </div>
         </div>
       </b-modal>
-    </b-card>
   </VerticalLayout>
 </template>
 
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
-import EmptyState from '@/components/EmptyState.vue'
+import KkooAdminTable, { type AdminTableColumn, type StatusTab } from '@/components/admin/KkooAdminTable.vue'
+import KkooRowActions from '@/components/admin/KkooRowActions.vue'
 import { ref, computed, onMounted } from 'vue'
 import { disputesAdminApi, type AdminDispute } from '@/api/disputes'
 import { formatApiError } from '@/utils/formatApiError'
 import { resolveAssetUrl } from '@/utils/assetUrl'
+import { formatExactDateTime, formatRelativeTime, humanizeStatus } from '@/utils/humanFormat'
 
-const search = ref('')
 const loading = ref(false)
 const submitting = ref(false)
 const error = ref('')
@@ -414,21 +415,29 @@ const subjectTypeOptions = [
   { value: 'rider_payment', text: 'Rider payment disputes' },
 ]
 const statusFilter = ref('')
-const statusFilterOptions = [
-  { value: '', text: 'All statuses' },
-  { value: 'open', text: 'Open' },
-  { value: 'resolved', text: 'Resolved' },
+
+const columns: AdminTableColumn[] = [
+  { key: 'id', label: 'Dispute', sortable: true, sortValue: (r) => String(r.created_at ?? '') },
+  { key: 'subject_type', label: 'Type', sortable: true },
+  { key: 'issue', label: 'Issue & description', exportValue: (r) => `${r.reason || ''} — ${r.description || ''}` },
+  { key: 'filed_by', label: 'Filed by', exportValue: (r) => (r.filed_by as { name?: string } | null)?.name || '' },
+  { key: 'reference', label: 'Order / Delivery' },
+  { key: 'status', label: 'Status & outcome', sortable: true },
+  { key: 'actions', label: 'Actions', align: 'right' },
 ]
 
-const fields = [
-  { key: 'id', label: 'Dispute' },
-  { key: 'subject_type', label: 'Type' },
-  { key: 'issue', label: 'Issue & description' },
-  { key: 'filed_by', label: 'Filed by' },
-  { key: 'reference', label: 'Order / Delivery' },
-  { key: 'status', label: 'Status & outcome' },
-  { key: 'actions', label: 'Actions' },
-]
+const filteredByType = computed(() => {
+  const list = subjectType.value
+    ? items.value.filter((d) => d.subject_type === subjectType.value)
+    : items.value
+  return list as unknown as Record<string, unknown>[]
+})
+
+const statusTabs = computed<StatusTab[]>(() => [
+  { value: '', label: 'All', count: filteredByType.value.length },
+  { value: 'open', label: 'Open', count: filteredByType.value.filter((d) => !isResolved(d as unknown as AdminDispute)).length },
+  { value: 'resolved', label: 'Resolved', count: filteredByType.value.filter((d) => isResolved(d as unknown as AdminDispute)).length },
+])
 
 const orderResolutionChoices = [
   {
@@ -528,31 +537,6 @@ function isImageUrl(url?: string): boolean {
   return /\.(png|jpe?g|webp|gif|bmp)(\?|$)/i.test(url)
 }
 
-const openCount = computed(() => items.value.filter((d) => !isResolved(d)).length)
-const resolvedCount = computed(() => items.value.filter((d) => isResolved(d)).length)
-
-const displayItems = computed(() => {
-  const q = search.value.toLowerCase().trim()
-  if (!q) return items.value
-  return items.value.filter((d) => {
-    const hay = [
-      d.id,
-      d.order_id,
-      d.assignment_id,
-      d.order?.order_number,
-      d.reason,
-      d.description,
-      d.filed_by?.name,
-      d.filed_by?.phone_number,
-      d.assignment?.rider_name,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase()
-    return hay.includes(q)
-  })
-})
-
 function openInspect(item: AdminDispute) {
   selected.value = item
   modalError.value = ''
@@ -589,11 +573,7 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    const { data } = await disputesAdminApi.list({
-      page_size: 200,
-      ...(subjectType.value && { subject_type: subjectType.value }),
-      ...(statusFilter.value && { status: statusFilter.value }),
-    })
+    const { data } = await disputesAdminApi.list({ page_size: 200 })
     items.value = Array.isArray(data) ? (data as unknown as AdminDispute[]) : data?.results ?? []
   } catch (e: unknown) {
     error.value = formatApiError(e, 'Failed to load disputes')

@@ -291,77 +291,205 @@
       </div>
     </b-card>
 
+    <!-- Pending Unassigned Orders Queue (Manual Dispatch) -->
+    <div class="mb-4">
+      <KkooAdminTable
+        title="Pending Dispatch Queue"
+        subtitle="Orders ready for delivery that do not yet have a driver assigned. Assign an active driver manually or batch them in the ML wave planner above."
+        :items="pendingOrders"
+        :columns="pendingOrderColumns"
+        :loading="pendingOrdersLoading"
+        :error="pendingOrdersError"
+        :search-keys="['order_number', 'id', 'delivery_zone', 'delivery_location_text', 'delivery_type']"
+        search-placeholder="Search order #, zone, destination…"
+        default-sort-key="created_at"
+        default-sort-dir="asc"
+        :page-size="10"
+        export-filename="pending-dispatch-orders.csv"
+        empty-title="All orders are dispatched"
+        empty-message="No orders are currently waiting for a driver."
+        @refresh="loadPendingOrders"
+        @clear-error="pendingOrdersError = ''"
+      >
+        <template #header-badges>
+          <b-badge :variant="pendingOrders.length ? 'warning' : 'success'" class="px-2 py-2">
+            {{ pendingOrders.length }} waiting for driver
+          </b-badge>
+        </template>
+
+        <template #cell-order_number="{ item }">
+          <div class="fw-bold">
+            <router-link :to="{ name: 'admin.orders.detail', params: { id: String(item.id) } }" class="text-decoration-none">
+              {{ item.order_number || `Order #${item.id}` }}
+            </router-link>
+          </div>
+          <div class="text-muted small" :title="formatExactDateTime(item.created_at)">
+            Waiting {{ formatRelativeTime(item.created_at) }}
+          </div>
+        </template>
+
+        <template #cell-delivery="{ item }">
+          <div class="fw-semibold">{{ item.delivery_zone || 'Unspecified zone' }}</div>
+          <div class="text-muted small text-truncate" style="max-width: 240px;">
+            {{ item.delivery_location_text || '—' }}
+          </div>
+        </template>
+
+        <template #cell-delivery_type="{ item }">
+          <b-badge :variant="String(item.delivery_type).toLowerCase() === 'express' ? 'danger' : 'info'">
+            {{ String(item.delivery_type).toLowerCase() === 'express' ? 'Express' : 'Standard' }}
+          </b-badge>
+          <div class="small text-muted mt-1">{{ formatTzs(item.delivery_fee ?? item.total_amount) }}</div>
+        </template>
+
+        <template #cell-status="{ item }">
+          <b-badge :variant="humanizeStatus(item.status).variant">
+            {{ humanizeStatus(item.status).label }}
+          </b-badge>
+        </template>
+
+        <template #cell-actions="{ item }">
+          <KkooRowActions
+            :primary="{ label: 'Assign driver', variant: 'primary', onClick: () => openAssignModal(item) }"
+            :items="[
+              {
+                label: 'View order details',
+                icon: 'solar:eye-linear',
+                to: { name: 'admin.orders.detail', params: { id: String(item.id) } },
+              },
+            ]"
+          />
+        </template>
+      </KkooAdminTable>
+    </div>
+
     <!-- Drivers & Owned EV Fleet Management -->
-    <b-card title="Drivers &amp; Owned EV Fleet" class="mb-4">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <p class="text-muted mb-0">Admin-only driver management and KKOO owned EV fleet role assignments.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <b-badge variant="info">EV Bike Express: {{ evBikeCount }}</b-badge>
-          <b-badge variant="success">EV Tricycle Batch: {{ evTricycleCount }}</b-badge>
-          <b-badge variant="dark">Company Fleet: {{ companyFleetCount }}</b-badge>
-        </div>
-      </div>
+    <KkooAdminTable
+      title="Drivers & Owned EV Fleet"
+      subtitle="Verify drivers, review delivery ratings, assign KKOO owned EV fleet roles, and monitor availability."
+      :items="filteredDrivers"
+      :columns="driverColumns"
+      :loading="loading"
+      :error="error"
+      :status-tabs="driverStatusTabs"
+      v-model:status-value="status"
+      :search-keys="['full_name', 'phone_number', 'vehicle_type', 'vehicle_number', 'fleet_role', 'verification_status']"
+      search-placeholder="Search driver name, phone, plate…"
+      default-sort-key="rating"
+      default-sort-dir="desc"
+      export-filename="drivers-fleet.csv"
+      empty-title="No drivers match this filter"
+      empty-message="Try switching status tabs or clearing your search."
+      @refresh="load"
+      @clear-error="error = ''"
+    >
+      <template #header-badges>
+        <b-badge variant="info" class="py-2">EV Bike Express: {{ evBikeCount }}</b-badge>
+        <b-badge variant="success" class="py-2">EV Tricycle Batch: {{ evTricycleCount }}</b-badge>
+        <b-badge variant="dark" class="py-2">Company Fleet: {{ companyFleetCount }}</b-badge>
+      </template>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <b-form-input
-          v-model="q"
-          size="sm"
-          class="w-auto"
-          placeholder="Search name or phone…"
-        />
-        <b-form-select v-model="status" :options="statusOptions" size="sm" class="w-auto" />
-        <b-form-select v-model="zone" :options="zoneOptions" size="sm" class="w-auto" />
+      <template #filters>
+        <b-form-select v-model="zone" :options="zoneOptions" size="sm" class="w-auto" @change="load" />
         <b-form-select v-model="fleetRoleFilter" :options="fleetRoleFilterOptions" size="sm" class="w-auto" />
-        <b-button variant="outline-primary" size="sm" :disabled="loading" @click="load">Refresh</b-button>
+      </template>
+
+      <template #cell-user="{ item }">
+        <div class="fw-semibold">
+          <router-link :to="{ name: 'admin.drivers.detail', params: { id: String(item.id) } }" class="text-decoration-none">
+            {{ displayName(item as DriverRow) }}
+          </router-link>
+        </div>
+        <div class="text-muted small">
+          {{ displayPhone(item as DriverRow) }}
+          <span v-if="item.vehicle_type"> · {{ humanizeStatus(item.vehicle_type).label }}</span>
+          <span v-if="item.vehicle_number"> ({{ item.vehicle_number }})</span>
+        </div>
+      </template>
+
+      <template #cell-rating="{ item }">
+        <div class="fw-semibold">
+          <span class="text-warning">★</span> {{ formatDriverRating(item.rating) }}
+        </div>
+        <div class="text-muted small">{{ item.total_deliveries ?? 0 }} deliveries</div>
+      </template>
+
+      <template #cell-fleet_role="{ item }">
+        <div class="d-flex flex-wrap align-items-center gap-1">
+          <b-badge :variant="fleetRoleVariant(item.fleet_role as string)">
+            {{ fleetRoleLabel(item.fleet_role as string) }}
+          </b-badge>
+          <b-badge v-if="item.is_company_fleet" variant="dark">Company</b-badge>
+          <b-badge :variant="energyVariant(item.energy_type as string)">
+            {{ energyLabel(item.energy_type as string) }}
+          </b-badge>
+        </div>
+      </template>
+
+      <template #cell-status="{ item }">
+        <b-badge :variant="humanizeStatus(item.status).variant">
+          {{ humanizeStatus(item.status).label }}
+        </b-badge>
+      </template>
+
+      <template #cell-verification_status="{ item }">
+        <b-badge :variant="humanizeStatus(item.verification_status).variant">
+          {{ humanizeStatus(item.verification_status).label }}
+        </b-badge>
+      </template>
+
+      <template #cell-actions="{ item }">
+        <KkooRowActions
+          :primary="{
+            label: 'View',
+            variant: 'outline-primary',
+            to: { name: 'admin.drivers.detail', params: { id: String(item.id) } },
+          }"
+          :items="[
+            {
+              label: 'Edit EV fleet role',
+              icon: 'solar:bolt-linear',
+              onClick: () => openFleetModal(item as DriverRow),
+            },
+            { divider: true, hidden: String(item.verification_status).toLowerCase() === 'verified' },
+            {
+              label: 'Approve driver',
+              icon: 'solar:check-circle-linear',
+              hidden: String(item.verification_status).toLowerCase() === 'verified',
+              onClick: () => quickVerifyDriver(item as DriverRow, 'approve'),
+            },
+            {
+              label: 'Reject driver',
+              icon: 'solar:close-circle-linear',
+              danger: true,
+              hidden: String(item.verification_status).toLowerCase() === 'rejected',
+              onClick: () => quickVerifyDriver(item as DriverRow, 'reject'),
+            },
+          ]"
+        />
+      </template>
+    </KkooAdminTable>
+
+    <!-- Manual Assign Driver Modal -->
+    <b-modal
+      v-model="showAssignModal"
+      :title="`Assign Driver — ${assigningOrder?.order_number || '#' + (assigningOrder?.id ?? '')}`"
+      hide-footer
+    >
+      <b-alert v-if="assignError" variant="danger" show class="small py-2">{{ assignError }}</b-alert>
+      <p v-if="assigningOrder" class="small text-muted mb-3">
+        Destination: <strong>{{ assigningOrder.delivery_location_text || assigningOrder.delivery_zone || '—' }}</strong>
+      </p>
+      <b-form-group label="Select verified driver" class="mb-3">
+        <b-form-select v-model="selectedAssignRiderId" :options="assignableDriverOptions" />
+      </b-form-group>
+      <div class="d-flex justify-content-end gap-2">
+        <b-button variant="outline-secondary" :disabled="assignSaving" @click="showAssignModal = false">Cancel</b-button>
+        <b-button variant="primary" :disabled="assignSaving || !selectedAssignRiderId" @click="submitManualAssign">
+          {{ assignSaving ? 'Assigning…' : 'Confirm assignment' }}
+        </b-button>
       </div>
-
-      <p v-if="error" class="text-danger mb-3">{{ error }}</p>
-
-      <b-table v-if="filteredDrivers.length" :items="filteredDrivers" :fields="driverFields" striped responsive>
-        <template #cell(user)="row">
-          <div class="small">
-            <div class="fw-semibold">
-              {{ displayName(row.item) }}
-            </div>
-            <div class="text-muted">{{ displayPhone(row.item) }}</div>
-          </div>
-        </template>
-
-        <template #cell(fleet_role)="row">
-          <div class="d-flex flex-wrap align-items-center gap-1">
-            <b-badge :variant="fleetRoleVariant(row.item.fleet_role)">
-              {{ fleetRoleLabel(row.item.fleet_role) }}
-            </b-badge>
-            <b-badge v-if="row.item.is_company_fleet" variant="dark">Company</b-badge>
-            <b-badge :variant="energyVariant(row.item.energy_type)">
-              {{ energyLabel(row.item.energy_type) }}
-            </b-badge>
-          </div>
-        </template>
-
-        <template #cell(actions)="row">
-          <div class="d-flex flex-wrap gap-1">
-            <b-button
-              size="sm"
-              variant="outline-success"
-              @click="openFleetModal(row.item)"
-            >
-              Fleet Role
-            </b-button>
-            <b-button
-              size="sm"
-              variant="outline-primary"
-              :to="{ name: 'admin.drivers.detail', params: { id: row.item.id } }"
-            >
-              View
-            </b-button>
-          </div>
-        </template>
-      </b-table>
-
-      <p v-else-if="loading" class="text-muted">Loading…</p>
-      <EmptyState v-else />
-    </b-card>
+    </b-modal>
 
     <!-- Quick Edit Owned EV Fleet Role Modal -->
     <b-modal
@@ -399,7 +527,9 @@
 
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
-import EmptyState from '@/components/EmptyState.vue'
+import KkooAdminTable, { type AdminTableColumn, type StatusTab } from '@/components/admin/KkooAdminTable.vue'
+import KkooRowActions from '@/components/admin/KkooRowActions.vue'
+import { formatExactDateTime, formatRelativeTime, formatTzs, humanizeStatus } from '@/utils/humanFormat'
 import { computed, onMounted, reactive, ref } from 'vue'
 import {
   adminDispatchMlRoutes,
@@ -429,11 +559,122 @@ type DriverRow = Record<string, unknown> & {
 const loading = ref(false)
 const error = ref('')
 const drivers = ref<DriverRow[]>([])
-const status = ref<string>('all')
+const status = ref<string>('')
 const zone = ref<string>('all')
 const fleetRoleFilter = ref<string>('all')
 const zones = ref<Array<{ id?: number; name?: string; code?: string }>>([])
-const q = ref('')
+
+// Pending Unassigned Orders queue & manual dispatch state
+const pendingOrders = ref<Record<string, unknown>[]>([])
+const pendingOrdersLoading = ref(false)
+const pendingOrdersError = ref('')
+const showAssignModal = ref(false)
+const assigningOrder = ref<Record<string, unknown> | null>(null)
+const selectedAssignRiderId = ref<number>(0)
+const assignSaving = ref(false)
+const assignError = ref('')
+
+const pendingOrderColumns: AdminTableColumn[] = [
+  { key: 'order_number', label: 'Order', sortable: true, sortValue: (r) => String(r.created_at ?? '') },
+  { key: 'delivery', label: 'Zone & destination', sortable: true, sortValue: (r) => String(r.delivery_zone ?? '') },
+  { key: 'delivery_type', label: 'Speed & fee', sortable: true, sortValue: (r) => Number(r.delivery_fee ?? r.total_amount ?? 0) },
+  { key: 'status', label: 'Status', sortable: true },
+  { key: 'actions', label: 'Actions', align: 'right' },
+]
+
+const driverColumns: AdminTableColumn[] = [
+  { key: 'user', label: 'Driver & vehicle', sortable: true, sortValue: (r) => displayName(r as DriverRow), exportValue: (r) => `${displayName(r as DriverRow)} (${displayPhone(r as DriverRow)})` },
+  { key: 'rating', label: 'Rating & trips', sortable: true, sortValue: (r) => Number(r.rating ?? 0) },
+  { key: 'fleet_role', label: 'EV Fleet & Energy', sortable: true },
+  { key: 'status', label: 'Status', sortable: true, exportValue: (r) => humanizeStatus(r.status).label },
+  { key: 'verification_status', label: 'Verification', sortable: true, exportValue: (r) => humanizeStatus(r.verification_status).label },
+  { key: 'actions', label: 'Actions', align: 'right' },
+]
+
+const driverStatusTabs = computed<StatusTab[]>(() => {
+  const counts: Record<string, number> = {}
+  for (const d of drivers.value) {
+    const s = String(d.status ?? '').toLowerCase()
+    counts[s] = (counts[s] ?? 0) + 1
+  }
+  return [
+    { value: '', label: 'All', count: drivers.value.length },
+    { value: 'active', label: 'Active', count: counts.active ?? 0 },
+    { value: 'pending', label: 'Pending', count: counts.pending ?? 0 },
+    { value: 'inactive', label: 'Inactive', count: counts.inactive ?? 0 },
+    { value: 'rejected', label: 'Rejected', count: counts.rejected ?? 0 },
+  ]
+})
+
+const assignableDriverOptions = computed(() => {
+  const opts: Array<{ value: number; text: string }> = [{ value: 0, text: 'Choose a driver…' }]
+  for (const d of sortedRidersForOverride.value) {
+    const id = Number(d.id)
+    if (!id) continue
+    opts.push({
+      value: id,
+      text: `${displayName(d)} · ★${formatDriverRating(d.rating)} · ${fleetRoleLabel(d.fleet_role)} (${humanizeStatus(d.status).label})`,
+    })
+  }
+  return opts
+})
+
+function formatDriverRating(raw: unknown): string {
+  const n = Number(raw)
+  if (!Number.isFinite(n) || n <= 0) return '5.0'
+  return n.toFixed(1)
+}
+
+function openAssignModal(order: Record<string, unknown>) {
+  assigningOrder.value = order
+  selectedAssignRiderId.value = 0
+  assignError.value = ''
+  showAssignModal.value = true
+}
+
+async function submitManualAssign() {
+  const orderId = Number(assigningOrder.value?.id ?? 0)
+  const riderId = Number(selectedAssignRiderId.value)
+  if (!orderId || !riderId) return
+  assignSaving.value = true
+  assignError.value = ''
+  try {
+    await logisticsAdminApi.createAssignment({ order_id: orderId, rider_id: riderId })
+    showAssignModal.value = false
+    toastSuccess(`Assigned driver to ${assigningOrder.value?.order_number || `Order #${orderId}`}`)
+    await loadPendingOrders()
+  } catch (e: unknown) {
+    assignError.value = formatApiError(e, 'Could not assign driver')
+  } finally {
+    assignSaving.value = false
+  }
+}
+
+async function quickVerifyDriver(driver: DriverRow, action: 'approve' | 'reject') {
+  const id = Number(driver.id ?? 0)
+  if (!id) return
+  try {
+    await logisticsAdminApi.verifyDriver(id, { action })
+    toastSuccess(action === 'approve' ? `${displayName(driver)} verified` : `${displayName(driver)} rejected`)
+    await load()
+  } catch (e: unknown) {
+    toastError(formatApiError(e, `Failed to ${action} driver`))
+  }
+}
+
+async function loadPendingOrders() {
+  pendingOrdersLoading.value = true
+  pendingOrdersError.value = ''
+  try {
+    const { data } = await logisticsAdminApi.listPendingOrders()
+    pendingOrders.value = normalizeList(data)
+  } catch (e: unknown) {
+    pendingOrdersError.value = formatApiError(e, 'Failed to load pending dispatch queue')
+    pendingOrders.value = []
+  } finally {
+    pendingOrdersLoading.value = false
+  }
+}
 
 // ML Non-Express Wave Planner state
 const waveSettings = reactive({
@@ -688,10 +929,8 @@ function matchesQuery(driver: DriverRow, query: string): boolean {
 }
 
 const filteredDrivers = computed(() => {
-  const query = q.value
   const roleFilter = fleetRoleFilter.value
   return drivers.value.filter((d) => {
-    if (!matchesQuery(d, query)) return false
     if (roleFilter !== 'all' && normalizeFleetRole(d.fleet_role) !== roleFilter) return false
     return true
   })
@@ -918,8 +1157,7 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    const params: { status?: string; zone?: string } = {}
-    if (status.value !== 'all') params.status = status.value
+    const params: { zone?: string } = {}
     if (zone.value !== 'all') params.zone = zone.value
     const { data } = await logisticsAdminApi.listDrivers(params)
     drivers.value = normalizeList(data)
@@ -933,6 +1171,6 @@ async function load() {
 }
 
 onMounted(async () => {
-  await Promise.all([loadZones(), loadWaveSettings(), loadMlRoutes(), load()])
+  await Promise.all([loadZones(), loadWaveSettings(), loadMlRoutes(), loadPendingOrders(), load()])
 })
 </script>

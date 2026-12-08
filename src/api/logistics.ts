@@ -236,6 +236,10 @@ export const logisticsAdminApi = {
   listPendingOrders(params?: { area?: string; area_id?: number; group_by?: string }) {
     return client.get('/logistics/orders/pending-assignment/', { params })
   },
+  /** POST /logistics/assignments/ — manually assign a driver to an order. */
+  createAssignment(data: { order_id: number; rider_id: number; route_id?: number }) {
+    return client.post('/logistics/assignments/', data)
+  },
   getZone(id: number) {
     return client.get(`/logistics/zones/${id}/`)
   },

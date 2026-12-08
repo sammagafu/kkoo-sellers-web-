@@ -15,6 +15,7 @@ export const kkooAdminRoutes = [
     { path: '/admin/catalog/import', name: 'admin.catalog.import', meta: { title: setTitle('Import products'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/CatalogImportHub.vue') },
     { path: '/admin/orders', name: 'admin.orders', meta: { title: setTitle('Orders'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/Orders.vue') },
     { path: '/admin/orders/:id', name: 'admin.orders.detail', meta: { title: setTitle('Order Detail'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/OrderDetail.vue') },
+    { path: '/admin/group-orders', name: 'admin.group-orders', meta: { title: setTitle('Group Orders'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/GroupOrders.vue') },
     { path: '/admin/cs', name: 'admin.cs.workbench', meta: { title: setTitle('Customer care'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/CsWorkbench.vue') },
     { path: '/admin/cs/inbox', name: 'admin.cs.inbox', meta: { title: setTitle('Support inbox'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/CsInbox.vue') },
     { path: '/admin/cs/team', name: 'admin.cs.team', meta: { title: setTitle('Customer Care team'), ...kkooMeta }, component: () => import('@/views/kkoo/admin/CsTeam.vue') },
