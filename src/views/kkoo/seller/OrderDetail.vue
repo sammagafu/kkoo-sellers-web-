@@ -177,6 +177,7 @@ import { formatApiError } from '@/utils/formatApiError'
 import { resolveOrderRef } from '@/utils/orderRef'
 import type { OrderInvoiceResponse, OrderInvoiceCustomization } from '@/api'
 import { useAuthStore } from '@/stores/auth'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 const route = useRoute()
 const auth = useAuthStore()
@@ -255,9 +256,7 @@ const itemFields = [
 ]
 
 function formatDate(v: unknown): string {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 function formatMoney(v: unknown): string {

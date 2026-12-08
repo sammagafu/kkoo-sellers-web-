@@ -126,6 +126,9 @@
                 <template #cell(amount)="row">
                   <span>{{ Number(row.item.amount ?? 0).toLocaleString() }}</span>
                 </template>
+                <template #cell(created_at)="row">
+                  <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+                </template>
               </b-table>
               <p v-else-if="payoutLoading" class="text-muted mb-0">Loading…</p>
               <p v-else class="text-muted mb-0">No payouts.</p>
@@ -146,6 +149,7 @@ import { useRoute } from 'vue-router'
 import { logisticsAdminApi, type EnergyType, type FleetRole } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastError, toastSuccess } from '@/utils/toast'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const route = useRoute()
 const loading = ref(false)

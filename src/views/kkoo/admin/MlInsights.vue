@@ -55,7 +55,14 @@
               <EmptyState v-else title="No edges" message="Sync co-purchase, then filter by product if needed." />
             </b-tab>
             <b-tab title="Runs">
-              <b-table v-if="runs.length" :items="runs" :fields="runFields" striped responsive class="mt-3" />
+              <b-table v-if="runs.length" :items="runs" :fields="runFields" striped responsive class="mt-3">
+                <template #cell(created_at)="row">
+                  <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+                </template>
+                <template #cell(finished_at)="row">
+                  <span :title="formatExactDateTime(row.item.finished_at)">{{ row.item.finished_at ? formatRelativeTime(row.item.finished_at) : '—' }}</span>
+                </template>
+              </b-table>
               <p v-else-if="loading" class="text-muted mt-3">Loading…</p>
               <EmptyState v-else title="No runs" message="Sync to create job history." />
             </b-tab>
@@ -75,6 +82,7 @@
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { onMounted, ref } from 'vue'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 import {
   mlInsightsAdminApi,
   type MlBuyerSegment,

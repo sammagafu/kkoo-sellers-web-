@@ -352,6 +352,7 @@ import KkooChart from '@/components/dashboard/KkooChart.vue'
 import { supportCsApi, type CsLookupResult, type CsSummary, type SupportCase } from '@/api/supportCs'
 import { useAuthStore } from '@/stores/auth'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatRelativeTime } from '@/utils/humanFormat'
 
 
 const router = useRouter()
@@ -448,10 +449,7 @@ const lookupError = ref('')
 const lookup = ref<CsLookupResult | null>(null)
 
 function formatFailureWhen(raw?: string) {
-  if (!raw) return ''
-  const d = new Date(raw)
-  if (Number.isNaN(d.getTime())) return raw
-  return d.toLocaleString()
+  return raw ? formatRelativeTime(raw) : ''
 }
 
 const cases = ref<SupportCase[]>([])

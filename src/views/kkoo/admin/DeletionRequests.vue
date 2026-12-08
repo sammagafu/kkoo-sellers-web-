@@ -12,6 +12,9 @@
         <template #cell(user)="data">
           <span>{{ userLabel(data.item) }}</span>
         </template>
+        <template #cell(created_at)="data">
+          <span :title="formatExactDateTime(data.item.created_at)">{{ formatRelativeTime(data.item.created_at) }}</span>
+        </template>
         <template #cell(actions)="data">
           <template v-if="data.item.status === 'pending'">
             <b-button size="sm" variant="outline-success" class="me-1" @click="approve(data.item)">Approve</b-button>
@@ -37,6 +40,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { usersAdminApi } from '@/api/users'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastError, toastSuccess } from '@/utils/toast'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 type Row = {
   id: number

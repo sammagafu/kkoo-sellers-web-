@@ -93,6 +93,9 @@
           />
           <span v-else class="text-muted">—</span>
         </template>
+        <template #cell(valid_until)="data">
+          <span :title="formatExactDateTime(data.item.valid_until)">{{ formatHumanDateTime(data.item.valid_until) }}</span>
+        </template>
         <template #cell(status)="data">
           <b-badge :variant="statusVariant(data.item.status)">{{ data.item.status }}</b-badge>
         </template>
@@ -110,6 +113,7 @@ import GrowthGuide from '@/components/kkoo/GrowthGuide.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { whatsappBroadcastsAdminApi, type OfferBroadcastRow } from '@/api/whatsappBroadcasts'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const sending = ref(false)

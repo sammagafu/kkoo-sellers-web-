@@ -46,12 +46,15 @@
                   {{ notifyLabel(row.item) }}
                 </b-badge>
               </div>
-              <div v-if="row.item.notified_at" class="text-muted small">{{ row.item.notified_at }}</div>
+              <div v-if="row.item.notified_at" class="text-muted small" :title="formatExactDateTime(row.item.notified_at)">{{ formatRelativeTime(row.item.notified_at) }}</div>
               <div v-if="row.item.notify_channel" class="text-muted small">{{ row.item.notify_channel }}</div>
             </template>
             <template #cell(order)="row">
               <span v-if="row.item.order_id">#{{ row.item.order_id }}</span>
               <span v-else class="text-muted">—</span>
+            </template>
+            <template #cell(detected_at)="row">
+              <span :title="formatExactDateTime(row.item.detected_at)">{{ formatRelativeTime(row.item.detected_at) }}</span>
             </template>
             <template #cell(actions)="row">
               <b-button
@@ -92,6 +95,7 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { onMounted, ref } from 'vue'
 import { followUpsSellerApi, type OpsFollowUp } from '@/api/followUps'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const search = ref('')
 const kindFilter = ref('all')

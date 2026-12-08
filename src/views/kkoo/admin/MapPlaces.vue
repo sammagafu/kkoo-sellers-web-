@@ -26,6 +26,9 @@
         <template #cell(selection_count)="row">
           {{ row.item.selection_count ?? 0 }}
         </template>
+        <template #cell(created_at)="row">
+          <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+        </template>
         <template #cell(actions)="row">
           <div class="d-flex flex-wrap gap-1">
             <b-button
@@ -69,6 +72,7 @@ import { ref, onMounted } from 'vue'
 import { logisticsAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastError, toastSuccess } from '@/utils/toast'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const statusFilter = ref('pending')
 const searchQ = ref('')

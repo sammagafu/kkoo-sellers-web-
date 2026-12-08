@@ -68,7 +68,7 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <p v-if="settings.updated_at" class="text-muted small">Last updated: {{ settings.updated_at }}</p>
+            <p v-if="settings.updated_at" class="text-muted small" :title="formatExactDateTime(settings.updated_at)">Last updated: {{ formatHumanDateTime(settings.updated_at) }}</p>
             <b-button type="submit" variant="primary" :disabled="saving">Save</b-button>
             <b-alert v-if="saveError" variant="danger" show class="mt-2">{{ saveError }}</b-alert>
           </b-form>
@@ -401,7 +401,7 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <p v-if="dispatchUpdatedAt" class="text-muted small">Last updated: {{ dispatchUpdatedAt }}</p>
+            <p v-if="dispatchUpdatedAt" class="text-muted small" :title="formatExactDateTime(dispatchUpdatedAt)">Last updated: {{ formatHumanDateTime(dispatchUpdatedAt) }}</p>
             <b-button type="submit" variant="primary" :disabled="dispatchSaving">Save dispatch rules</b-button>
           </b-form>
         </b-card>
@@ -413,6 +413,7 @@
 <script setup lang="ts">
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import { ref, reactive, onMounted } from 'vue'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 import {
   logisticsAdminApi,
   type DispatchRulesPayload,

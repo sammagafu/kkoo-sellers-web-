@@ -92,14 +92,22 @@
 
     <h6 class="section-label mb-2 mt-4">Recent transactions</h6>
     <b-card class="mb-4">
-      <b-table v-if="transactions.length" :items="transactions" :fields="txFields" striped small responsive />
+      <b-table v-if="transactions.length" :items="transactions" :fields="txFields" striped small responsive>
+        <template #cell(created_at)="row">
+          <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+        </template>
+      </b-table>
       <p v-else-if="!txLoaded" class="text-muted mb-0">Loading…</p>
       <EmptyState v-else />
     </b-card>
 
     <h6 class="section-label mb-2 mt-4">My redemptions</h6>
     <b-card>
-      <b-table v-if="redemptions.length" :items="redemptions" :fields="redemptionFields" striped small responsive />
+      <b-table v-if="redemptions.length" :items="redemptions" :fields="redemptionFields" striped small responsive>
+        <template #cell(created_at)="row">
+          <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+        </template>
+      </b-table>
       <p v-else-if="!redemptionsLoaded" class="text-muted mb-0">Loading…</p>
       <EmptyState v-else />
     </b-card>
@@ -113,6 +121,7 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { referralApi, rewardsUserApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const error = ref('')
 const referralCode = ref('')

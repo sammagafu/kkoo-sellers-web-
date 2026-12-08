@@ -206,6 +206,7 @@ import { usersAdminApi, sellersAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastSuccess } from '@/utils/toast'
 import { useAuthStore } from '@/stores/auth'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 type PlatformAccessLevel = 'none' | 'staff' | 'superuser'
 
@@ -397,9 +398,7 @@ async function onRolesOk(ev: Event) {
 }
 
 function formatDate(v: unknown): string {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 function formatProfileValue(v: unknown): string {

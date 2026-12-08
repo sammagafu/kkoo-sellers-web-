@@ -109,6 +109,7 @@ import { ref, computed, onMounted } from 'vue'
 import { catalogAdminApi, type MissingProductReportRow, type MissingProductReportStatus } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { resolveAssetUrl } from '@/utils/assetUrl'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const error = ref('')
@@ -172,9 +173,7 @@ function statusVariant(status: string): string {
 }
 
 function formatDate(value: unknown): string {
-  if (!value) return '—'
-  const d = new Date(String(value))
-  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString()
+  return formatHumanDateTime(value)
 }
 
 function openDetail(row: MissingProductReportRow) {

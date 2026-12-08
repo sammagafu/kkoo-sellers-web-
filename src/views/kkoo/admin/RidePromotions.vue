@@ -22,6 +22,12 @@
           <b-button variant="primary" @click="openCreate">Create ride promotion</b-button>
         </div>
         <b-table v-if="items.length" :items="items" :fields="fields" striped responsive>
+          <template #cell(valid_from)="row">
+            <span :title="formatExactDateTime(row.item.valid_from)">{{ formatHumanDateTime(row.item.valid_from) }}</span>
+          </template>
+          <template #cell(valid_until)="row">
+            <span :title="formatExactDateTime(row.item.valid_until)">{{ formatHumanDateTime(row.item.valid_until) }}</span>
+          </template>
           <template #cell(actions)="row">
             <b-button size="sm" variant="outline-primary" class="me-1" @click="openEdit(row.item)">Edit</b-button>
           </template>
@@ -54,6 +60,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { ref, reactive, onMounted } from 'vue'
 import { promotionsAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const error = ref('')

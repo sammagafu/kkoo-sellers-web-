@@ -110,6 +110,7 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import { Icon } from '@iconify/vue'
 import { authApi, superAppApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 const readyOptions = [0, 15, 30, 45, 60, 90, 120]
 const statusOptions = [
@@ -136,9 +137,7 @@ function guestName(row: Record<string, unknown>) {
 }
 
 function formatDate(v: unknown) {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 function rowId(row: Record<string, unknown>) {

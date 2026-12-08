@@ -111,6 +111,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 import {
   adminCreateChallenge,
   adminDeleteChallenge,
@@ -147,9 +148,7 @@ const boardLoading = ref(false)
 const boardRows = ref<Array<{ user_id: number; display_name: string; invites_completed: number }>>([])
 
 function formatDate(v?: string) {
-  if (!v) return '—'
-  const d = new Date(v)
-  return Number.isNaN(d.getTime()) ? v : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 function toLocalInput(iso?: string) {

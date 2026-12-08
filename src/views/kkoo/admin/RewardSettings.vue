@@ -147,6 +147,7 @@ import GrowthGuide from '@/components/kkoo/GrowthGuide.vue'
 import { ref, reactive, onMounted } from 'vue'
 import { rewardsAdminApi, type RewardRuleRow, type RewardRulesPayload, type RewardSettingsPayload } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 interface RewardSettingsResponse extends RewardSettingsPayload {
   id?: number
@@ -191,9 +192,7 @@ function assignForm(src: RewardSettingsResponse) {
 }
 
 function formatDate(val: unknown): string {
-  if (!val) return '—'
-  const d = new Date(String(val))
-  return isNaN(d.getTime()) ? String(val) : d.toLocaleString()
+  return formatHumanDateTime(val)
 }
 
 function defaultRule(vertical: 'ride' | 'food' | 'hotel'): RewardRuleRow {

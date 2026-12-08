@@ -21,6 +21,9 @@
             <b-button variant="outline-secondary" size="sm" @click="downloadTemplate">CSV template</b-button>
           </div>
           <b-table v-if="displayItems.length" :items="displayItems" :fields="fields" striped responsive>
+            <template #cell(created_at)="row">
+              <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+            </template>
             <template #cell(actions)="row">
               <b-button size="sm" variant="outline-secondary" class="me-1" :to="{ name: 'admin.redemptions.detail', params: { id: String(row.item.id) } }">View</b-button>
               <template v-if="row.item.status === 'pending'">
@@ -50,6 +53,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { ref, computed, watch } from 'vue'
 import { redemptionsAdminApi } from '@/api'
 import { exportToCsv, downloadCsvTemplate } from '@/composables/useCsv'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const statusFilter = ref('pending')
 const search = ref('')

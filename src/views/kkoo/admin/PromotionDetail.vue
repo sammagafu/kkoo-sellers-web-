@@ -200,6 +200,7 @@ import { promotionsAdminApi, catalogAdminApi, catalogPublicApi } from '@/api'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { formatApiError } from '@/utils/formatApiError'
 import { confirmDestructiveAction } from '@/utils/confirmDestructiveAction'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 const route = useRoute()
 const router = useRouter()
@@ -284,9 +285,7 @@ function normalizeProducts(promo: Record<string, unknown>): { id: number; title?
 const productRows = computed(() => (promotion.value ? normalizeProducts(promotion.value) : []))
 
 function formatDate(val: unknown): string {
-  if (!val) return '—'
-  const d = new Date(String(val))
-  return isNaN(d.getTime()) ? String(val) : d.toLocaleString()
+  return formatHumanDateTime(val)
 }
 
 function formatCurrency(val: unknown): string {

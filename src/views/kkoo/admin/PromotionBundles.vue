@@ -15,7 +15,11 @@
         <b-button variant="outline-primary" size="sm" @click="load">Refresh</b-button>
       </div>
       <p v-if="error" class="text-danger">{{ error }}</p>
-      <b-table v-else-if="items.length" :items="items" :fields="fields" striped responsive />
+      <b-table v-else-if="items.length" :items="items" :fields="fields" striped responsive>
+        <template #cell(created_at)="row">
+          <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+        </template>
+      </b-table>
       <p v-else-if="loading" class="text-muted">Loading…</p>
       <EmptyState v-else />
     </b-card>
@@ -29,6 +33,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { ref, onMounted } from 'vue'
 import { promotionsAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const error = ref('')

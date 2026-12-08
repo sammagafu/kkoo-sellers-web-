@@ -30,6 +30,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { payoutsAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 
 const route = useRoute()
 const id = computed(() => Number(route.params.id) || 0)
@@ -38,9 +39,7 @@ const error = ref('')
 const payout = ref<Record<string, unknown> | null>(null)
 
 function formatDate(v: unknown): string {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 async function load() {

@@ -154,6 +154,7 @@ import { ordersAdminApi, disputesAdminApi } from '@/api'
 import type { OrderInvoiceResponse, OrderInvoiceCustomization } from '@/api'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatHumanDateTime } from '@/utils/humanFormat'
 import Swal from 'sweetalert2'
 
 const route = useRoute()
@@ -245,9 +246,7 @@ const itemFields = [
 ]
 
 function formatDate(v: unknown): string {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 function formatMoney(v: unknown): string {

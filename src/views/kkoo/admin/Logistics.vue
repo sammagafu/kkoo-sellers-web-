@@ -529,7 +529,7 @@
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import KkooAdminTable, { type AdminTableColumn, type StatusTab } from '@/components/admin/KkooAdminTable.vue'
 import KkooRowActions from '@/components/admin/KkooRowActions.vue'
-import { formatExactDateTime, formatRelativeTime, formatTzs, humanizeStatus } from '@/utils/humanFormat'
+import { formatExactDateTime, formatHumanDateTime, formatRelativeTime, formatTzs, humanizeStatus } from '@/utils/humanFormat'
 import { computed, onMounted, reactive, ref } from 'vue'
 import {
   adminDispatchMlRoutes,
@@ -892,10 +892,7 @@ function formatVehicleClass(val: unknown): string {
 }
 
 function formatDateTime(val: unknown): string {
-  if (!val) return '—'
-  const d = new Date(String(val))
-  if (Number.isNaN(d.getTime())) return String(val)
-  return d.toLocaleString()
+  return formatHumanDateTime(val)
 }
 
 function personRecord(driver: unknown): Record<string, unknown> {

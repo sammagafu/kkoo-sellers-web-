@@ -46,7 +46,11 @@
 
     <b-card title="Your offers">
       <p v-if="error" class="text-danger">{{ error }}</p>
-      <b-table v-if="rows.length" :items="rows" :fields="fields" striped responsive small />
+      <b-table v-if="rows.length" :items="rows" :fields="fields" striped responsive small>
+        <template #cell(end_datetime)="row">
+          <span :title="formatExactDateTime(row.item.end_datetime)">{{ formatHumanDateTime(row.item.end_datetime) }}</span>
+        </template>
+      </b-table>
       <p v-else-if="loading" class="text-muted mb-0">Loading…</p>
       <EmptyState v-else title="No offers yet" message="Create a percentage offer for your shop." />
     </b-card>
@@ -58,6 +62,7 @@ import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { onMounted, reactive, ref } from 'vue'
 import { sellerPromotionsApi, type SellerPromotion } from '@/api/sellerPromotions'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const saving = ref(false)

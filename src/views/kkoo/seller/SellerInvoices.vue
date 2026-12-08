@@ -11,6 +11,9 @@
         <template #cell(total)="data">
           {{ formatMoney(data.item.final_total ?? data.item.total_amount ?? data.item.total) }}
         </template>
+        <template #cell(created_at)="data">
+          <span :title="formatExactDateTime(data.item.created_at)">{{ formatRelativeTime(data.item.created_at) }}</span>
+        </template>
         <template #cell(actions)="data">
           <b-button
             size="sm"
@@ -35,6 +38,7 @@ import { ref, computed, onMounted } from 'vue'
 import { ordersUserApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { resolveOrderRef, sellerOrderDetailRoute } from '@/utils/orderRef'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const items = ref<Record<string, unknown>[]>([])
 const loading = ref(false)

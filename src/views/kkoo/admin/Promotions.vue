@@ -52,6 +52,12 @@
           </div>
           <p v-if="codeImportResult" class="text-info small">{{ codeImportResult }}</p>
           <b-table v-if="filteredCodes.length" :items="filteredCodes" :fields="codeFields" striped responsive>
+            <template #cell(valid_from)="data">
+              <span :title="formatExactDateTime(data.item.valid_from)">{{ formatHumanDateTime(data.item.valid_from) }}</span>
+            </template>
+            <template #cell(valid_until)="data">
+              <span :title="formatExactDateTime(data.item.valid_until)">{{ formatHumanDateTime(data.item.valid_until) }}</span>
+            </template>
             <template #cell(actions)="data">
               <b-button size="sm" variant="outline-primary" class="me-1" @click="openCodeEdit(data.item)">Edit</b-button>
               <b-button size="sm" variant="outline-danger" @click="deleteCode(data.item)">Delete</b-button>
@@ -148,7 +154,7 @@
             <ul class="mb-0 ps-3">
               <li><strong>{{ promoForm.name || 'Untitled' }}</strong> — {{ promoForm.discount_percent }}% off</li>
               <li>Type: {{ promoForm.promotion_type }}</li>
-              <li>From {{ promoForm.start_datetime || '—' }} to {{ promoForm.end_datetime || '—' }}</li>
+              <li>From {{ formatHumanDateTime(promoForm.start_datetime) }} to {{ formatHumanDateTime(promoForm.end_datetime) }}</li>
               <li v-if="promoForm.min_order_amount">Min order: {{ promoForm.min_order_amount }}</li>
               <li v-if="promoForm.max_uses">Max uses: {{ promoForm.max_uses }}</li>
             </ul>
@@ -189,6 +195,7 @@ import { useRouter } from 'vue-router'
 import { promotionsAdminApi } from '@/api'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 import { exportToCsv, downloadCsvTemplate, parseCsvFile } from '@/composables/useCsv'
 import Swal from 'sweetalert2'
 
@@ -264,9 +271,7 @@ function promoStatusVariant(item: Record<string, unknown>): string {
 }
 
 function formatPromoExpiry(endDatetime: unknown): string {
-  if (!endDatetime) return '—'
-  const d = new Date(String(endDatetime))
-  return isNaN(d.getTime()) ? String(endDatetime) : d.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })
+  return formatHumanDateTime(endDatetime)
 }
 
 function isPromoExpired(endDatetime: unknown): boolean {

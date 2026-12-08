@@ -13,7 +13,11 @@
             <b-form-input v-model="limit" type="number" min="1" max="500" placeholder="Limit" class="w-auto" style="max-width: 100px;" />
             <b-button variant="primary" @click="loadSearchLog">Refresh</b-button>
           </div>
-          <b-table v-if="searchLogItems.length" :items="searchLogItems" :fields="searchLogFields" striped responsive />
+          <b-table v-if="searchLogItems.length" :items="searchLogItems" :fields="searchLogFields" striped responsive>
+            <template #cell(created_at)="row">
+              <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+            </template>
+          </b-table>
           <p v-else-if="searchLogLoading" class="text-muted">Loading…</p>
           <p v-else-if="searchLogError" class="text-danger">{{ searchLogError }}</p>
           <EmptyState v-else />
@@ -24,7 +28,11 @@
             <b-form-input v-model="since" type="date" class="w-auto" />
             <b-button variant="primary" @click="loadMissing">Refresh</b-button>
           </div>
-          <b-table v-if="missingItems.length" :items="missingItems" :fields="missingFields" striped responsive />
+          <b-table v-if="missingItems.length" :items="missingItems" :fields="missingFields" striped responsive>
+            <template #cell(last_searched)="row">
+              <span :title="formatExactDateTime(row.item.last_searched)">{{ formatRelativeTime(row.item.last_searched) }}</span>
+            </template>
+          </b-table>
           <p v-else-if="missingLoading" class="text-muted">Loading…</p>
           <p v-else-if="missingError" class="text-danger">{{ missingError }}</p>
           <EmptyState v-else />
@@ -40,6 +48,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { ref, onMounted } from 'vue'
 import { catalogAdminApi, catalogSearchApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const activeTab = ref(0)
 const zeroResultOnly = ref(true)

@@ -262,6 +262,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
+import { formatRelativeTime } from '@/utils/humanFormat'
 import {
   openSupportChatStream,
   supportCsApi,
@@ -420,9 +421,7 @@ function lastMessageSenderLabel(row: SupportChatConversationRow): string {
 }
 
 function formatWhen(v?: string) {
-  if (!v) return '—'
-  const d = new Date(v)
-  return Number.isNaN(d.getTime()) ? v : d.toLocaleString()
+  return formatRelativeTime(v)
 }
 
 function sortAndDedupeMessages(list: SupportChatMessage[]): SupportChatMessage[] {

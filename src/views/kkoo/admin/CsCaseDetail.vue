@@ -32,7 +32,7 @@
             >
               <div class="d-flex justify-content-between small text-muted">
                 <span>{{ n.author?.name || `#${n.author_id}` }}</span>
-                <span>{{ n.created_at }}</span>
+                <span :title="formatExactDateTime(n.created_at)">{{ formatRelativeTime(n.created_at) }}</span>
               </div>
               <div class="mt-1" style="white-space: pre-wrap">{{ n.body }}</div>
             </div>
@@ -130,6 +130,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { supportCsApi, type SupportCase, type SupportTeamMember } from '@/api/supportCs'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const route = useRoute()
 const caseId = computed(() => Number(route.params.id))

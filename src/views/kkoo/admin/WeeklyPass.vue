@@ -24,7 +24,9 @@
           <b-badge :variant="row.item.is_active ? 'success' : 'secondary'">{{ row.item.is_active ? 'Yes' : 'No' }}</b-badge>
         </template>
         <template #cell(window)="row">
-          <span class="small text-muted">{{ row.item.start_at }} → {{ row.item.end_at }}</span>
+          <span class="small text-muted" :title="`${formatExactDateTime(row.item.start_at)} → ${formatExactDateTime(row.item.end_at)}`">
+            {{ formatHumanDateTime(row.item.start_at) }} → {{ formatHumanDateTime(row.item.end_at) }}
+          </span>
         </template>
         <template #cell(actions)="row">
           <b-button size="sm" variant="outline-primary" class="me-1" @click="openEdit(row.item)">Edit</b-button>
@@ -139,6 +141,7 @@ import { weeklyPassApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { toastError, toastSuccess } from '@/utils/toast'
 import { confirmDestructiveAction } from '@/utils/confirmDestructiveAction'
+import { formatExactDateTime, formatHumanDateTime } from '@/utils/humanFormat'
 
 type WeeklyPassRow = Record<string, any>
 type WeeklyPassTaskRow = Record<string, any>

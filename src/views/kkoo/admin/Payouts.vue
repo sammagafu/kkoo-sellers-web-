@@ -14,6 +14,9 @@
       <p v-if="error" class="text-danger">{{ error }}</p>
       <p v-if="importResult" class="text-info small">{{ importResult }}</p>
       <b-table v-if="displayItems.length" :items="displayItems" :fields="fields" striped responsive>
+        <template #cell(created_at)="data">
+          <span :title="formatExactDateTime(data.item.created_at)">{{ formatRelativeTime(data.item.created_at) }}</span>
+        </template>
         <template #cell(actions)="data">
           <b-button size="sm" variant="outline-primary" class="me-1" :to="{ name: 'admin.payouts.detail', params: { id: String(data.item.id) } }">View</b-button>
           <b-button size="sm" variant="outline-secondary" @click="openEdit(data.item)">Edit</b-button>
@@ -46,6 +49,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import { ref, computed, onMounted } from 'vue'
 import { payoutsAdminApi } from '@/api'
 import { exportToCsv, downloadCsvTemplate, parseCsvFile } from '@/composables/useCsv'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 interface PayoutRow {
   id: number

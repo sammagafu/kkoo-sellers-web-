@@ -128,7 +128,9 @@
                 :class="col.align === 'right' ? 'text-end' : col.align === 'center' ? 'text-center' : ''"
               >
                 <slot :name="`cell-${col.key}`" :item="item" :index="idx">
-                  {{ (item as Record<string, unknown>)[col.key] ?? '—' }}
+                  <span :title="defaultCellTooltip(item, col.key)">
+                    {{ formatDefaultCell(item, col.key) }}
+                  </span>
                 </slot>
               </td>
             </tr>
@@ -147,7 +149,9 @@
             <span class="text-muted small fw-semibold flex-shrink-0">{{ col.label }}</span>
             <div class="text-end small">
               <slot :name="`cell-${col.key}`" :item="item" :index="idx">
-                {{ (item as Record<string, unknown>)[col.key] ?? '—' }}
+                <span :title="defaultCellTooltip(item, col.key)">
+                  {{ formatDefaultCell(item, col.key) }}
+                </span>
               </slot>
             </div>
           </div>
@@ -198,6 +202,7 @@ import { computed, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { exportToCsv } from '@/composables/useCsv'
+import { formatExactDateTime, formatHumanDateTime, looksLikeIsoDate } from '@/utils/humanFormat'
 
 export interface AdminTableColumn {
   key: string
@@ -368,6 +373,19 @@ const rangeEnd = computed(() => Math.min(currentPage.value * localPageSize.value
 
 const hasActionsColumn = computed(() => props.columns.some((c) => c.key === 'actions'))
 const mobileBodyColumns = computed(() => props.columns.filter((c) => c.key !== 'actions' && !c.hideOnMobile))
+
+function formatDefaultCell(item: Record<string, unknown>, key: string): string {
+  const val = readPath(item, key)
+  if (val == null || val === '') return '—'
+  if (looksLikeIsoDate(val)) return formatHumanDateTime(val)
+  return String(val)
+}
+
+function defaultCellTooltip(item: Record<string, unknown>, key: string): string | undefined {
+  const val = readPath(item, key)
+  if (looksLikeIsoDate(val)) return formatExactDateTime(val)
+  return undefined
+}
 
 function rowKeyOf(item: Record<string, unknown>, idx: number): string {
   const k = item[props.rowKey]

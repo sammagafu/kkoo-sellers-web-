@@ -396,7 +396,7 @@ import { ref, computed, onMounted } from 'vue'
 import { disputesAdminApi, type AdminDispute } from '@/api/disputes'
 import { formatApiError } from '@/utils/formatApiError'
 import { resolveAssetUrl } from '@/utils/assetUrl'
-import { formatExactDateTime, formatRelativeTime, humanizeStatus } from '@/utils/humanFormat'
+import { formatExactDateTime, formatHumanDateTime, formatRelativeTime, humanizeStatus } from '@/utils/humanFormat'
 
 const loading = ref(false)
 const submitting = ref(false)
@@ -521,10 +521,7 @@ function formatMoney(v?: number | null): string {
 }
 
 function formatDate(iso?: string | null): string {
-  if (!iso) return '—'
-  const dt = new Date(iso)
-  if (Number.isNaN(dt.getTime())) return String(iso)
-  return dt.toLocaleString()
+  return formatHumanDateTime(iso)
 }
 
 function assetUrl(path?: string): string {

@@ -17,6 +17,9 @@
         <template #cell(id)="row">
           {{ resolveOrderRef(row.item) ?? '—' }}
         </template>
+        <template #cell(created_at)="row">
+          <span :title="formatExactDateTime(row.item.created_at)">{{ formatRelativeTime(row.item.created_at) }}</span>
+        </template>
         <template #cell(actions)="row">
           <b-button
             size="sm"
@@ -43,6 +46,7 @@ import { ref, computed, onMounted } from 'vue'
 import { ordersUserApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
 import { resolveOrderRef, sellerOrderDetailRoute } from '@/utils/orderRef'
+import { formatExactDateTime, formatRelativeTime } from '@/utils/humanFormat'
 
 const search = ref('')
 const statusFilter = ref('')
