@@ -6,7 +6,7 @@
       <div class="menu-guide-bar px-3 pt-2 pb-1 d-flex align-items-center justify-content-between gap-2">
         <span class="menu-guide-label">
           <Icon icon="solar:info-circle-broken" class="me-1" />
-          Menu helper
+          {{ menuHelperUi.label }}
         </span>
         <button
           type="button"
@@ -14,7 +14,7 @@
           :aria-pressed="showMenuHelpers"
           @click="toggleMenuHelpers"
         >
-          {{ showMenuHelpers ? 'On' : 'Off' }}
+          {{ showMenuHelpers ? menuHelperUi.on : menuHelperUi.off }}
         </button>
       </div>
       <AppMenu :menu-items="menuItems" />
@@ -24,10 +24,12 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, provide, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Icon } from "@iconify/vue";
 import simplebar from 'simplebar-vue';
 import AppMenu from '@/components/AppMenu/index.vue';
 import { getKkooMenuItems } from '@/assets/data/kkoo-menu';
+import { getMenuHelperUi } from '@/assets/data/menuHelpers';
 import { useLayoutStore } from '@/stores/layout';
 import { useAuthStore } from '@/stores/auth';
 import { useCrmSession } from '@/composables/useCrmSession';
@@ -35,6 +37,8 @@ import { ROLES } from '@/acl';
 
 const useLayout = useLayoutStore();
 const auth = useAuthStore();
+const { locale } = useI18n();
+const menuHelperUi = computed(() => getMenuHelperUi(locale.value));
 const showMenuHelpers = ref<boolean>(
   typeof window === 'undefined' ? true : window.localStorage.getItem('kkoo_menu_guide') !== 'off',
 );

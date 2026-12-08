@@ -54,7 +54,7 @@ import { getMenuHelper } from '@/assets/data/menuHelpers'
 
 const props = defineProps<SubMenus>()
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const showHelpers = inject<Ref<boolean>>('showMenuHelpers', ref(true))
 const currentRouteName = computed(() => route.name)
 const linkClassName = computed(() => props.linkClassName ?? props.className ?? '')
@@ -63,7 +63,9 @@ const menuLabel = computed(() => {
   const translated = t(key)
   return translated && translated !== key ? translated : props.item.label
 })
-const menuHelper = computed(() => getMenuHelper(props.item.key, (props.item as { description?: string }).description))
+const menuHelper = computed(() =>
+  getMenuHelper(props.item.key, (props.item as { description?: string }).description, locale.value),
+)
 const menuTooltip = computed(() => (menuHelper.value ? `${menuLabel.value} — ${menuHelper.value}` : menuLabel.value))
 </script>
 
