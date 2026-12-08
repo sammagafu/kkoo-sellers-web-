@@ -92,6 +92,7 @@ const adminMenu: MenuItemType[] = [
     label: 'Growth',
     children: [
       { key: 'admin-growth-home', label: 'Growth hub', route: { name: 'admin.growth' }, parentKey: 'admin-hub-growth' },
+      { key: 'admin-discover-events', label: 'Events & packages', route: { name: 'admin.discover-events' }, parentKey: 'admin-hub-growth' },
       { key: 'admin-promotions', label: 'Discount promos', route: { name: 'admin.promotions' }, parentKey: 'admin-hub-growth' },
       { key: 'admin-flash-sales', label: 'Flash sales', route: { name: 'admin.flash-sales' }, parentKey: 'admin-hub-growth' },
       { key: 'admin-platform-campaigns', label: 'Push campaigns', route: { name: 'admin.platform-campaigns' }, parentKey: 'admin-hub-growth' },
