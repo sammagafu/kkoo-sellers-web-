@@ -11,9 +11,29 @@ export const usersAdminApi = {
     /** Legacy alias some UIs send */
     status?: string
     is_seller?: 0 | 1
+    is_admin?: 0 | 1
+    is_superuser?: 0 | 1
     search?: string
   }) {
     return client.get('/users/admin/users/', { params })
+  },
+  createSystemAdmin(data: {
+    phone_number: string
+    first_name?: string
+    last_name?: string
+    email?: string
+    password?: string
+    admin_role: 'staff' | 'superuser'
+    promote_existing?: boolean
+  }) {
+    return client.post<{
+      id: number
+      promoted?: boolean
+      phone_number?: string
+      is_staff?: boolean
+      is_superuser?: boolean
+      user?: Record<string, unknown>
+    }>('/users/admin/users/', data)
   },
   get(userId: number) {
     return client.get(`/users/admin/users/${userId}/`)

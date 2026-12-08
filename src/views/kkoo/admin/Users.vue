@@ -1,19 +1,24 @@
 <template>
   <VerticalLayout>
     <b-card>
-      <div class="mb-3">
-        <h1 class="h4 mb-1">People</h1>
-        <p class="text-muted mb-2">Search a person, then turn their account on, pause it, or block it.</p>
-        <ol class="small text-muted ps-3 mb-0">
-          <li>Search by name or phone.</li>
-          <li>Open them to change their name, shop, or admin access.</li>
-          <li>Use Account on the row for on, pause, or block.</li>
-        </ol>
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-1">People</h1>
+          <p class="text-muted mb-2">Manage platform users, create System Admins, or turn accounts on, pause, or block them.</p>
+          <ol class="small text-muted ps-3 mb-0">
+            <li>Use <strong>Create System Admin</strong> to add platform staff or superusers (separate from company/CRM users).</li>
+            <li>Search by name or phone, or filter to <strong>System admins</strong>.</li>
+            <li>Open any person to change their details or system admin access.</li>
+          </ol>
+        </div>
+        <b-button variant="primary" size="sm" @click="openCreateAdminModal">
+          + Create System Admin
+        </b-button>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <b-form-input v-model="search" placeholder="Search name or phone…" class="flex-grow-1" style="max-width: 280px;" @input="debouncedLoad" />
         <b-form-select v-model="filterStatus" :options="statusOptions" class="w-auto" @change="onFilterChange" />
-        <b-form-select v-model="filterIsSeller" :options="sellerOptions" class="w-auto" @change="onFilterChange" />
+        <b-form-select v-model="filterRole" :options="roleFilterOptions" class="w-auto" @change="onFilterChange" />
         <b-dropdown variant="outline-secondary" size="sm" text="More" menu-class="shadow-sm">
           <b-dropdown-item :to="{ name: 'admin.deletion-requests' }">Deletion requests</b-dropdown-item>
           <b-dropdown-item @click="exportCsv">Export CSV</b-dropdown-item>
@@ -106,6 +111,114 @@
       <p class="text-muted small">Optional reason (stored per user where the API supports it).</p>
       <b-form-textarea v-model="bulkModalReason" placeholder="Reason (optional)..." rows="3" />
     </b-modal>
+
+    <b-modal
+      v-model="createAdminModalShow"
+      title="Create System Admin"
+      size="lg"
+      hide-footer
+      @hidden="resetCreateAdminForm"
+    >
+      <b-alert :model-value="true" variant="info" class="small mb-3">
+        Creates a <strong>platform System Admin</strong> for <code>admin.kkooapp.co.tz</code> (<code>is_staff</code> / <code>is_superuser</code>) — not a company/CRM or seller account.
+      </b-alert>
+
+      <b-alert v-if="createAdminError" :model-value="true" variant="danger" class="mb-3">
+        <div>{{ createAdminError }}</div>
+        <div v-if="existingUserIdForPromote" class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <b-button
+            size="sm"
+            variant="primary"
+            :disabled="creatingAdmin"
+            @click="submitCreateAdmin(true)"
+          >
+            {{ creatingAdmin ? 'Promoting…' : 'Promote existing user to System Admin' }}
+          </b-button>
+          <router-link
+            :to="{ name: 'admin.users.detail', params: { id: String(existingUserIdForPromote) } }"
+            class="btn btn-sm btn-outline-secondary"
+            @click="createAdminModalShow = false"
+          >
+            Open existing user →
+          </router-link>
+        </div>
+      </b-alert>
+
+      <b-form @submit.prevent="submitCreateAdmin(false)">
+        <b-row class="g-3">
+          <b-col md="6">
+            <b-form-group label="Phone number *" label-for="sys-admin-phone" class="mb-0">
+              <b-form-input
+                id="sys-admin-phone"
+                v-model="createAdminForm.phone_number"
+                placeholder="+255712345678"
+                required
+              />
+            </b-form-group>
+          </b-col>
+          <b-col md="6">
+            <b-form-group label="Email (optional)" label-for="sys-admin-email" class="mb-0">
+              <b-form-input
+                id="sys-admin-email"
+                v-model="createAdminForm.email"
+                type="email"
+                placeholder="admin@kkooapp.co.tz"
+              />
+            </b-form-group>
+          </b-col>
+          <b-col md="6">
+            <b-form-group label="First name" label-for="sys-admin-first" class="mb-0">
+              <b-form-input id="sys-admin-first" v-model="createAdminForm.first_name" placeholder="First name" />
+            </b-form-group>
+          </b-col>
+          <b-col md="6">
+            <b-form-group label="Last name" label-for="sys-admin-last" class="mb-0">
+              <b-form-input id="sys-admin-last" v-model="createAdminForm.last_name" placeholder="Last name" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12">
+            <b-form-group label="System admin access level" class="mb-0">
+              <b-form-radio v-model="createAdminForm.admin_role" value="staff" class="mb-2">
+                <strong>System Admin (Staff)</strong> — can sign in to the Admin portal and manage day-to-day operations.
+              </b-form-radio>
+              <b-form-radio
+                v-model="createAdminForm.admin_role"
+                value="superuser"
+                :disabled="!canCreateSuperuser"
+              >
+                <strong>Full System Admin (Superuser)</strong> — full platform privileges (approvals, payouts, and managing other superusers).
+                <span v-if="!canCreateSuperuser" class="text-muted small d-block">Only an existing Superuser can create another Superuser.</span>
+              </b-form-radio>
+            </b-form-group>
+          </b-col>
+          <b-col cols="12">
+            <b-form-group
+              label="Password (optional)"
+              label-for="sys-admin-password"
+              description="Leave blank to sign in with WhatsApp/SMS OTP. If set, use at least 8 characters."
+              class="mb-0"
+            >
+              <b-form-input
+                id="sys-admin-password"
+                v-model="createAdminForm.password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Optional (min 8 characters)"
+              />
+            </b-form-group>
+          </b-col>
+        </b-row>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <b-button variant="outline-secondary" :disabled="creatingAdmin" @click="createAdminModalShow = false">
+            Cancel
+          </b-button>
+          <b-button type="submit" variant="primary" :disabled="creatingAdmin || !createAdminForm.phone_number.trim()">
+            {{ creatingAdmin ? 'Creating…' : 'Create System Admin' }}
+          </b-button>
+        </div>
+      </b-form>
+    </b-modal>
   </VerticalLayout>
 </template>
 
@@ -113,8 +226,9 @@
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ImportBatchProgressBar from '@/components/ImportBatchProgressBar.vue'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, reactive } from 'vue'
 import { usersAdminApi } from '@/api'
+import { useAuthStore } from '@/stores/auth'
 import { exportToCsv, downloadCsvTemplate } from '@/composables/useCsv'
 import { confirmDestructiveAction } from '@/utils/confirmDestructiveAction'
 import { formatApiError } from '@/utils/formatApiError'
@@ -136,6 +250,9 @@ interface UserRow {
   roles?: string[]
 }
 
+const auth = useAuthStore()
+const canCreateSuperuser = computed(() => Boolean(auth.user?.is_superuser || auth.user?.isSuperuser))
+
 const PAGE_SIZE = 20
 const items = ref<UserRow[]>([])
 const selected = ref<UserRow[]>([])
@@ -149,7 +266,20 @@ const importUsersInputRef = ref<HTMLInputElement | null>(null)
 const { importProgress, importProgressSubtitle, importProgressPulse } = useImportBatchProgress()
 const search = ref('')
 const filterStatus = ref('')
-const filterIsSeller = ref<'' | 0 | 1>('')
+const filterRole = ref<'' | 'admins' | 'sellers' | 'buyers'>('')
+
+const createAdminModalShow = ref(false)
+const creatingAdmin = ref(false)
+const createAdminError = ref('')
+const existingUserIdForPromote = ref<number | null>(null)
+const createAdminForm = reactive({
+  phone_number: '',
+  first_name: '',
+  last_name: '',
+  email: '',
+  password: '',
+  admin_role: 'staff' as 'staff' | 'superuser',
+})
 const actionModalShow = ref(false)
 const actionTarget = ref<UserRow | null>(null)
 const actionType = ref<'ban' | 'suspend' | null>(null)
@@ -175,10 +305,11 @@ const statusOptions = [
   { value: 'banned', text: 'Blocked' },
   { value: 'archived', text: 'Archived' },
 ]
-const sellerOptions = [
+const roleFilterOptions = [
   { value: '', text: 'All people' },
-  { value: 0, text: 'Buyers only' },
-  { value: 1, text: 'Sellers' },
+  { value: 'admins', text: 'System admins' },
+  { value: 'sellers', text: 'Sellers' },
+  { value: 'buyers', text: 'Buyers only' },
 ]
 
 const fields = [
@@ -229,8 +360,8 @@ function rolesDisplay(u: UserRow): string {
     parts.push(label)
   }
   const raw = u as unknown as Record<string, unknown>
-  if (u.is_superuser) add('Full admin')
-  if (u.is_staff) add('Admin')
+  if (u.is_superuser) add('Full system admin')
+  if (u.is_staff) add('System admin')
   if (u.is_seller) add('Seller')
   if (raw.is_content_creator === true) add('Creator')
   if (raw.rider_profile != null) add('Rider')
@@ -239,8 +370,8 @@ function rolesDisplay(u: UserRow): string {
     for (const r of roles) {
       const s = String(r).toLowerCase()
       if (s === 'seller') add('Seller')
-      else if (s === 'staff') add('Admin')
-      else if (s === 'admin' || s === 'superuser' || s === 'all') add('Full admin')
+      else if (s === 'staff') add('System admin')
+      else if (s === 'admin' || s === 'superuser' || s === 'all') add('Full system admin')
       else if (s === 'content_creator' || s === 'creator' || s === 'influencer') add('Creator')
       else if (s === 'buyer') add('Buyer')
       else if (s === 'rider' || s === 'driver') add('Rider')
@@ -248,7 +379,7 @@ function rolesDisplay(u: UserRow): string {
     }
   }
   if (parts.length === 0) return 'Buyer'
-  const order = ['Full admin', 'Admin', 'Seller', 'Creator', 'Rider', 'Buyer']
+  const order = ['Full system admin', 'System admin', 'Seller', 'Creator', 'Rider', 'Buyer']
   const ordered = order.filter((l) => parts.includes(l))
   const rest = parts.filter((p) => !order.includes(p))
   return [...ordered, ...rest].join(', ')
@@ -270,11 +401,73 @@ function debouncedLoad() {
   }, 350)
 }
 
+function openCreateAdminModal() {
+  resetCreateAdminForm()
+  createAdminModalShow.value = true
+}
+
+function resetCreateAdminForm() {
+  createAdminForm.phone_number = ''
+  createAdminForm.first_name = ''
+  createAdminForm.last_name = ''
+  createAdminForm.email = ''
+  createAdminForm.password = ''
+  createAdminForm.admin_role = 'staff'
+  createAdminError.value = ''
+  existingUserIdForPromote.value = null
+}
+
+async function submitCreateAdmin(promoteExisting: boolean) {
+  const phone = createAdminForm.phone_number.trim()
+  if (!phone) return
+  creatingAdmin.value = true
+  createAdminError.value = ''
+  existingUserIdForPromote.value = null
+  try {
+    const selectedRole = createAdminForm.admin_role
+    const { data } = await usersAdminApi.createSystemAdmin({
+      phone_number: phone,
+      first_name: createAdminForm.first_name.trim() || undefined,
+      last_name: createAdminForm.last_name.trim() || undefined,
+      email: createAdminForm.email.trim() || undefined,
+      password: createAdminForm.password.trim() || undefined,
+      admin_role: selectedRole,
+      promote_existing: promoteExisting,
+    })
+    createAdminModalShow.value = false
+    resetCreateAdminForm()
+    filterRole.value = 'admins'
+    page.value = 1
+    await load()
+    const levelLabel = selectedRole === 'superuser' ? 'Full System Admin' : 'System Admin'
+    toastSuccess(data?.promoted ? `Existing user promoted to ${levelLabel}` : `${levelLabel} created`)
+  } catch (e: unknown) {
+    const err = e as { response?: { status?: number; data?: { existing_user_id?: number; error?: string } } }
+    if (err.response?.status === 409 && err.response?.data?.existing_user_id) {
+      existingUserIdForPromote.value = Number(err.response.data.existing_user_id)
+      createAdminError.value =
+        err.response.data.error || 'A user with this phone number already exists. You can promote them to System Admin below.'
+    } else {
+      createAdminError.value = formatApiError(e, 'Could not create system admin')
+    }
+  } finally {
+    creatingAdmin.value = false
+  }
+}
+
 async function load() {
   loading.value = true
   error.value = ''
   try {
-    const params: { page?: number; page_size?: number; status?: string; account_status?: string; is_seller?: 0 | 1; search?: string } = {
+    const params: {
+      page?: number
+      page_size?: number
+      status?: string
+      account_status?: string
+      is_seller?: 0 | 1
+      is_admin?: 0 | 1
+      search?: string
+    } = {
       page: page.value,
       page_size: pageSize.value,
     }
@@ -282,7 +475,12 @@ async function load() {
       params.account_status = filterStatus.value
       params.status = filterStatus.value
     }
-    if (filterIsSeller.value !== '') params.is_seller = filterIsSeller.value as 0 | 1
+    if (filterRole.value === 'admins') params.is_admin = 1
+    else if (filterRole.value === 'sellers') params.is_seller = 1
+    else if (filterRole.value === 'buyers') {
+      params.is_seller = 0
+      params.is_admin = 0
+    }
     if (search.value.trim()) params.search = search.value.trim()
     const { data } = await usersAdminApi.list(params)
     const raw = data as { results?: UserRow[]; total?: number } | UserRow[]

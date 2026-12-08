@@ -23,7 +23,7 @@
           <b-button v-if="user.account_status !== 'suspended'" size="sm" variant="outline-warning" @click="openAccountModal('suspend')">Pause</b-button>
           <b-button v-if="user.account_status !== 'banned'" size="sm" variant="outline-danger" @click="openAccountModal('ban')">Block</b-button>
           <b-button size="sm" variant="outline-primary" @click="openEditModal">Edit name and shop</b-button>
-          <b-button size="sm" variant="outline-secondary" @click="openRolesModal">Admin access</b-button>
+          <b-button size="sm" variant="outline-secondary" @click="openRolesModal">System admin access</b-button>
           <router-link
             v-if="sellerId"
             :to="{ name: 'admin.sellers.detail', params: { id: String(sellerId) } }"
@@ -167,26 +167,29 @@
         <b-form-textarea v-model="accountReason" rows="3" placeholder="Reason (optional)" />
       </b-modal>
 
-      <b-modal v-model="showRolesModal" title="Admin access" size="lg" @ok="onRolesOk">
+      <b-modal v-model="showRolesModal" title="System admin access" size="lg" @ok="onRolesOk">
         <b-alert v-if="rolesError" variant="danger" show>{{ rolesError }}</b-alert>
+        <b-alert :model-value="true" variant="light" class="border small mb-3">
+          Controls <strong>platform System Admin</strong> access to <code>admin.kkooapp.co.tz</code> — separate from company/CRM admin memberships.
+        </b-alert>
         <b-alert v-if="!canManageSuperuser && user?.is_superuser" variant="warning" show>
-          This person is a full admin. Only another full admin can change that.
+          This person is a Full System Admin (Superuser). Only another Superuser can change that.
         </b-alert>
         <b-alert v-if="!canManageSuperuser && !user?.is_superuser" variant="info" show>
-          You can let them use this admin site. Only a full admin can give or remove full admin access.
+          You can grant or remove System Admin (Staff) access. Only a Full System Admin (Superuser) can grant or revoke Superuser access.
         </b-alert>
 
         <template v-if="!platformRolesReadOnly">
-          <b-form-group label="Admin dashboard access">
-            <b-form-radio v-model="platformAccessLevel" class="mb-2" value="none">No admin access</b-form-radio>
-            <b-form-radio v-model="platformAccessLevel" class="mb-2" value="staff">Admin — can use this site</b-form-radio>
+          <b-form-group label="Platform system admin level">
+            <b-form-radio v-model="platformAccessLevel" class="mb-2" value="none">No system admin access</b-form-radio>
+            <b-form-radio v-model="platformAccessLevel" class="mb-2" value="staff">System Admin (Staff) — can sign in to the Admin portal</b-form-radio>
             <b-form-radio v-model="platformAccessLevel" value="superuser" :disabled="!canManageSuperuser">
-              Full admin — can also approve sensitive actions. Keep at least one full admin.
+              Full System Admin (Superuser) — full platform control &amp; approvals. Keep at least one superuser.
             </b-form-radio>
           </b-form-group>
         </template>
         <template v-else>
-          <p class="mb-0"><strong>Current:</strong> Full admin. Only another full admin can change this.</p>
+          <p class="mb-0"><strong>Current:</strong> Full System Admin (Superuser). Only another Superuser can change this.</p>
         </template>
       </b-modal>
     </template>
