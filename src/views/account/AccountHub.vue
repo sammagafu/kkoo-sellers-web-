@@ -44,7 +44,7 @@
           </div>
         </b-card>
       </b-col>
-      <b-col cols="12" lg="5">
+      <b-col v-if="roleSwitchOptions.length > 1" cols="12" lg="5">
         <b-card class="h-100" header="Active role" header-bg-variant="light" header-class="fw-semibold">
           <div class="d-flex flex-wrap gap-2">
             <b-button
@@ -233,23 +233,32 @@ const roleSwitchOptions = computed(() =>
   }))
 )
 
-const frontendApps = computed(() => [
-  { title: 'KKOO Shop', icon: 'solar:home-2-bold', badge: 'Home', href: buyerShopUrl },
-  { title: 'Marketplace', icon: 'solar:cart-large-2-bold', badge: 'Buyer', href: buyerWebPath('/personal') },
-  { title: 'For business', icon: 'solar:shop-2-bold', badge: 'Info', href: buyerBusinessUrl },
-  { title: 'For merchants', icon: 'solar:bag-5-bold', badge: 'Info', href: buyerMerchantUrl },
-  { title: 'Restaurants', icon: 'solar:chef-hat-bold', badge: 'Eat', href: buyerWebPath('/restaurants') },
-  { title: 'Hotels', icon: 'solar:bed-bold', badge: 'Stay', href: buyerWebPath('/hotels') },
-  { title: 'Community', icon: 'solar:users-group-rounded-bold', badge: 'People', href: buyerWebPath('/community') },
-  { title: 'Share & earn', icon: 'solar:gift-bold', badge: 'Growth', href: buyerWebPath('/share-earn') },
-  { title: 'Gift vouchers', icon: 'solar:ticket-bold', badge: 'Gifting', href: buyerWebPath('/vouchers') },
-  { title: 'Seller portal', icon: 'solar:widget-5-bold', badge: 'Biz', href: bizSellerDashboardUrl },
-  { title: 'Business CRM', icon: 'solar:buildings-3-bold', badge: 'Biz', href: bizCrmUrl },
-  { title: 'Admin panel', icon: 'solar:shield-user-bold', badge: 'Admin', href: adminDashboardUrl },
-  { title: 'KKOORide', icon: 'solar:scooter-bold', badge: 'Mobility', href: buyerWebPath('/courier') },
-])
-
 const roleAvailability = computed(() => new Set(availableAccountRoles.value))
+
+const frontendApps = computed(() => {
+  const items = [
+    { title: 'KKOO Shop', icon: 'solar:home-2-bold', badge: 'Home', href: buyerShopUrl },
+    { title: 'Marketplace', icon: 'solar:cart-large-2-bold', badge: 'Buyer', href: buyerWebPath('/personal') },
+    { title: 'For business', icon: 'solar:shop-2-bold', badge: 'Info', href: buyerBusinessUrl },
+    { title: 'For merchants', icon: 'solar:bag-5-bold', badge: 'Info', href: buyerMerchantUrl },
+    { title: 'Restaurants', icon: 'solar:chef-hat-bold', badge: 'Eat', href: buyerWebPath('/restaurants') },
+    { title: 'Hotels', icon: 'solar:bed-bold', badge: 'Stay', href: buyerWebPath('/hotels') },
+    { title: 'Community', icon: 'solar:users-group-rounded-bold', badge: 'People', href: buyerWebPath('/community') },
+    { title: 'Share & earn', icon: 'solar:gift-bold', badge: 'Growth', href: buyerWebPath('/share-earn') },
+    { title: 'Gift vouchers', icon: 'solar:ticket-bold', badge: 'Gifting', href: buyerWebPath('/vouchers') },
+    { title: 'KKOORide', icon: 'solar:scooter-bold', badge: 'Mobility', href: buyerWebPath('/courier') },
+  ]
+  if (roleAvailability.value.has(ROLES.SELLER)) {
+    items.push({ title: 'Seller portal', icon: 'solar:widget-5-bold', badge: 'Biz', href: bizSellerDashboardUrl })
+  }
+  if (roleAvailability.value.has(ROLES.CRM_MEMBER) || roleAvailability.value.has(ROLES.SELLER)) {
+    items.push({ title: 'Business CRM', icon: 'solar:buildings-3-bold', badge: 'Biz', href: bizCrmUrl })
+  }
+  if (roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)) {
+    items.push({ title: 'Admin panel', icon: 'solar:shield-user-bold', badge: 'Admin', href: adminDashboardUrl })
+  }
+  return items
+})
 
 const workspaceCards = computed(() => [
   {
@@ -283,22 +292,32 @@ const workspaceCards = computed(() => [
     href: roleAvailability.value.has(ROLES.CRM_MEMBER) ? bizWebPath('/seller/crm') : undefined,
     cta: 'Open CRM',
   },
-  {
-    title: 'Admin dashboard',
-    icon: 'solar:shield-user-bold',
-    available: roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF),
-    status: roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF) ? 'Available' : 'Restricted',
-    role: roleAvailability.value.has(ROLES.ADMIN)
-      ? ROLES.ADMIN
-      : roleAvailability.value.has(ROLES.STAFF)
-        ? ROLES.STAFF
-        : null,
-    route:
-      roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)
-        ? { name: 'dashboards.index' }
-        : null,
-    cta: 'Open admin',
-  },
+  ...(roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)
+    ? [
+        {
+          title: 'Admin dashboard',
+          icon: 'solar:shield-user-bold',
+          available: true,
+          status: 'Available',
+          role: roleAvailability.value.has(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF,
+          route: { name: 'dashboards.index' },
+          cta: 'Open admin',
+        },
+      ]
+    : []),
+  ...(roleAvailability.value.has(ROLES.CS)
+    ? [
+        {
+          title: 'Customer Care (CS)',
+          icon: 'solar:headphones-round-sound-bold',
+          available: true,
+          status: 'Available',
+          role: ROLES.CS,
+          route: { name: 'admin.cs.workbench' },
+          cta: 'Open CS',
+        },
+      ]
+    : []),
 ])
 
 async function switchRole(role: AccountRole) {

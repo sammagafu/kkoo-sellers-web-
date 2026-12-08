@@ -119,16 +119,17 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   ) {
     roles.add(ROLES.ADMIN)
   }
-  if (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true) {
+  if (
+    !roles.has(ROLES.ADMIN) &&
+    (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true)
+  ) {
     roles.add(ROLES.STAFF)
   }
   if (
     roleStrings.includes('cs') ||
     roleStrings.includes('customer_service') ||
     user.has_cs_access === true ||
-    Boolean(user.cs_role) ||
-    roles.has(ROLES.ADMIN) ||
-    roles.has(ROLES.STAFF)
+    Boolean(user.cs_role)
   ) {
     roles.add(ROLES.CS)
   }
@@ -148,7 +149,9 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
     roles.add(ROLES.CRM_MEMBER)
   }
 
-  roles.add(BUYER_ACCOUNT_ROLE)
+  if (roleStrings.includes(BUYER_ACCOUNT_ROLE) || roles.size === 0) {
+    roles.add(BUYER_ACCOUNT_ROLE)
+  }
   return Array.from(roles)
 }
 

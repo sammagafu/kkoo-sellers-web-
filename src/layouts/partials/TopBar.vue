@@ -110,7 +110,7 @@
             <div class="dropdown-menu dropdown-menu-end py-2" aria-labelledby="page-header-apps-dropdown">
               <span class="dropdown-header small text-muted">KKOO apps</span>
               <a
-                v-for="item in kkooAppSwitcherItems"
+                v-for="item in visibleAppSwitcherItems"
                 :key="item.key"
                 :href="item.href"
                 class="dropdown-item d-flex align-items-center gap-2"
@@ -321,6 +321,16 @@ const activeRoleMeta = computed(() => {
   const r = auth.activeAccountRole ?? ROLES.ADMIN;
   return roleMetaMap[r] ?? { label: 'Admin', icon: 'solar:shield-user-bold' };
 });
+
+const visibleAppSwitcherItems = computed(() =>
+  kkooAppSwitcherItems.filter((item) => {
+    if (item.key === 'admin') return auth.hasRole(ROLES.ADMIN) || auth.hasRole(ROLES.STAFF);
+    if (item.key === 'cs' || item.key === 'cs-inbox') return auth.hasRole(ROLES.CS);
+    if (item.key === 'seller') return auth.hasRole(ROLES.SELLER);
+    if (item.key === 'crm') return auth.hasRole(ROLES.CRM_MEMBER) || auth.hasRole(ROLES.SELLER);
+    return true;
+  }),
+);
 
 async function onSwitchRole(role: AccountRole) {
   auth.setActiveAccountRole(role);
