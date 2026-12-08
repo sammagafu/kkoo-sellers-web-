@@ -9,10 +9,10 @@
     <span class="text-truncate fw-semibold" style="max-width: min(52vw, 360px)" :title="shortPageTitle">{{ shortPageTitle }}</span>
 
     <div class="d-flex flex-wrap align-items-center gap-1 ms-lg-auto">
-      <b-button size="sm" variant="outline-primary" @click="showShortcuts = true">Shortcuts</b-button>
+      <b-button size="sm" variant="outline-primary" @click="showShortcuts = true">{{ t('chrome.shortcuts') }}</b-button>
     </div>
 
-    <b-modal v-model="showShortcuts" title="Admin keyboard shortcuts" ok-only ok-title="Close" size="lg" @hidden="showShortcuts = false">
+    <b-modal v-model="showShortcuts" :title="t('chrome.shortcutsTitle')" ok-only :ok-title="t('common.close')" size="lg" @hidden="showShortcuts = false">
       <p class="text-muted small mb-3">
         Shortcuts are disabled while focus is in a field, combobox, or when any dialog is open (except this help).
         Press <kbd class="px-1 rounded border bg-light">Esc</kbd> to close this panel.
@@ -25,6 +25,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { canAccessSellerManagement } from '@/assets/data/kkoo-menu'
@@ -35,8 +36,9 @@ const router = useRouter()
 const auth = useAuthStore()
 const showShortcuts = ref(false)
 
+const { t } = useI18n()
 const canManageSellers = computed(() => canAccessSellerManagement(auth.user))
-const roleBadge = computed(() => (auth.isSuperuser ? 'Superuser' : 'Staff'))
+const roleBadge = computed(() => (auth.isSuperuser ? t('chrome.superuser') : t('chrome.staff')))
 
 const shortPageTitle = computed(() => {
   const t = route.meta?.title

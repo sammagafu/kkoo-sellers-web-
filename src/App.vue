@@ -8,7 +8,10 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
 import { useLayoutStore } from '@/stores/layout';
+import { useAutoPageTranslate } from '@/i18n/pageTranslator';
 import { onMounted } from 'vue';
+
+useAutoPageTranslate();
 
 onMounted(() => {
   useLayoutStore().init();

@@ -34,7 +34,7 @@
         <b-form-input
           v-model="localSearch"
           size="sm"
-          :placeholder="searchPlaceholder || 'Search…'"
+          :placeholder="searchPlaceholder || t('chrome.searchPlaceholder')"
           class="kkoo-table-search__input"
           @keyup.enter="emit('search', localSearch)"
         />
@@ -64,10 +64,10 @@
           v-if="sortKey"
           size="sm"
           variant="outline-secondary"
-          :title="sortDir === 'asc' ? 'Ascending' : 'Descending'"
+          :title="sortDir === 'asc' ? t('chrome.asc') : t('chrome.desc')"
           @click="toggleSortDir"
         >
-          {{ sortDir === 'asc' ? '↑ Asc' : '↓ Desc' }}
+          {{ sortDir === 'asc' ? t('chrome.asc') : t('chrome.desc') }}
         </b-button>
         <b-button
           v-if="exportable && processedItems.length"
@@ -75,7 +75,7 @@
           variant="outline-secondary"
           @click="handleExportCsv"
         >
-          Export CSV
+          {{ t('chrome.exportCsv') }}
         </b-button>
         <b-button
           size="sm"
@@ -83,7 +83,7 @@
           :disabled="loading"
           @click="emit('refresh')"
         >
-          {{ loading ? 'Refreshing…' : 'Refresh' }}
+          {{ loading ? t('chrome.refreshing') : t('chrome.refresh') }}
         </b-button>
       </div>
     </div>
@@ -94,7 +94,7 @@
 
     <!-- Loading Skeleton -->
     <div v-if="loading && !items.length" class="py-4 text-center text-muted small">
-      Loading records…
+      {{ t('chrome.loadingRecords') }}
     </div>
 
     <!-- Desktop Clean Table -->
@@ -164,16 +164,16 @@
       <!-- Footer: Summary + Page Size + Pagination -->
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-2 border-top">
         <div class="d-flex align-items-center gap-2 small text-muted">
-          <span>Showing {{ rangeStart }}–{{ rangeEnd }} of {{ processedItems.length }}</span>
+          <span>{{ t('chrome.showingRange', { start: rangeStart, end: rangeEnd, total: processedItems.length }) }}</span>
           <b-form-select
             v-model="localPageSize"
             size="sm"
             class="w-auto"
             :options="[
-              { value: 10, text: '10 / page' },
-              { value: 25, text: '25 / page' },
-              { value: 50, text: '50 / page' },
-              { value: 100, text: '100 / page' },
+              { value: 10, text: t('chrome.perPage', { n: 10 }) },
+              { value: 25, text: t('chrome.perPage', { n: 25 }) },
+              { value: 50, text: t('chrome.perPage', { n: 50 }) },
+              { value: 100, text: t('chrome.perPage', { n: 100 }) },
             ]"
             aria-label="Rows per page"
           />
@@ -191,14 +191,15 @@
 
     <EmptyState
       v-else
-      :title="emptyTitle || 'No records found'"
-      :message="emptyMessage || 'Try adjusting your search or filters.'"
+      :title="emptyTitle || t('chrome.noRecords')"
+      :message="emptyMessage || t('chrome.adjustFilters')"
     />
   </b-card>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { exportToCsv } from '@/composables/useCsv'
@@ -296,10 +297,11 @@ function clearSearch() {
   emit('search', '')
 }
 
+const { t } = useI18n()
 const sortableColumns = computed(() => props.columns.filter((c) => c.sortable))
 const sortSelectOptions = computed(() => [
-  { value: '', text: 'Default order' },
-  ...sortableColumns.value.map((c) => ({ value: c.key, text: `Sort: ${c.label}` })),
+  { value: '', text: t('chrome.defaultOrder') },
+  ...sortableColumns.value.map((c) => ({ value: c.key, text: t('chrome.sortBy', { label: c.label }) })),
 ])
 
 function onHeaderSort(key: string) {

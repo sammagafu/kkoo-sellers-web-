@@ -227,12 +227,12 @@
               <router-link class="dropdown-item" :to="{ name: item.route?.name }"
                 v-for="(item, idx) in profileMenuItems" :key="idx">
                 <i :class="`bx ${item.icon} text-muted fs-18 align-middle me-1`"></i><span class="align-middle">{{
-                  item.label }}</span>
+                  profileItemLabel(item) }}</span>
               </router-link>
 
               <div class="dropdown-divider my-1"></div>
 
-              <span class="dropdown-header small text-muted">Language</span>
+              <span class="dropdown-header small text-muted">{{ t('chrome.language') }}</span>
               <button
                 v-for="loc in supportedLocales"
                 :key="loc.code"
@@ -251,13 +251,13 @@
                   :icon="useLayout.layout.theme === 'dark' ? 'solar:sun-2-broken' : 'solar:moon-broken'"
                   class="fs-18 align-middle me-1 text-muted"
                 />
-                <span class="align-middle">{{ useLayout.layout.theme === 'dark' ? 'Light mode' : 'Dark mode' }}</span>
+                <span class="align-middle">{{ useLayout.layout.theme === 'dark' ? t('chrome.lightMode') : t('chrome.darkMode') }}</span>
               </button>
 
               <div class="dropdown-divider my-1"></div>
 
               <button type="button" class="dropdown-item text-danger" @click="onLogout">
-                <i class="bx bx-log-out fs-18 align-middle me-1"></i><span class="align-middle">Logout</span>
+                <i class="bx bx-log-out fs-18 align-middle me-1"></i><span class="align-middle">{{ t('chrome.logout') }}</span>
               </button>
             </div>
           </DropDown>
@@ -284,9 +284,15 @@ import { ROLES } from '@/acl';
 import { supportedLocales, setLocale as setLocaleStorage, type LocaleCode } from '@/i18n';
 import { bizWebPath } from '@/config/cross-app-links';
 
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 function setLocale(code: LocaleCode) {
   setLocaleStorage(code);
+}
+function profileItemLabel(item: { key: string; label: string }) {
+  if (item.key === 'profile') return t('chrome.profile')
+  if (item.key === 'backup-codes') return t('chrome.backupCodes')
+  if (item.key === 'lock-screen') return t('chrome.lockScreen')
+  return item.label
 }
 
 import {
