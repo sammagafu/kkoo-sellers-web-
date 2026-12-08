@@ -5,8 +5,15 @@
         <div class="d-flex align-items-center gap-2">
           <!-- Menu Toggle Button -->
           <div class="topbar-item">
-            <button type="button" class="button-toggle-menu topbar-button">
-              <Icon icon="solar:hamburger-menu-broken" class="fs-24 align-middle" @click="toggleLeftSideBar" />
+            <button
+              type="button"
+              class="button-toggle-menu topbar-button"
+              :aria-label="menuToggleLabel"
+              :title="menuToggleLabel"
+              :aria-expanded="isSidebarExpanded"
+              @click="toggleLeftSideBar"
+            >
+              <Icon icon="solar:hamburger-menu-broken" class="fs-24 align-middle" />
             </button>
           </div>
 
@@ -261,7 +268,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue';
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
 import { useRouter, useRoute, type RouteLocationRaw } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Icon } from "@iconify/vue";
@@ -271,7 +278,6 @@ import { useLayoutStore } from '@/stores/layout';
 import { BUYER_ACCOUNT_ROLE, useAuthStore, type AccountRole } from '@/stores/auth';
 import { useProfileCompletion } from '@/composables/useProfileCompletion';
 import { useSellerStoreLink } from '@/composables/useSellerStoreLink';
-import { toggleDocumentAttribute } from "@/helpers";
 import { profileMenuItems } from "@/layouts/partials/data";
 import { notificationsApi } from '@/api';
 import { ROLES } from '@/acl';
@@ -469,39 +475,76 @@ const onLogout = () => {
   auth.logout();
 };
 
+const isSidebarExpanded = computed(() => {
+  const size = useLayout.layout.leftSideBarSize;
+  return size === 'sm-hover-active' || size === 'default';
+});
+
+const menuToggleLabel = computed(() => {
+  const size = useLayout.layout.leftSideBarSize;
+  if (size === 'hidden') return 'Open navigation menu';
+  return isSidebarExpanded.value ? 'Collapse navigation menu' : 'Expand navigation menu';
+});
+
+const closeMobileDrawer = () => {
+  document.documentElement.classList.remove('sidebar-enable');
+  document.querySelectorAll('.offcanvas-backdrop.kkoo-sidebar-backdrop').forEach((el) => el.remove());
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
+};
+
 const toggleLeftSideBar = () => {
-  if (useLayout.layout.leftSideBarSize === 'default') {
+  const size = useLayout.layout.leftSideBarSize;
+  if (size === 'default') {
     return useLayout.setLeftSideBarSize('condensed');
   }
-  if (useLayout.layout.leftSideBarSize === 'condensed') {
+  if (size === 'condensed') {
     return useLayout.setLeftSideBarSize('default');
   }
-  toggleDocumentAttribute('class', 'sidebar-enable');
+  if (size === 'sm-hover-active') {
+    return useLayout.setLeftSideBarSize('sm-hover');
+  }
+  if (size === 'sm-hover') {
+    return useLayout.setLeftSideBarSize('sm-hover-active');
+  }
+  if (document.documentElement.classList.contains('sidebar-enable')) {
+    closeMobileDrawer();
+    return;
+  }
+  document.documentElement.classList.add('sidebar-enable');
   showBackdrop();
 };
 
 const showBackdrop = () => {
-  let backdrop = document.createElement('div') as HTMLDivElement;
-  if (backdrop) {
-    backdrop.classList.add('offcanvas-backdrop', 'fade', 'show');
-    document.body.appendChild(backdrop);
-    document.body.style.overflow = 'hidden';
-    if (window.innerWidth > 1040) {
-      document.body.style.paddingRight = '15px';
-    }
-
-    backdrop.addEventListener('click', function (e) {
-      toggleDocumentAttribute('class', '');
-      document.body.removeChild(backdrop);
-      document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
-    });
+  document.querySelectorAll('.offcanvas-backdrop.kkoo-sidebar-backdrop').forEach((el) => el.remove());
+  const backdrop = document.createElement('div');
+  backdrop.classList.add('offcanvas-backdrop', 'fade', 'show', 'kkoo-sidebar-backdrop');
+  document.body.appendChild(backdrop);
+  document.body.style.overflow = 'hidden';
+  if (window.innerWidth > 1040) {
+    document.body.style.paddingRight = '15px';
   }
+  backdrop.addEventListener('click', () => {
+    closeMobileDrawer();
+  });
 };
+
+watch(
+  () => route.fullPath,
+  () => {
+    if (document.documentElement.classList.contains('sidebar-enable')) {
+      closeMobileDrawer();
+    }
+  },
+);
 
 onMounted(() => {
   useLayout.init();
   loadNotifications();
+});
+
+onUnmounted(() => {
+  closeMobileDrawer();
 });
 </script>
 

@@ -464,46 +464,14 @@ html[data-menu-size="condensed"] {
      }
 }
 
-// Sidebar sm hover Toggle Menu Button
-.button-sm-hover {
-     border: 0;
-     top: 17px;
-     z-index: 1;
-     right: 10px;
-     display: none;
-     text-align: end;
-     position: absolute;
-     border-radius: 50%;
-     background: transparent;
-     transition: all 0.2s ease-in-out;
-     color: $main-nav-item-color;
-     padding: 0;
-
-     .button-sm-hover-icon {
-          width: 35px;
-          height: 35px;
-          display: flex;
-          font-size: 22px;
-          border-radius: 50%;
-          align-items: center;
-          justify-content: center;
-     }
-
-     &.show,
-     &:hover,
-     &:focus {
-          color: $main-nav-item-hover-color;
-          background-color: $main-nav-item-hover-bg;
-     }
-
-     &.active,
-     &:active {
-          color: $main-nav-item-active-color;
-          background-color: $main-nav-item-active-bg;
-     }
+// Single TopBar collapse/menu button — always visible, no overlay sidebar hamburger
+.button-toggle-menu {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
 }
 
-// Small Hover
+// Small Hover (Collapsed desktop icon rail — smoothly peeks on hover)
 html[data-menu-size="sm-hover"] {
 
      .topbar {
@@ -515,8 +483,22 @@ html[data-menu-size="sm-hover"] {
           position: relative;
      }
 
-     .button-toggle-menu {
-          display: none;
+     .main-nav {
+          width: $main-nav-width;
+          min-width: $main-nav-width;
+          overflow-x: hidden;
+
+          .logo-box {
+               text-align: left;
+          }
+
+          &:hover {
+               box-shadow: 6px 0 28px rgba(16, 12, 22, 0.22);
+          }
+
+          .simplebar-track.simplebar-horizontal {
+               visibility: hidden !important;
+          }
      }
 
      .main-nav:not(:hover) {
@@ -524,15 +506,62 @@ html[data-menu-size="sm-hover"] {
           min-width: $main-nav-width-sm;
 
           .logo-box {
+               padding: 0 8px;
+               height: $topbar-height;
+               line-height: 1;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+
+               .logo-box-link {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    max-width: 100%;
+               }
+
+               img {
+                    max-width: 50px;
+                    max-height: 28px;
+                    width: auto;
+                    height: auto !important;
+                    object-fit: contain;
+               }
+
                .logo-lg {
                     display: none;
                }
           }
 
+          .menu-guide-bar {
+               display: none !important;
+          }
+
+          .navbar-nav {
+               padding: 8px 6px;
+          }
+
+          .menu-title {
+               display: none !important;
+          }
+
           .nav-item {
+               padding: 0;
 
                .nav-link {
                     justify-content: center;
+                    align-items: center;
+                    gap: 0;
+                    padding: 0;
+                    width: 44px;
+                    height: 44px;
+                    margin: 4px auto;
+                    border-radius: 10px;
+
+                    .nav-icon {
+                         margin: 0;
+                         font-size: 20px;
+                    }
 
                     .nav-text,
                     .badge {
@@ -548,66 +577,21 @@ html[data-menu-size="sm-hover"] {
 
                .collapse,
                .collapsing {
-                    display: none;
+                    display: none !important;
                }
-          }
-
-          .menu-title {
-               transition: all 0.3s ease-in-out;
-               height: 0;
-               opacity: 0;
-               padding: 0;
           }
 
           .simplebar-track.simplebar-vertical {
                visibility: hidden !important;
           }
      }
-
-     .main-nav {
-          width: $main-nav-width;
-          min-width: $main-nav-width;
-
-          .logo-box {
-               text-align: left;
-          }
-
-          &:hover {
-               .button-sm-hover {
-                    display: block;
-
-                    .button-sm-hover-icon {
-                         transform: rotateY(180deg);
-                         transition: all 0.3s ease-in-out;
-                    }
-               }
-
-          }
-
-          .simplebar-track.simplebar-horizontal {
-               visibility: hidden !important;
-          }
-     }
 }
 
-// Small Hover Active
+// Small Hover Active (Expanded desktop sidebar)
 html[data-menu-size="sm-hover-active"] {
-     .button-toggle-menu {
-          display: none;
-     }
-
      .main-nav {
           .logo-box {
                text-align: left;
-          }
-
-          .button-sm-hover {
-               display: block;
-
-               .button-sm-hover-icon {
-                    transform-style: preserve-3d;
-                    transition: all 0.3s ease-in-out;
-               }
           }
      }
 }
@@ -666,10 +650,27 @@ html[data-menu-size="hidden"] {
      }
 }
 
-html[data-menu-size="sm-hover"]:not(:hover) {
-     .main-nav:not(:hover) {
+html[data-menu-size="condensed"] {
+     .main-nav {
           .menu-guide-bar {
                display: none !important;
+          }
+
+          .logo-box {
+               padding: 0 8px;
+               height: $topbar-height;
+               line-height: 1;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+
+               img {
+                    max-width: 50px;
+                    max-height: 28px;
+                    width: auto;
+                    height: auto !important;
+                    object-fit: contain;
+               }
           }
      }
 }
