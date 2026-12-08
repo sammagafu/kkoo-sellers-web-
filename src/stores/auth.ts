@@ -62,17 +62,30 @@ function getRoleStrings(user: User): string[] {
   return []
 }
 
-/** Infer role from GET /users/me/ or login response. Handles roles[], role, user_type, is_staff, is_seller, etc. */
+/** Infer role from GET /users/me/ or login response. Prioritizes Admin/Staff over Seller when a user holds both. */
 function inferRole(user: User | null): Role | null {
   if (!user) return null
 
   const roles = getRoleStrings(user)
-  if (roles.includes('all')) return ROLES.ADMIN
-  if (roles.includes('admin') || roles.includes('superuser')) return ROLES.ADMIN
-  if (roles.includes('staff')) return ROLES.STAFF
-  if (roles.includes('cs') || roles.includes('customer_service')) return ROLES.CS
-  if (roles.includes('content_creator') || roles.includes('creator')) return ROLES.CONTENT_CREATOR
-  if (roles.includes('seller')) return ROLES.SELLER
+  const isAdminFlag = (user as User & { is_admin?: boolean }).is_admin === true
+  const isSuperuserFlag = user.is_superuser === true || user.isSuperuser === true
+  const isStaffFlag = user.is_staff === true || user.isStaff === true
+
+  if (isSuperuserFlag || isAdminFlag || roles.includes('all') || roles.includes('admin') || roles.includes('superuser')) {
+    return ROLES.ADMIN
+  }
+  if (isStaffFlag || roles.includes('staff')) {
+    return ROLES.STAFF
+  }
+  if (roles.includes('cs') || roles.includes('customer_service') || user.has_cs_access === true || Boolean(user.cs_role)) {
+    return ROLES.CS
+  }
+  if (roles.includes('content_creator') || roles.includes('creator') || (user as User & { is_content_creator?: boolean }).is_content_creator === true) {
+    return ROLES.CONTENT_CREATOR
+  }
+  if (roles.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
+    return ROLES.SELLER
+  }
   const r = roles[0]
   if (
     r === ROLES.ADMIN ||
@@ -84,16 +97,6 @@ function inferRole(user: User | null): Role | null {
     return r as Role
   }
 
-  if (user.is_superuser === true || user.isSuperuser === true) return ROLES.ADMIN
-  if (user.is_staff === true || user.isStaff === true) return ROLES.STAFF
-  if (user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true)
-    return ROLES.SELLER
-  if ((user as User & { is_admin?: boolean }).is_admin === true) return ROLES.ADMIN
-  if (user.has_cs_access === true || Boolean(user.cs_role)) return ROLES.CS
-  if ((user as User & { is_content_creator?: boolean }).is_content_creator === true) {
-    return ROLES.CONTENT_CREATOR
-  }
-
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
   if (Array.isArray(memberships) && memberships.length > 0) return ROLES.CRM_MEMBER
 
@@ -103,46 +106,56 @@ function inferRole(user: User | null): Role | null {
 function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   if (!user) return []
 
-  const roles = new Set<AccountRole>([BUYER_ACCOUNT_ROLE])
+  const roles = new Set<AccountRole>()
   const roleStrings = getRoleStrings(user)
 
-  if (roleStrings.includes('all')) roles.add(ROLES.ADMIN)
-  if (roleStrings.includes('admin') || roleStrings.includes('superuser')) roles.add(ROLES.ADMIN)
-  if (roleStrings.includes('staff')) roles.add(ROLES.STAFF)
-  if (roleStrings.includes('cs') || roleStrings.includes('customer_service')) roles.add(ROLES.CS)
-  if (roleStrings.includes('content_creator') || roleStrings.includes('creator')) {
-    roles.add(ROLES.CONTENT_CREATOR)
-  }
-  if (roleStrings.includes('seller')) roles.add(ROLES.SELLER)
-  if (roleStrings.includes(ROLES.CRM_MEMBER)) roles.add(ROLES.CRM_MEMBER)
-
-  if (user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
-    roles.add(ROLES.SELLER)
-  }
-  if (user.is_superuser === true || user.isSuperuser === true || (user as User & { is_admin?: boolean }).is_admin === true) {
+  if (
+    roleStrings.includes('all') ||
+    roleStrings.includes('admin') ||
+    roleStrings.includes('superuser') ||
+    user.is_superuser === true ||
+    user.isSuperuser === true ||
+    (user as User & { is_admin?: boolean }).is_admin === true
+  ) {
     roles.add(ROLES.ADMIN)
   }
-  if (user.is_staff === true || user.isStaff === true) {
+  if (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true) {
     roles.add(ROLES.STAFF)
   }
-  if (user.has_cs_access === true || Boolean(user.cs_role)) {
+  if (roleStrings.includes('cs') || roleStrings.includes('customer_service') || user.has_cs_access === true || Boolean(user.cs_role)) {
     roles.add(ROLES.CS)
   }
-  if ((user as User & { is_content_creator?: boolean }).is_content_creator === true) {
+  if (roleStrings.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
+    roles.add(ROLES.SELLER)
+  }
+  if (
+    roleStrings.includes('content_creator') ||
+    roleStrings.includes('creator') ||
+    (user as User & { is_content_creator?: boolean }).is_content_creator === true
+  ) {
     roles.add(ROLES.CONTENT_CREATOR)
   }
 
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
-  if (Array.isArray(memberships) && memberships.length > 0) {
+  if (roleStrings.includes(ROLES.CRM_MEMBER) || (Array.isArray(memberships) && memberships.length > 0)) {
     roles.add(ROLES.CRM_MEMBER)
   }
 
+  roles.add(BUYER_ACCOUNT_ROLE)
   return Array.from(roles)
 }
 
 function pickActiveAccountRole(user: User | null, preferred: AccountRole | null): AccountRole | null {
   const availableRoles = inferAvailableAccountRoles(user)
   if (!availableRoles.length) return null
+  // On the Admin portal, always prioritize Admin / Staff over Seller / Buyer when the user holds both.
+  if (availableRoles.includes(ROLES.ADMIN)) {
+    if (preferred === ROLES.STAFF) return ROLES.STAFF
+    return ROLES.ADMIN
+  }
+  if (availableRoles.includes(ROLES.STAFF)) {
+    return ROLES.STAFF
+  }
   if (preferred && availableRoles.includes(preferred)) return preferred
   const inferredPanelRole = inferRole(user)
   if (inferredPanelRole && availableRoles.includes(inferredPanelRole)) return inferredPanelRole
@@ -306,7 +319,10 @@ export const useAuthStore = defineStore('auth_store', () => {
   }
 
   function defaultRouteAfterAuth(): { name: string; query?: Record<string, string> } {
-    if (isAdminOrStaff.value) return { name: 'dashboards.index' }
+    if (hasRole(ROLES.ADMIN) || hasRole(ROLES.STAFF) || isAdminOrStaff.value) {
+      setActiveAccountRole(hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF)
+      return { name: 'dashboards.index' }
+    }
     if (hasCsAccess.value) return { name: 'admin.cs.workbench' }
     if (isSeller.value) return { name: 'seller.dashboard' }
     if (typeof window !== 'undefined') {
@@ -343,6 +359,24 @@ export const useAuthStore = defineStore('auth_store', () => {
       user.value = u
       role.value = inferRole(u)
       activeAccountRole.value = pickActiveAccountRole(u, storedActiveAccountRole)
+      // If cached user does not appear to have admin/staff access yet, refresh /users/me/
+      // so newly-promoted admins (who were previously cached as sellers) are not redirected to biz.
+      const cachedHasAdmin =
+        availableAccountRoles.value.includes(ROLES.ADMIN) ||
+        availableAccountRoles.value.includes(ROLES.STAFF)
+      if (!cachedHasAdmin) {
+        try {
+          const res = await authApi.getMe()
+          const fresh = res.data as User
+          const latest = loadStored()
+          setUser(fresh, {
+            access: latest.access ?? activeAccess,
+            refresh: latest.refresh ?? activeRefresh,
+          })
+        } catch {
+          // keep cached user on transient failure
+        }
+      }
       if (role.value == null) await inferRolesFromProfileEndpoints()
       if (!sessionAllowedForApp(user.value, activeAccountRole.value, activePanelRole.value)) {
         await clearSession()
@@ -439,13 +473,18 @@ export const useAuthStore = defineStore('auth_store', () => {
     () => user.value?.is_superuser === true || user.value?.isSuperuser === true,
   )
   const isAdminOrStaff = computed(() => {
+    const hasAdminFlag =
+      isSuperuser.value ||
+      user.value?.is_staff === true ||
+      user.value?.isStaff === true ||
+      (user.value as (User & { is_admin?: boolean }) | null)?.is_admin === true ||
+      availableAccountRoles.value.includes(ROLES.ADMIN) ||
+      availableAccountRoles.value.includes(ROLES.STAFF)
+    if (hasAdminFlag) return true
     if (activeAccountRole.value === BUYER_ACCOUNT_ROLE) return false
     return (
       activePanelRole.value === ROLES.ADMIN ||
-      activePanelRole.value === ROLES.STAFF ||
-      isSuperuser.value ||
-      user.value?.is_staff === true ||
-      user.value?.isStaff === true
+      activePanelRole.value === ROLES.STAFF
     )
   })
   const hasCsAccess = computed(

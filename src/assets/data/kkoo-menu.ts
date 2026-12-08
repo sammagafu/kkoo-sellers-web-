@@ -293,7 +293,8 @@ function isPlatformOperator(user?: User | null): boolean {
     user?.is_superuser === true ||
     user?.isSuperuser === true ||
     user?.is_staff === true ||
-    user?.isStaff === true
+    user?.isStaff === true ||
+    (user as (User & { is_admin?: boolean }) | null)?.is_admin === true
   )
 }
 
@@ -303,17 +304,28 @@ function resolveEffectivePanelRole(
   user?: User | null,
   activeAccountRole?: string | null,
 ): string | null {
+  // On the Admin portal, always prioritize Admin / Staff over Seller when the user holds both.
+  if (
+    user?.is_superuser === true ||
+    user?.isSuperuser === true ||
+    (user as (User & { is_admin?: boolean }) | null)?.is_admin === true ||
+    role === ROLES.ADMIN ||
+    panelRole === ROLES.ADMIN
+  ) {
+    return ROLES.ADMIN
+  }
+  if (user?.is_staff === true || user?.isStaff === true || role === ROLES.STAFF || panelRole === ROLES.STAFF) {
+    return ROLES.STAFF
+  }
   if (activeAccountRole === 'buyer') return null
   if (
-    panelRole === ROLES.ADMIN ||
-    panelRole === ROLES.STAFF ||
     panelRole === ROLES.SELLER ||
-    panelRole === ROLES.CRM_MEMBER
+    panelRole === ROLES.CRM_MEMBER ||
+    panelRole === ROLES.CS ||
+    panelRole === ROLES.CONTENT_CREATOR
   ) {
     return panelRole
   }
-  if (user?.is_superuser === true || user?.isSuperuser === true) return ROLES.ADMIN
-  if (user?.is_staff === true || user?.isStaff === true) return ROLES.STAFF
   if (role) return role
   return null
 }

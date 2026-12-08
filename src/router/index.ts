@@ -41,13 +41,24 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
   await auth.initialize();
 
   if (auth.isAuthenticated) {
-    const isBuyerWorkspace =
-      auth.activeAccountRole === BUYER_ACCOUNT_ROLE ||
-      (!auth.isAdminOrStaff && !auth.hasCsAccess && !auth.isSeller && !auth.hasRole(ROLES.CRM_MEMBER));
+    const hasAdminAccess =
+      auth.hasRole(ROLES.ADMIN) ||
+      auth.hasRole(ROLES.STAFF) ||
+      auth.isAdminOrStaff;
     const hitsAdminHome =
       routeTo.path === '/' ||
       routeTo.name === 'dashboards.index' ||
       routeTo.path === '/dashboard';
+
+    // Always prioritize Admin / Staff on the Admin portal when a user holds both Admin and Seller.
+    if (hasAdminAccess && (hitsAdminHome || routeTo.path.startsWith('/admin'))) {
+      auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF);
+    }
+
+    const isBuyerWorkspace =
+      !hasAdminAccess &&
+      (auth.activeAccountRole === BUYER_ACCOUNT_ROLE ||
+        (!auth.hasCsAccess && !auth.isSeller && !auth.hasRole(ROLES.CRM_MEMBER)));
     if (auth.isCsOnly && hitsAdminHome) {
       return next({ name: 'admin.cs.workbench' });
     }
@@ -57,11 +68,9 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
     }
     // Pure sellers (no staff/superuser/CS): send to biz seller portal — admin is platform ops only.
     const isSellerOnly =
+      !hasAdminAccess &&
       auth.isSeller &&
-      !auth.isAdminOrStaff &&
-      !auth.hasCsAccess &&
-      !auth.hasRole(ROLES.ADMIN) &&
-      !auth.hasRole(ROLES.STAFF);
+      !auth.hasCsAccess;
     if (isSellerOnly && (hitsAdminHome || routeTo.path.startsWith('/admin'))) {
       window.location.href = bizSellerDashboardUrl;
       return;
