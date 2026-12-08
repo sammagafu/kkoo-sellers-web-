@@ -5,51 +5,46 @@
     class="dashboard-stat-card-wrapper"
     :class="{ 'dashboard-stat-card-wrapper--link': item.to }"
   >
-    <Card class="dashboard-stat-card" :class="`dashboard-stat-card--${colorVariant}`">
-      <template #content>
-        <div class="stat-card-body">
-          <div class="d-flex align-items-start gap-3">
-            <div class="stat-card-icon-wrap" :class="`stat-card-icon-bg--${colorVariant}`">
-              <Icon :icon="item.icon" class="stat-card-icon" />
-            </div>
-            <div class="flex-grow-1 min-w-0">
-              <p class="stat-card-title mb-1">{{ item.title }}</p>
-              <h3 class="stat-card-value m-0">
-                <AnimatedNumber
-                  :value="numericTarget"
-                  :prefix="item.prefix ?? ''"
-                  :suffix="item.suffix ?? ''"
-                  :decimals="decimals"
-                  :duration="1100"
-                />
-              </h3>
-            </div>
+    <div class="card dashboard-stat-card mb-0" :class="`dashboard-stat-card--${colorVariant}`">
+      <div class="stat-card-body flex-grow-1">
+        <div class="d-flex align-items-start gap-3">
+          <div class="stat-card-icon-wrap" :class="`stat-card-icon-bg--${colorVariant}`">
+            <Icon :icon="item.icon" class="stat-card-icon" />
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <p class="stat-card-title mb-1">{{ item.title }}</p>
+            <h3 class="stat-card-value m-0">
+              <AnimatedNumber
+                :value="numericTarget"
+                :prefix="item.prefix ?? ''"
+                :suffix="item.suffix ?? ''"
+                :decimals="decimals"
+                :duration="1100"
+              />
+            </h3>
           </div>
         </div>
-      </template>
+      </div>
 
-      <template v-if="item.to || item.growth" #footer>
-        <div class="stat-card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
-          <div v-if="item.growth" class="d-flex align-items-center gap-2">
-            <Tag
-              :severity="item.growth > 0 ? 'success' : 'danger'"
-              :value="`${item.growth > 0 ? '+' : '-'}${Math.abs(item.growth)}%`"
-              rounded
-            />
-            <span class="text-muted stat-card-meta">Last Month</span>
-          </div>
-          <span v-if="item.to" class="stat-card-link">View details →</span>
+      <div
+        v-if="item.to || item.growth"
+        class="stat-card-footer d-flex align-items-center justify-content-between flex-wrap gap-2"
+      >
+        <div v-if="item.growth" class="d-flex align-items-center gap-2">
+          <b-badge :variant="item.growth > 0 ? 'success' : 'danger'" pill>
+            {{ `${item.growth > 0 ? '+' : '-'}${Math.abs(item.growth)}%` }}
+          </b-badge>
+          <span class="text-muted stat-card-meta">Last Month</span>
         </div>
-      </template>
-    </Card>
+        <span v-if="item.to" class="stat-card-link">View details →</span>
+      </div>
+    </div>
   </component>
 </template>
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { computed } from 'vue'
-import Card from 'primevue/card'
-import Tag from 'primevue/tag'
 import { Icon } from '@iconify/vue'
 import type { StatisticCardType } from '@/types'
 import AnimatedNumber from '@/components/dashboard/AnimatedNumber.vue'
@@ -94,33 +89,21 @@ const colorVariant = computed(() => {
 }
 
 .dashboard-stat-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--kkoo-border-subtle, rgba(31, 20, 46, 0.11));
   border-radius: 1.25rem;
   height: 100%;
   overflow: hidden;
+  background: var(--kkoo-surface, var(--bs-card-bg, #ffffff));
   box-shadow: 0 2px 10px rgba(26, 20, 35, 0.04);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.dashboard-stat-card-wrapper--link:hover :deep(.p-card) {
+.dashboard-stat-card-wrapper--link:hover .dashboard-stat-card {
   box-shadow: 0 10px 26px rgba(26, 20, 35, 0.09);
   border-color: rgba(92, 48, 143, 0.28);
-}
-
-.dashboard-stat-card :deep(.p-card-body) {
-  padding: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.dashboard-stat-card :deep(.p-card-content) {
-  padding: 0;
-  flex: 1 1 auto;
-}
-
-.dashboard-stat-card :deep(.p-card-footer) {
-  padding: 0;
 }
 
 .stat-card-body {

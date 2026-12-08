@@ -1,40 +1,46 @@
 <template>
   <VerticalLayout class="cs-inbox-page">
-    <Toolbar class="mb-3 cs-inbox-toolbar">
-      <template #start>
-        <div class="d-flex align-items-center flex-wrap gap-2">
-          <h4 class="mb-0 fw-bold">Support Inbox</h4>
-          <Tag :value="`${rows.length} threads`" severity="secondary" rounded />
-        </div>
-      </template>
-      <template #end>
-        <div class="d-flex flex-wrap align-items-center gap-2 cs-inbox-toolbar__controls">
-          <b-form-input
-            v-model.number="customerId"
-            type="number"
-            min="1"
-            size="sm"
-            placeholder="Customer ID"
-            class="cs-inbox-toolbar__id-input"
-            aria-label="Open by customer user ID"
-          />
-          <b-button variant="primary" size="sm" :disabled="!customerId || opening" @click="openChat">
-            {{ opening ? 'Opening…' : 'Open' }}
-          </b-button>
-          <b-form-checkbox v-model="mineOnly" switch class="mb-0" @change="load">
-            Mine
-          </b-form-checkbox>
-          <b-button variant="outline-secondary" size="sm" :disabled="loading" @click="load">
-            Refresh
-          </b-button>
-        </div>
-      </template>
-    </Toolbar>
+    <div class="kkoo-toolbar-bar mb-3 cs-inbox-toolbar">
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <h4 class="mb-0 fw-bold">Support Inbox</h4>
+        <b-badge variant="secondary" pill>{{ `${rows.length} threads` }}</b-badge>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2 cs-inbox-toolbar__controls">
+        <b-form-input
+          v-model.number="customerId"
+          type="number"
+          min="1"
+          size="sm"
+          placeholder="Customer ID"
+          class="cs-inbox-toolbar__id-input"
+          aria-label="Open by customer user ID"
+        />
+        <b-button variant="primary" size="sm" :disabled="!customerId || opening" @click="openChat">
+          {{ opening ? 'Opening…' : 'Open' }}
+        </b-button>
+        <b-form-checkbox v-model="mineOnly" switch class="mb-0" @change="() => load()">
+          Mine
+        </b-form-checkbox>
+        <b-button variant="outline-secondary" size="sm" :disabled="loading" @click="() => load()">
+          Refresh
+        </b-button>
+      </div>
+    </div>
 
-    <Message v-if="error" severity="error" closable class="mb-3" @close="error = ''">{{ error }}</Message>
-    <Message v-if="ok" severity="success" closable class="mb-3" @close="ok = ''">{{ ok }}</Message>
-    <Message v-if="createdCase" severity="success" closable class="mb-3" @close="createdCase = null">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
+    <b-alert :model-value="Boolean(error)" variant="danger" dismissible class="mb-3" @dismissed="error = ''">
+      {{ error }}
+    </b-alert>
+    <b-alert :model-value="Boolean(ok)" variant="success" dismissible class="mb-3" @dismissed="ok = ''">
+      {{ ok }}
+    </b-alert>
+    <b-alert
+      :model-value="Boolean(createdCase)"
+      variant="success"
+      dismissible
+      class="mb-3"
+      @dismissed="createdCase = null"
+    >
+      <div v-if="createdCase" class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
         <span>
           Created case <strong>{{ createdCase.case_number || `#${createdCase.id}` }}</strong>
           — {{ createdCase.subject }}
@@ -46,153 +52,161 @@
           Open case
         </router-link>
       </div>
-    </Message>
+    </b-alert>
 
     <!-- Responsive Master-Detail (Mobile) / Split-Pane (Desktop) -->
     <div class="cs-inbox-split" :class="{ 'cs-inbox-split--in-thread': Boolean(activeId) }">
-      <!-- Left: PrimeVue DataTable Thread List -->
-      <Card class="cs-inbox-list-card" :class="{ 'is-hidden-mobile': Boolean(activeId) }">
-        <template #content>
-          <DataTable
-            :value="rows"
-            :loading="loading"
-            data-key="id"
-            paginator
-            :rows="10"
-            striped-rows
-            size="small"
-            scrollable
-            :row-class="(row: SupportChatConversationRow) => (row.id === activeId ? 'cs-row-active' : '')"
-            class="cs-inbox-table"
-            @row-click="(e: { data: SupportChatConversationRow }) => selectThread(e.data.id)"
-          >
-            <template #empty>
-              <div class="text-muted text-center py-4">No support conversations yet.</div>
-            </template>
-
-            <Column header="Customer" style="min-width: 11rem">
-              <template #body="{ data }">
-                <div class="fw-bold">{{ customerDisplayName(data) }}</div>
-                <div class="small text-muted">{{ customerSubline(data) }}</div>
-              </template>
-            </Column>
-
-            <Column header="Last message" style="min-width: 12rem">
-              <template #body="{ data }">
-                <div v-if="data.last_message?.body" class="small text-truncate" style="max-width: 16rem">
-                  <span class="text-muted fw-semibold me-1">{{ lastMessageSenderLabel(data) }}:</span>
-                  <span>{{ data.last_message.body }}</span>
-                </div>
-                <span v-else class="small text-muted">—</span>
-              </template>
-            </Column>
-
-            <Column header="Updated" style="min-width: 7.5rem">
-              <template #body="{ data }">
-                <span class="small text-muted text-nowrap">{{ formatWhen(data.updated_at || data.last_message?.created_at) }}</span>
-              </template>
-            </Column>
-
-            <Column header="" style="min-width: 7rem">
-              <template #body="{ data }">
-                <div class="d-flex justify-content-end gap-1" @click.stop>
-                  <b-button size="sm" variant="outline-primary" @click="join(data.id)">Join</b-button>
-                  <b-button size="sm" variant="outline-secondary" @click="selectThread(data.id)">Chat</b-button>
-                </div>
-              </template>
-            </Column>
-          </DataTable>
+      <!-- Left: Paginated Thread List -->
+      <b-card no-body class="cs-inbox-list-card mb-0" :class="{ 'is-hidden-mobile': Boolean(activeId) }">
+        <div v-if="loading && !rows.length" class="py-5 text-center text-muted">
+          <b-spinner small class="me-2" />
+          Loading support conversations…
+        </div>
+        <div v-else-if="!rows.length" class="text-muted text-center py-4 px-3">
+          No support conversations yet.
+        </div>
+        <template v-else>
+          <div class="table-responsive">
+            <table class="table table-sm table-striped table-hover align-middle mb-0 cs-inbox-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 11rem">Customer</th>
+                  <th style="min-width: 12rem">Last message</th>
+                  <th style="min-width: 7.5rem">Updated</th>
+                  <th style="min-width: 7rem" />
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="row in pagedRows"
+                  :key="row.id"
+                  :class="{ 'cs-row-active': row.id === activeId }"
+                  @click="selectThread(row.id)"
+                >
+                  <td>
+                    <div class="fw-bold">{{ customerDisplayName(row) }}</div>
+                    <div class="small text-muted">{{ customerSubline(row) }}</div>
+                  </td>
+                  <td>
+                    <div v-if="row.last_message?.body" class="small text-truncate" style="max-width: 16rem">
+                      <span class="text-muted fw-semibold me-1">{{ lastMessageSenderLabel(row) }}:</span>
+                      <span>{{ row.last_message.body }}</span>
+                    </div>
+                    <span v-else class="small text-muted">—</span>
+                  </td>
+                  <td>
+                    <span class="small text-muted text-nowrap">
+                      {{ formatWhen(row.updated_at || row.last_message?.created_at) }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="d-flex justify-content-end gap-1" @click.stop>
+                      <b-button size="sm" variant="outline-primary" @click="join(row.id)">Join</b-button>
+                      <b-button size="sm" variant="outline-secondary" @click="selectThread(row.id)">Chat</b-button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-if="rows.length > threadPerPage" class="d-flex justify-content-end p-2 border-top">
+            <b-pagination
+              v-model="threadPage"
+              :total-rows="rows.length"
+              :per-page="threadPerPage"
+              size="sm"
+              class="mb-0"
+            />
+          </div>
         </template>
-      </Card>
+      </b-card>
 
       <!-- Right: Responsive Active Support Chat Pane -->
-      <Card class="cs-inbox-chat-card" :class="{ 'is-hidden-mobile': !activeId }">
-        <template #content>
-          <div v-if="activeId" class="cs-chat-pane">
-            <header class="cs-chat-pane__head">
-              <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
-                <b-button
-                  size="sm"
-                  variant="outline-secondary"
-                  class="d-lg-none flex-shrink-0"
-                  aria-label="Back to thread list"
-                  @click="activeId = null"
-                >
-                  ← Inbox
-                </b-button>
-                <div class="min-w-0">
-                  <div class="fw-bold d-flex align-items-center gap-2 flex-wrap">
-                    <span class="text-truncate">{{ activeCustomerName }}</span>
-                    <span class="text-muted small fw-normal">#{{ activeId }}</span>
-                    <Tag
-                      :value="streamStatus === 'live' ? 'Live' : 'Auto-refresh'"
-                      :severity="streamStatus === 'live' ? 'success' : 'secondary'"
-                      rounded
-                    />
-                  </div>
-                  <div v-if="activeCustomerContact" class="small text-muted text-truncate">
-                    {{ activeCustomerContact }}
-                  </div>
-                </div>
-              </div>
-              <div class="d-flex flex-wrap gap-2 flex-shrink-0">
-                <b-button size="sm" variant="outline-success" @click="openCreateCaseModal">
-                  Create case
-                </b-button>
-                <b-button size="sm" variant="outline-primary" @click="join(activeId)">
-                  Join
-                </b-button>
-              </div>
-            </header>
-
-            <Message v-if="msgError" severity="error" :closable="false" class="mx-3 mt-2 mb-0">{{ msgError }}</Message>
-
-            <div ref="messagesContainer" class="cs-chat-pane__messages">
-              <div
-                v-for="m in messages"
-                :key="m.id"
-                class="d-flex flex-column"
-                :class="isCustomerSender(m.sender_user_id) ? 'align-items-start' : 'align-items-end'"
+      <b-card no-body class="cs-inbox-chat-card mb-0" :class="{ 'is-hidden-mobile': !activeId }">
+        <div v-if="activeId" class="cs-chat-pane">
+          <header class="cs-chat-pane__head">
+            <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+              <b-button
+                size="sm"
+                variant="outline-secondary"
+                class="d-lg-none flex-shrink-0"
+                aria-label="Back to thread list"
+                @click="activeId = null"
               >
-                <div
-                  class="cs-chat-bubble"
-                  :class="isCustomerSender(m.sender_user_id) ? 'cs-chat-bubble--customer' : 'cs-chat-bubble--agent'"
-                >
-                  <div class="cs-chat-bubble__meta">
-                    <strong>{{ messageSenderLabel(m) }}</strong>
-                    <span> · {{ formatWhen(m.created_at) }}</span>
-                  </div>
-                  <div class="cs-chat-bubble__body">{{ m.body }}</div>
+                ← Inbox
+              </b-button>
+              <div class="min-w-0">
+                <div class="fw-bold d-flex align-items-center gap-2 flex-wrap">
+                  <span class="text-truncate">{{ activeCustomerName }}</span>
+                  <span class="text-muted small fw-normal">#{{ activeId }}</span>
+                  <b-badge :variant="streamStatus === 'live' ? 'success' : 'secondary'" pill>
+                    {{ streamStatus === 'live' ? 'Live' : 'Auto-refresh' }}
+                  </b-badge>
                 </div>
-              </div>
-              <div v-if="!messages.length" class="text-muted small text-center my-auto py-4">
-                No messages yet.
+                <div v-if="activeCustomerContact" class="small text-muted text-truncate">
+                  {{ activeCustomerContact }}
+                </div>
               </div>
             </div>
-
-            <form class="cs-chat-pane__composer" @submit.prevent="send">
-              <input
-                v-model="draft"
-                type="text"
-                enterkeyhint="send"
-                autocomplete="off"
-                placeholder="Reply as Customer Care…"
-                class="cs-chat-pane__input"
-              />
-              <b-button type="submit" variant="primary" :disabled="!draft.trim() || sending" class="flex-shrink-0">
-                {{ sending ? '…' : 'Send' }}
+            <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+              <b-button size="sm" variant="outline-success" @click="openCreateCaseModal">
+                Create case
               </b-button>
-            </form>
+              <b-button size="sm" variant="outline-primary" @click="join(activeId)">
+                Join
+              </b-button>
+            </div>
+          </header>
+
+          <b-alert v-if="msgError" :model-value="true" variant="danger" class="mx-3 mt-2 mb-0">
+            {{ msgError }}
+          </b-alert>
+
+          <div ref="messagesContainer" class="cs-chat-pane__messages">
+            <div
+              v-for="m in messages"
+              :key="m.id"
+              class="d-flex flex-column"
+              :class="isCustomerSender(m.sender_user_id) ? 'align-items-start' : 'align-items-end'"
+            >
+              <div
+                class="cs-chat-bubble"
+                :class="isCustomerSender(m.sender_user_id) ? 'cs-chat-bubble--customer' : 'cs-chat-bubble--agent'"
+              >
+                <div class="cs-chat-bubble__meta">
+                  <strong>{{ messageSenderLabel(m) }}</strong>
+                  <span> · {{ formatWhen(m.created_at) }}</span>
+                </div>
+                <div class="cs-chat-bubble__body">{{ m.body }}</div>
+              </div>
+            </div>
+            <div v-if="!messages.length" class="text-muted small text-center my-auto py-4">
+              No messages yet.
+            </div>
           </div>
 
-          <div v-else class="cs-chat-empty">
-            <p class="fw-bold mb-1">Select a customer thread</p>
-            <p class="text-muted small mb-0">
-              Click any row on the left to inspect messages, reply in real time, or log a tracked Support Case.
-            </p>
-          </div>
-        </template>
-      </Card>
+          <form class="cs-chat-pane__composer" @submit.prevent="send">
+            <input
+              v-model="draft"
+              type="text"
+              enterkeyhint="send"
+              autocomplete="off"
+              placeholder="Reply as Customer Care…"
+              class="cs-chat-pane__input"
+            />
+            <b-button type="submit" variant="primary" :disabled="!draft.trim() || sending" class="flex-shrink-0">
+              {{ sending ? '…' : 'Send' }}
+            </b-button>
+          </form>
+        </div>
+
+        <div v-else class="cs-chat-empty">
+          <p class="fw-bold mb-1">Select a customer thread</p>
+          <p class="text-muted small mb-0">
+            Click any row on the left to inspect messages, reply in real time, or log a tracked Support Case.
+          </p>
+        </div>
+      </b-card>
     </div>
 
     <b-modal v-model="showCreateCaseModal" title="Create case from chat" hide-footer>
@@ -247,12 +261,6 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
-import Card from 'primevue/card'
-import Column from 'primevue/column'
-import DataTable from 'primevue/datatable'
-import Message from 'primevue/message'
-import Tag from 'primevue/tag'
-import Toolbar from 'primevue/toolbar'
 import VerticalLayout from '@/layouts/VerticalLayout.vue'
 import {
   openSupportChatStream,
@@ -267,11 +275,18 @@ import { useAuthStore } from '@/stores/auth'
 import { readAdminAuthTokens } from '@/utils/adminAuthSessionStorage'
 import { formatApiError } from '@/utils/formatApiError'
 
+
 const POLL_INTERVAL_MS = 8000
 
 const auth = useAuthStore()
 
 const rows = ref<SupportChatConversationRow[]>([])
+const threadPage = ref(1)
+const threadPerPage = 10
+const pagedRows = computed(() => {
+  const start = (threadPage.value - 1) * threadPerPage
+  return rows.value.slice(start, start + threadPerPage)
+})
 const loading = ref(false)
 const opening = ref(false)
 const error = ref('')
@@ -714,7 +729,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.cs-inbox-toolbar :deep(.p-toolbar) {
+.cs-inbox-toolbar {
   gap: 0.75rem;
 }
 
@@ -756,25 +771,20 @@ onUnmounted(() => {
   }
 }
 
-.cs-inbox-list-card :deep(.p-card-body),
-.cs-inbox-chat-card :deep(.p-card-body) {
-  padding: 0;
+.cs-inbox-list-card,
+.cs-inbox-chat-card {
+  overflow: hidden;
 }
 
-.cs-inbox-list-card :deep(.p-card-content),
-.cs-inbox-chat-card :deep(.p-card-content) {
-  padding: 0;
-}
-
-.cs-inbox-table :deep(tbody tr) {
+.cs-inbox-table tbody tr {
   cursor: pointer;
 }
 
-.cs-inbox-table :deep(tr.cs-row-active > td) {
+.cs-inbox-table tr.cs-row-active > td {
   background: rgba(92, 48, 143, 0.1) !important;
 }
 
-:global(html[data-bs-theme='dark']) .cs-inbox-table :deep(tr.cs-row-active > td) {
+:global(html[data-bs-theme='dark']) .cs-inbox-table tr.cs-row-active > td {
   background: rgba(212, 180, 247, 0.16) !important;
 }
 
