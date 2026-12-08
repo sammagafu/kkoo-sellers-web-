@@ -41,6 +41,15 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
   await auth.initialize();
 
   if (auth.isAuthenticated) {
+    const requestedRole = String(routeTo.query.role ?? '').trim().toLowerCase();
+    if (requestedRole === ROLES.CS && auth.hasCsAccess) {
+      auth.setActiveAccountRole(ROLES.CS);
+    } else if (requestedRole === ROLES.ADMIN && auth.hasRole(ROLES.ADMIN)) {
+      auth.setActiveAccountRole(ROLES.ADMIN);
+    } else if (requestedRole === ROLES.STAFF && auth.hasRole(ROLES.STAFF)) {
+      auth.setActiveAccountRole(ROLES.STAFF);
+    }
+
     const hasAdminAccess =
       auth.hasRole(ROLES.ADMIN) ||
       auth.hasRole(ROLES.STAFF) ||
@@ -49,9 +58,21 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
       routeTo.path === '/' ||
       routeTo.name === 'dashboards.index' ||
       routeTo.path === '/dashboard';
+    const isCsAreaPath =
+      routeTo.path === '/admin/cs' ||
+      routeTo.path.startsWith('/admin/cs/') ||
+      routeTo.path === '/admin/orders' ||
+      routeTo.path.startsWith('/admin/orders/') ||
+      routeTo.path === '/admin/returns' ||
+      routeTo.path.startsWith('/admin/returns/') ||
+      routeTo.path === '/admin/disputes' ||
+      routeTo.path.startsWith('/admin/disputes/');
+
+    // Keep Customer Care profile pure when user explicitly switched to CS and is browsing CS routes.
+    const stayInCsMode = auth.activeAccountRole === ROLES.CS && isCsAreaPath;
 
     // Always prioritize Admin / Staff on the Admin portal when a user holds both Admin and Seller.
-    if (hasAdminAccess && (hitsAdminHome || routeTo.path.startsWith('/admin'))) {
+    if (hasAdminAccess && !stayInCsMode && (hitsAdminHome || routeTo.path.startsWith('/admin'))) {
       auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF);
     }
 
@@ -133,7 +154,7 @@ router.beforeEach(async (routeTo, _routeFrom, next) => {
     if (isSellerManagementRoute && !auth.isSuperuser) {
       return next({ name: 'dashboards.index', query: { restricted: 'seller-management' } });
     }
-    if (canAccessAdmin) {
+    if (canAccessAdmin && !(auth.activeAccountRole === ROLES.CS && isCsRoute)) {
       auth.setActiveAccountRole(auth.hasRole(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF);
     }
   }

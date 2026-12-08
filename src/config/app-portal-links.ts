@@ -16,9 +16,9 @@ export const bizSellerRegisterUrl = bizWebPath('/join')
 export const bizSignInUrl = bizWebPath('/auth/sign-in')
 export const bizSellerAccountUrl = bizWebPath('/account')
 
-export const adminDashboardUrl = adminWebPath('/dashboard')
-export const adminCsWorkbenchUrl = adminWebPath('/admin/cs')
-export const adminCsInboxUrl = adminWebPath('/admin/cs/inbox')
+export const adminDashboardUrl = adminWebPath('/dashboard?role=admin')
+export const adminCsWorkbenchUrl = adminWebPath('/admin/cs?role=cs')
+export const adminCsInboxUrl = adminWebPath('/admin/cs/inbox?role=cs')
 
 export type AppSwitcherItem = {
   key: string

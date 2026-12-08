@@ -58,6 +58,42 @@
             <span class="topbar-profile-progress-pct small fw-semibold">{{ profileCompletion.percentage }}%</span>
           </router-link>
 
+          <!-- Role Switcher (Admin / Staff / Customer Care / Seller / Creator / CRM / Buyer) -->
+          <DropDown v-if="roleSwitchItems.length > 1" class="topbar-item">
+            <button
+              type="button"
+              class="topbar-button d-flex align-items-center gap-1 px-2 text-nowrap topbar-role-trigger"
+              id="page-header-role-dropdown"
+              data-bs-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Switch profile role"
+            >
+              <Icon :icon="activeRoleMeta.icon" class="fs-18 align-middle" />
+              <span class="d-none d-sm-inline small fw-semibold">{{ activeRoleMeta.label }}</span>
+              <Icon icon="solar:alt-arrow-down-linear" class="fs-14 align-middle opacity-75" />
+            </button>
+            <div class="dropdown-menu dropdown-menu-end py-2" aria-labelledby="page-header-role-dropdown">
+              <span class="dropdown-header small text-muted">Switch workspace</span>
+              <button
+                v-for="item in roleSwitchItems"
+                :key="item.role"
+                type="button"
+                class="dropdown-item d-flex align-items-center justify-content-between gap-3"
+                :class="{ active: auth.activeAccountRole === item.role }"
+                @click="onSwitchRole(item.role)"
+              >
+                <span class="d-flex align-items-center gap-2">
+                  <Icon :icon="item.icon" class="fs-18" />
+                  <span>{{ item.label }}</span>
+                </span>
+                <span v-if="auth.activeAccountRole === item.role" class="badge bg-primary-subtle text-primary rounded-pill">
+                  Active
+                </span>
+              </button>
+            </div>
+          </DropDown>
+
           <!-- KKOO web apps -->
           <DropDown class="topbar-item">
             <button
@@ -232,7 +268,7 @@ import { Icon } from "@iconify/vue";
 import simplebar from 'simplebar-vue';
 
 import { useLayoutStore } from '@/stores/layout';
-import { useAuthStore } from '@/stores/auth';
+import { BUYER_ACCOUNT_ROLE, useAuthStore, type AccountRole } from '@/stores/auth';
 import { useProfileCompletion } from '@/composables/useProfileCompletion';
 import { useSellerStoreLink } from '@/composables/useSellerStoreLink';
 import { toggleDocumentAttribute } from "@/helpers";
@@ -240,13 +276,19 @@ import { profileMenuItems } from "@/layouts/partials/data";
 import { notificationsApi } from '@/api';
 import { ROLES } from '@/acl';
 import { supportedLocales, setLocale as setLocaleStorage, type LocaleCode } from '@/i18n';
+import { bizWebPath } from '@/config/cross-app-links';
 
 const { locale } = useI18n();
 function setLocale(code: LocaleCode) {
   setLocaleStorage(code);
 }
 
-import { kkooAppSwitcherItems } from '@/config/app-portal-links'
+import {
+  bizCrmUrl,
+  bizSellerDashboardUrl,
+  buyerAccountUrl,
+  kkooAppSwitcherItems,
+} from '@/config/app-portal-links'
 import DropDown from "@/components/DropDown.vue";
 import PortalBadge from '@/components/PortalBadge.vue';
 import CrmCompanySwitcher from '@/components/crm/CrmCompanySwitcher.vue';
@@ -256,6 +298,56 @@ const router = useRouter();
 const route = useRoute();
 const searchQuery = ref('');
 const auth = useAuthStore();
+
+const roleMetaMap: Record<string, { label: string; icon: string }> = {
+  [ROLES.ADMIN]: { label: 'Admin', icon: 'solar:shield-user-bold' },
+  [ROLES.STAFF]: { label: 'Staff', icon: 'solar:users-group-rounded-bold' },
+  [ROLES.CS]: { label: 'Customer Care', icon: 'solar:headphones-round-sound-bold' },
+  [ROLES.SELLER]: { label: 'Seller', icon: 'solar:shop-2-bold' },
+  [ROLES.CONTENT_CREATOR]: { label: 'Creator', icon: 'solar:stars-minimalistic-bold' },
+  [ROLES.CRM_MEMBER]: { label: 'Business CRM', icon: 'solar:buildings-3-bold' },
+  [BUYER_ACCOUNT_ROLE]: { label: 'Buyer', icon: 'solar:cart-large-2-bold' },
+};
+
+const roleSwitchItems = computed(() =>
+  auth.availableAccountRoles.map((role) => ({
+    role,
+    label: roleMetaMap[role]?.label ?? String(role),
+    icon: roleMetaMap[role]?.icon ?? 'solar:user-circle-bold',
+  })),
+);
+
+const activeRoleMeta = computed(() => {
+  const r = auth.activeAccountRole ?? ROLES.ADMIN;
+  return roleMetaMap[r] ?? { label: 'Admin', icon: 'solar:shield-user-bold' };
+});
+
+async function onSwitchRole(role: AccountRole) {
+  auth.setActiveAccountRole(role);
+  if (role === ROLES.ADMIN || role === ROLES.STAFF) {
+    await router.push({ name: 'dashboards.index' });
+    return;
+  }
+  if (role === ROLES.CS) {
+    await router.push({ name: 'admin.cs.workbench' });
+    return;
+  }
+  if (role === ROLES.SELLER) {
+    window.location.href = bizSellerDashboardUrl;
+    return;
+  }
+  if (role === ROLES.CONTENT_CREATOR) {
+    window.location.href = bizWebPath('/creator');
+    return;
+  }
+  if (role === ROLES.CRM_MEMBER) {
+    window.location.href = bizCrmUrl;
+    return;
+  }
+  if (role === BUYER_ACCOUNT_ROLE) {
+    window.location.href = buyerAccountUrl;
+  }
+}
 
 watch(
   () => [route.name, route.query.search] as const,
@@ -422,6 +514,19 @@ html[data-bs-theme="dark"] .topbar-profile-progress-bar-wrap :deep(.progress) {
 }
 html[data-bs-theme="dark"] .topbar-profile-progress-bar-wrap :deep(.progress-bar) {
   background-color: var(--bs-secondary);
+}
+.topbar-role-trigger {
+  height: 2.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color, rgba(92, 48, 143, 0.22));
+  background: rgba(var(--bs-primary-rgb, 92, 48, 143), 0.08);
+  color: var(--bs-topbar-item-color, var(--bs-body-color));
+  padding-inline: 0.7rem !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.topbar-role-trigger:hover {
+  background: rgba(var(--bs-primary-rgb, 92, 48, 143), 0.16);
+  border-color: rgba(var(--bs-primary-rgb, 92, 48, 143), 0.4);
 }
 .topbar-user-trigger {
   border-radius: 999px;

@@ -304,27 +304,28 @@ function resolveEffectivePanelRole(
   user?: User | null,
   activeAccountRole?: string | null,
 ): string | null {
-  // On the Admin portal, always prioritize Admin / Staff over Seller when the user holds both.
+  if (activeAccountRole === 'buyer') return null
+  // Strictly follow the active switched role so menus are never mixed across profiles.
+  if (
+    panelRole === ROLES.ADMIN ||
+    panelRole === ROLES.STAFF ||
+    panelRole === ROLES.CS ||
+    panelRole === ROLES.SELLER ||
+    panelRole === ROLES.CRM_MEMBER ||
+    panelRole === ROLES.CONTENT_CREATOR
+  ) {
+    return panelRole
+  }
   if (
     user?.is_superuser === true ||
     user?.isSuperuser === true ||
     (user as (User & { is_admin?: boolean }) | null)?.is_admin === true ||
-    role === ROLES.ADMIN ||
-    panelRole === ROLES.ADMIN
+    role === ROLES.ADMIN
   ) {
     return ROLES.ADMIN
   }
-  if (user?.is_staff === true || user?.isStaff === true || role === ROLES.STAFF || panelRole === ROLES.STAFF) {
+  if (user?.is_staff === true || user?.isStaff === true || role === ROLES.STAFF) {
     return ROLES.STAFF
-  }
-  if (activeAccountRole === 'buyer') return null
-  if (
-    panelRole === ROLES.SELLER ||
-    panelRole === ROLES.CRM_MEMBER ||
-    panelRole === ROLES.CS ||
-    panelRole === ROLES.CONTENT_CREATOR
-  ) {
-    return panelRole
   }
   if (role) return role
   return null
@@ -365,14 +366,32 @@ function csOnlyMenu(): MenuItemType[] {
     {
       key: 'admin-cs',
       icon: 'solar:headphones-round-sound-broken',
-      label: 'Workbench',
+      label: 'CS Workbench',
       route: { name: 'admin.cs.workbench' },
     },
     {
       key: 'admin-cs-inbox',
       icon: 'solar:chat-round-line-broken',
-      label: 'Support inbox',
+      label: 'Support Inbox',
       route: { name: 'admin.cs.inbox' },
+    },
+    {
+      key: 'cs-orders',
+      icon: 'solar:cart-large-2-broken',
+      label: 'Orders',
+      route: { name: 'admin.orders' },
+    },
+    {
+      key: 'cs-returns',
+      icon: 'solar:refresh-broken',
+      label: 'Returns',
+      route: { name: 'admin.returns' },
+    },
+    {
+      key: 'cs-disputes',
+      icon: 'solar:shield-warning-broken',
+      label: 'Disputes',
+      route: { name: 'admin.disputes' },
     },
   ]
 }
@@ -440,7 +459,7 @@ export function getKkooMenuItems(
   }
 
   if (effectiveRole === ROLES.SELLER) {
-    // Dual-role admins who switch to "seller" still only get seller tools — never platform ops under seller role.
+    // Pure seller workspace menu — never mix admin/ops links when switched to Seller.
     return [
       {
         key: 'kkoo-menu',
@@ -448,17 +467,6 @@ export function getKkooMenuItems(
         isTitle: true,
       },
       ...sellerPortalMenu.filter((i) => !i.isTitle),
-      ...(isPlatformOperator(user)
-        ? [
-            { key: 'back-admin-title', label: 'PLATFORM', isTitle: true } as MenuItemType,
-            {
-              key: 'back-admin',
-              icon: 'solar:shield-user-broken',
-              label: 'Back to admin home',
-              route: { name: 'dashboards.index' },
-            } as MenuItemType,
-          ]
-        : []),
     ]
   }
 

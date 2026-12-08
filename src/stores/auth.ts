@@ -122,7 +122,14 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   if (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true) {
     roles.add(ROLES.STAFF)
   }
-  if (roleStrings.includes('cs') || roleStrings.includes('customer_service') || user.has_cs_access === true || Boolean(user.cs_role)) {
+  if (
+    roleStrings.includes('cs') ||
+    roleStrings.includes('customer_service') ||
+    user.has_cs_access === true ||
+    Boolean(user.cs_role) ||
+    roles.has(ROLES.ADMIN) ||
+    roles.has(ROLES.STAFF)
+  ) {
     roles.add(ROLES.CS)
   }
   if (roleStrings.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
@@ -148,9 +155,13 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
 function pickActiveAccountRole(user: User | null, preferred: AccountRole | null): AccountRole | null {
   const availableRoles = inferAvailableAccountRoles(user)
   if (!availableRoles.length) return null
+  // Respect an explicit Customer Care (CS) profile switch on the Admin portal.
+  if (preferred === ROLES.CS && availableRoles.includes(ROLES.CS)) {
+    return ROLES.CS
+  }
   // On the Admin portal, always prioritize Admin / Staff over Seller / Buyer when the user holds both.
   if (availableRoles.includes(ROLES.ADMIN)) {
-    if (preferred === ROLES.STAFF) return ROLES.STAFF
+    if (preferred === ROLES.STAFF && availableRoles.includes(ROLES.STAFF)) return ROLES.STAFF
     return ROLES.ADMIN
   }
   if (availableRoles.includes(ROLES.STAFF)) {
