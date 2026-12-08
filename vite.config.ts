@@ -38,50 +38,12 @@ export default defineConfig({
             return
           }
 
-          if (
-            id.includes('/vue/') ||
-            id.includes('/vue-router/') ||
-            id.includes('/pinia/') ||
-            id.includes('/vue-i18n/')
-          ) {
-            return 'framework'
-          }
-
-          if (
-            id.includes('/bootstrap/') ||
-            id.includes('/bootstrap-vue-next/') ||
-            id.includes('/@popperjs/')
-          ) {
-            return 'ui-bootstrap'
-          }
-
           if (id.includes('/@fullcalendar/')) {
             return 'calendar'
           }
 
-          if (id.includes('/apexcharts/') || id.includes('/vue3-apexcharts/')) {
+          if (id.includes('/apexcharts/') || id.includes('/chart.js/')) {
             return 'charts'
-          }
-
-          if (
-            id.includes('/@vueup/vue-quill/') ||
-            id.includes('/choices.js/') ||
-            id.includes('/flatpickr/') ||
-            id.includes('/inputmask/') ||
-            id.includes('/@vuelidate/') ||
-            id.includes('/yup/') ||
-            id.includes('/dropzone/')
-          ) {
-            return 'forms-editor'
-          }
-
-          if (
-            id.includes('/gridjs/') ||
-            id.includes('/vue3-google-map/') ||
-            id.includes('/swiper/') ||
-            id.includes('/simplebar/')
-          ) {
-            return 'ux-extras'
           }
 
           if (id.includes('/jsvectormap/')) {
@@ -92,7 +54,7 @@ export default defineConfig({
             return 'date-utils'
           }
 
-          return 'vendor'
+          return undefined
         },
       },
     },
