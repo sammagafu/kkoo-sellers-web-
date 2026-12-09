@@ -296,7 +296,7 @@ export function formatPaymentMethod(raw: unknown): string {
   const lang = currentLang()
   const code = String(raw ?? '').trim().toLowerCase()
   const map: Record<string, { en: string; sw: string; fr: string }> = {
-    selcom: { en: 'Selcom (Mobile / Card)', sw: 'Selcom (Simu / Kadi)', fr: 'Selcom (Mobile / Carte)' },
+    selcom: { en: 'Pay with Mobile or Card', sw: 'Lipa kwa Simu au Kadi', fr: 'Payer par Mobile ou Carte' },
     mpesa: { en: 'M-Pesa', sw: 'M-Pesa', fr: 'M-Pesa' },
     tigo_pesa: { en: 'Mixx by Yas', sw: 'Mixx by Yas', fr: 'Mixx by Yas' },
     mixx: { en: 'Mixx by Yas', sw: 'Mixx by Yas', fr: 'Mixx by Yas' },
